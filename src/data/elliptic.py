@@ -21,7 +21,7 @@ class EllipticTimestep:
     timestep: int
     X: np.ndarray
     y: np.ndarray
-    edge_index: Optional[np.ndarray] = None
+    edge_idx: Optional[np.ndarray] = None
     feature_names: Tuple[str, ...] = ()
     tx_ids: Optional[np.ndarray] = None
 
@@ -116,7 +116,7 @@ def build_elliptic(
                 timestep=step,
                 X=np.empty((0, num_feat), dtype=np.float32),
                 y=np.empty((0,), dtype=np.int64),
-                edge_index=np.empty((2, 0), dtype=np.int64) if include_edges and edgelist_df is not None else None,
+                edge_idx=np.empty((2, 0), dtype=np.int64) if include_edges and edgelist_df is not None else None,
                 feature_names=feat_names,
                 tx_ids=np.empty((0,), dtype=np.int64),
             )
@@ -126,15 +126,15 @@ def build_elliptic(
         X = grp[feat_cols].to_numpy(dtype=np.float32)
         y = grp['label'].to_numpy(dtype=np.int64)
 
-        edge_index: Optional[np.ndarray] = None
+        edge_idx: Optional[np.ndarray] = None
         if include_edges and edgelist_df is not None:
             pair = step_edges.get(step)
             if pair is None or len(pair[0]) == 0:
-                edge_index = np.empty((2, 0), dtype=np.int64)
+                edge_idx = np.empty((2, 0), dtype=np.int64)
             else:
                 tx_to_idx = {int(tx): idx for idx, tx in enumerate(tx_ids)}
                 src_raw, dst_raw = pair
-                edge_index = np.vstack(
+                edge_idx = np.vstack(
                     (
                         np.fromiter((tx_to_idx[int(s)] for s in src_raw), dtype=np.int64, count=len(src_raw)),
                         np.fromiter((tx_to_idx[int(d)] for d in dst_raw), dtype=np.int64, count=len(dst_raw)),
@@ -145,7 +145,7 @@ def build_elliptic(
             timestep=step,
             X=X,
             y=y,
-            edge_index=edge_index,
+            edge_idx=edge_idx,
             feature_names=feat_names,
             tx_ids=tx_ids,
         )

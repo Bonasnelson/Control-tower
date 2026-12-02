@@ -35,11 +35,11 @@ def test_experiences_shapes_and_injection_counts(sample_payments: pd.DataFrame) 
         'transaction_amount', 'dept', label='phl', tau=10, eta=100, seed=1,
     )
     batches = list(
-        build_experiences(X, depts, names, num_experiences=10, eta=100, alpha1=5, alpha2=7, seed=1)
+        build_experiences(X, depts, names, n_exps=10, eta=100, alpha1=5, alpha2=7, seed=1)
     )
     assert len(batches) == 10
     for idx, b in enumerate(batches):
-        assert b.experience_id == idx
+        assert b.exp_id == idx
         assert b.X_train.shape[1] == X.shape[1] == len(b.feature_names)
         assert b.X_test.shape[1] == X.shape[1]
         assert np.all(b.y_train == 0)
@@ -53,7 +53,7 @@ def test_target_department_decay(sample_payments: pd.DataFrame, decay_type: str)
     )
     batches = list(
         build_experiences(
-            X, depts, names, num_experiences=10, decay_dept='D1',
+            X, depts, names, n_exps=10, decay_dept='D1',
             decay_type=decay_type, eta=200, alpha1=0, alpha2=0, seed=1,
         )
     )

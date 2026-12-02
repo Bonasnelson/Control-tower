@@ -23,7 +23,7 @@ CHI_CAT_COLS = (
 
 @dataclass
 class ExperienceBatch:
-    experience_id: int
+    exp_id: int
     X_train: np.ndarray
     y_train: np.ndarray
     X_test: np.ndarray
@@ -127,7 +127,7 @@ def build_experiences(
     dept_labels: np.ndarray,
     feature_names: Tuple[str, ...] = (),
     *,
-    num_experiences: int = 10,
+    n_exps: int = 10,
     decay_dept: Optional[str] = None,
     decay_type: Optional[str] = None,
     eta: int = 10000,
@@ -135,7 +135,7 @@ def build_experiences(
     alpha1: int = 10,
     alpha2: int = 10,
     test_ratio: float = 0.2,
-    seed: int = 42,
+    seed: int = 1,
 ) -> Iterator[ExperienceBatch]:
     rng = np.random.default_rng(seed)
     depts, counts = np.unique(dept_labels, return_counts=True)
@@ -143,13 +143,13 @@ def build_experiences(
         decay_dept = str(depts[int(np.argmax(counts))])
 
     X_depts = {str(d): X[dept_labels == d] for d in depts}
-    x_per_exp = eta / num_experiences
+    x_per_exp = eta / n_exps
 
-    for exp_id in range(num_experiences):
+    for exp_id in range(n_exps):
         train_chunks, test_chunks = [], []
         for dept, x_d in X_depts.items():
             rho = float(rng.uniform(*rho_range))
-            scale = decay_factor(decay_type, exp_id, num_experiences) if dept == decay_dept else 1.0
+            scale = decay_factor(decay_type, exp_id, n_exps) if dept == decay_dept else 1.0
             n_take = int(round(rho * x_per_exp * scale))
             if n_take <= 0 or len(x_d) == 0:
                 continue
@@ -171,7 +171,7 @@ def build_experiences(
             X_test, y_test = X_test[perm], y_test[perm]
 
         yield ExperienceBatch(
-            experience_id=exp_id,
+            exp_id=exp_id,
             X_train=X_train,
             y_train=np.zeros(len(X_train), dtype=np.int64),
             X_test=X_test,
@@ -181,8 +181,8 @@ def build_experiences(
 
 def load_philadelphia(
     raw_dir: str | Path = Path('data') / 'raw',
-    num_experiences: int = 10,
-    seed: int = 42,
+    n_exps: int = 10,
+    seed: int = 1,
     *,
     decay_dept: Optional[str] = None,
     decay_type: Optional[str] = None,
@@ -196,14 +196,14 @@ def load_philadelphia(
     num_col = 'transaction_amount' if 'transaction_amount' in df.columns else 'amount'
     X, depts, names = preprocess(df, PHL_CAT_COLS, num_col, dept_col, 'phl', tau=tau, eta=eta, seed=seed)
     yield from build_experiences(
-        X, depts, names, num_experiences=num_experiences, decay_dept=decay_dept,
+        X, depts, names, n_exps=n_exps, decay_dept=decay_dept,
         decay_type=decay_type, eta=eta, alpha1=alpha1, alpha2=alpha2, seed=seed,
     )
 
 def load_chicago(
     raw_dir: str | Path = Path('data') / 'raw',
-    num_experiences: int = 10,
-    seed: int = 42,
+    n_exps: int = 10,
+    seed: int = 1,
     *,
     decay_dept: Optional[str] = None,
     decay_type: Optional[str] = None,
@@ -217,6 +217,6 @@ def load_chicago(
     num_col = 'AMOUNT' if 'AMOUNT' in df.columns else 'amount'
     X, depts, names = preprocess(df, CHI_CAT_COLS, num_col, dept_col, 'chi', tau=tau, eta=eta, seed=seed)
     yield from build_experiences(
-        X, depts, names, num_experiences=num_experiences, decay_dept=decay_dept,
+        X, depts, names, n_exps=n_exps, decay_dept=decay_dept,
         decay_type=decay_type, eta=eta, alpha1=alpha1, alpha2=alpha2, seed=seed,
     )
