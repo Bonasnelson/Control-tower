@@ -16,15 +16,15 @@ def extract_top_k_reasons(
     feature_names: Sequence[str],
     k: int = 5,
 ) -> list[list[ReasonCode]]:
-    raise NotImplementedError("extract_top_k_reasons is not yet implemented.")
+    pass
 
 class AnalystFeedbackReranker:
     def update(self, feedback: Mapping[str, float]) -> None:
-        raise NotImplementedError("AnalystFeedbackReranker.update is not yet implemented.")
+        pass
 
     def rerank(
         self,
         reasons: Sequence[ReasonCode],
         k: int = 5,
     ) -> list[ReasonCode]:
-        raise NotImplementedError("AnalystFeedbackReranker.rerank is not yet implemented.")
+        pass

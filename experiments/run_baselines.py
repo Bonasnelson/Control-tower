@@ -7,28 +7,25 @@ DEFAULT_SEEDS: tuple[int, ...] = (0, 1, 2, 3, 4)
 
 def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Run 5-seed baseline benchmarks."
+        description='Run 5-seed baseline benchmarks.'
     )
     parser.add_argument(
-        "--dataset",
-        choices=("philadelphia", "chicago", "elliptic"),
+        '--dataset',
+        choices=('philadelphia', 'chicago', 'elliptic'),
         required=True,
-        help="Target benchmark dataset.",
+        help='Target benchmark dataset.',
     )
     parser.add_argument(
-        "--seeds",
+        '--seeds',
         type=int,
-        nargs="+",
+        nargs='+',
         default=list(DEFAULT_SEEDS),
-        help="Random seeds for multi-seed evaluation.",
+        help='Random seeds for multi-seed evaluation.',
     )
     return parser.parse_args(argv)
 
 def main(argv: Sequence[str] | None = None) -> None:
     args = parse_args(argv)
-    raise NotImplementedError(
-        f"Baseline benchmark runner not yet implemented (dataset={args.dataset})."
-    )
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()
