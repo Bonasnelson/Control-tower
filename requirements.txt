@@ -1,0 +1,10 @@
+torch
+avalanche-lib
+scikit-learn
+xgboost
+pandas
+numpy
+scipy
+matplotlib
+seaborn
+tqdm
