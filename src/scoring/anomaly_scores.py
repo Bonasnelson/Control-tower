@@ -10,6 +10,7 @@ ArrayLike = Any
 def _to_numpy(arr: ArrayLike) -> np.ndarray:
     if hasattr(arr, 'detach'):
         return arr.detach().cpu().numpy().astype(np.float32)
+    
     return np.asarray(arr, dtype=np.float32)
 
 def element_bce(
@@ -20,6 +21,7 @@ def element_bce(
 ) -> np.ndarray:
     x_arr = _to_numpy(x)
     p = np.clip(_to_numpy(x_hat), eps, 1.0 - eps)
+
     return -(x_arr * np.log(p) + (1.0 - x_arr) * np.log(1.0 - p)).astype(np.float32)
 
 def reconstruction_score(
@@ -31,6 +33,7 @@ def reconstruction_score(
     err = element_bce(x, x_hat, eps=eps)
     if err.ndim == 1:
         return err.astype(np.float32)
+    
     return err.reshape(err.shape[0], -1).sum(axis=1).astype(np.float32)
 
 def surprisal_score(
@@ -61,6 +64,7 @@ def surprisal_score(
         return z.sum(axis=1).astype(np.float32)
     if reduce == 'max':
         return z.max(axis=1).astype(np.float32)
+    
     raise ValueError(f'Unknown reduce: {reduce}')
 
 def latent_distance_score(
@@ -75,6 +79,7 @@ def latent_distance_score(
         return np.linalg.norm(diff, axis=1).astype(np.float32)
     cov_inv = _to_numpy(ref_cov_inv)
     sq = np.einsum('ni,ij,nj->n', diff, cov_inv, diff)
+
     return np.sqrt(np.maximum(sq, 0.0)).astype(np.float32)
 
 def _calibrate(scores: np.ndarray, method: str, eps: float) -> np.ndarray:
@@ -84,6 +89,7 @@ def _calibrate(scores: np.ndarray, method: str, eps: float) -> np.ndarray:
         return (scores - scores.min()) / (scores.max() - scores.min() + eps)
     if method == 'rank':
         return rankdata(scores, method='average').astype(np.float32) / max(len(scores), 1)
+    
     raise ValueError(f'Unknown calibration method: {method}')
 
 def fuse_scores(
@@ -101,4 +107,5 @@ def fuse_scores(
         float(w_map.get(k, 0.0)) * _calibrate(_to_numpy(components[k]).reshape(-1), method, eps)
         for k in names
     ]
+    
     return np.sum(terms, axis=0, dtype=np.float32)

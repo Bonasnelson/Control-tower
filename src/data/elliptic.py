@@ -32,6 +32,7 @@ def _find_elliptic_dir(raw_dir: str | Path, *, require_edges: bool = True) -> Pa
         if all((cand / f).is_file() for f in required):
             return cand
     expected = ', '.join(required)
+
     raise FileNotFoundError(
         f'Missing Elliptic CSV(s) [{expected}] in {base}; place files in data/elliptic/ or data/raw/.'
     )
@@ -41,10 +42,12 @@ def _feature_names(num_features: int) -> Tuple[str, ...]:
         return tuple(f'local_{i}' for i in range(1, LOCAL_FEATURES + 1)) + tuple(
             f'agg_{i}' for i in range(1, NUM_FEATURES - LOCAL_FEATURES + 1)
         )
+    
     return tuple(f'f_{i}' for i in range(1, num_features + 1))
 
 def _encode_classes(series: pd.Series) -> np.ndarray:
     norm = series.astype(str).str.strip().str.lower()
+    
     return norm.map({'1': 1, '2': 0, 'unknown': -1}).fillna(-1).to_numpy(dtype=np.int64)
 
 def build_elliptic(

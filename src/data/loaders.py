@@ -37,6 +37,7 @@ def _require_csv(raw_dir: str | Path, candidates: Sequence[str]) -> Path:
     for name in candidates:
         if (p / name).is_file():
             return p / name
+        
     raise FileNotFoundError(f'Missing CSV in {p}; expected one of {list(candidates)}')
 
 def decay_factor(decay_type: Optional[str], exp_idx: int, n_exps: int) -> float:
@@ -49,6 +50,7 @@ def decay_factor(decay_type: Optional[str], exp_idx: int, n_exps: int) -> float:
         return float(np.exp(-5.0 * progress))
     if decay_type == 'instant':
         return 1.0 if exp_idx == 0 else 0.0
+    
     raise ValueError(f'Unknown decay_type: {decay_type}')
 
 def preprocess(
@@ -93,6 +95,7 @@ def preprocess(
         remainder='drop',
     )
     X = ct.fit_transform(samples).astype(np.float32)
+
     return X, dept_labels, tuple(str(n) for n in ct.get_feature_names_out())
 
 def inject_anomalies(
@@ -195,6 +198,7 @@ def load_philadelphia(
     dept_col = 'dept' if 'dept' in df.columns else 'department_title'
     num_col = 'transaction_amount' if 'transaction_amount' in df.columns else 'amount'
     X, depts, names = preprocess(df, PHL_CAT_COLS, num_col, dept_col, 'phl', tau=tau, eta=eta, seed=seed)
+    
     yield from build_experiences(
         X, depts, names, n_exps=n_exps, decay_dept=decay_dept,
         decay_type=decay_type, eta=eta, alpha1=alpha1, alpha2=alpha2, seed=seed,
@@ -216,6 +220,7 @@ def load_chicago(
     dept_col = 'DEPARTMENT NAME' if 'DEPARTMENT NAME' in df.columns else 'department_name'
     num_col = 'AMOUNT' if 'AMOUNT' in df.columns else 'amount'
     X, depts, names = preprocess(df, CHI_CAT_COLS, num_col, dept_col, 'chi', tau=tau, eta=eta, seed=seed)
+
     yield from build_experiences(
         X, depts, names, n_exps=n_exps, decay_dept=decay_dept,
         decay_type=decay_type, eta=eta, alpha1=alpha1, alpha2=alpha2, seed=seed,
