@@ -47,6 +47,6 @@ def test_tables_match_files(tmp_path):
     assert "| – | – | 0.003 | 80.0 | – | – |" in main_md  # no runs: printed as missing, not filled in
     tex = (tmp_path / "report" / "tables" / "main.tex").read_text(encoding="utf-8")
     assert r"\label{tab:main}" in tex and r"$0.65 \pm 0.07$" in tex
-    for name in ("main", "secondary", "cost", "hypothesis", "ablations", "scoring"):
+    for name in ("stream", "main", "secondary", "cost", "hypothesis", "ablations", "scoring"):
         assert (tmp_path / "report" / "tables" / f"{name}.tex").exists()
     assert (tmp_path / "report" / "figures" / "auprc_per_experience.pdf").stat().st_size > 1000

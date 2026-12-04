@@ -12,7 +12,7 @@ Tables then give mean ± std over seeds (sample std, ddof = 1). A value the file
 nothing is filled in or estimated. Ablations compare against ``full`` on the same seeds (0-2).
 
 Outputs:
-* report/tables/{main,secondary,cost,hypothesis,ablations,scoring}.tex  (\\input in report/main.tex)
+* report/tables/{stream,main,secondary,cost,hypothesis,ablations,scoring}.tex  (\\input in report/main.tex)
 * report/figures/{auprc_per_experience,alert_volume}.pdf
 * results/tables/{main,secondary,cost,hypothesis,ablations,scoring}.md, runs.csv (one row per run), numbers.json
 * results/tables/chance.json: chance-level AUPRC per dataset (share of fraud among the labelled records of each scored
@@ -277,6 +277,33 @@ def build(run_dir: Path, report_dir: Path | None, tables_dir: Path, figures: boo
         "the seeds both have); negative favours our system. No significance test is claimed. Source: " + src + ".",
         hh, None, hyp_rows, "llcccc"),
         md_table("Hypothesis: alert volume at 80% recall, ours vs periodic retraining (paired by seed)", hh, hyp_rows))
+
+    # the stream actually used: records and known fraud per experience (``full``, lowest seed present)
+    sb_tex, sb_md = [], []
+    for ds in DATASETS:
+        d = per_exp[(per_exp["dataset"] == ds) & (per_exp["name"] == "full")] if not per_exp.empty else per_exp
+        if d.empty:
+            continue
+        d = d[d["seed"] == d["seed"].min()].sort_values("experience")
+        seed = int(d["seed"].iloc[0])
+        for lab, c in (("records", "n"), ("known fraud", "n_fraud")):
+            vals = [f"{int(v):,}" for v in d[c]]
+            sb_tex.append([DS_LABEL[ds] if c == "n" else "", lab] + [v.replace(",", "{,}") for v in vals])
+            sb_md.append([f"{DS_LABEL[ds]} (seed {seed})" if c == "n" else "", lab] + vals)
+        if "steps" in d and d["steps"].notna().all():
+            sb_tex.append(["", "time steps"] + list(d["steps"].astype(str).str.replace("-", "--")))
+            sb_md.append(["", "time steps"] + list(d["steps"].astype(str)))
+        sb_tex.append(["MIDRULE"])
+    if sb_tex and sb_tex[-1] == ["MIDRULE"]:
+        sb_tex.pop()
+    eh = ["Dataset", ""] + [f"$E_{{{e}}}$" for e in range(1, 11)]
+    out["stream"] = (latex_table(
+        "tab:stream", "The stream used in every run (our system, lowest seed; city experiences vary slightly with the "
+        "seed). $E_1$ excludes the canary hold-out. Known fraud: injected anomalies (cities) or illicit transactions "
+        f"(Elliptic). Source: {src}.", eh, None, sb_tex, "ll" + "r" * 10).replace(
+        r"\setlength{\tabcolsep}{3.5pt}", r"\setlength{\tabcolsep}{2.2pt}"),
+        md_table("Stream: records and known fraud per experience", ["Dataset", ""] + [f"E{e}" for e in range(1, 11)],
+                 sb_md))
 
     # ablations (seeds 0-2, full as the reference on the same seeds)
     agg_a = aggregate(runs, ABL_SEEDS)
