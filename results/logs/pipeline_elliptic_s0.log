@@ -18,3 +18,10 @@ Returning the number of logical cores instead. You can silence this warning by s
                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 [elliptic_full_s0] E3: n=16532 fraud=628 AUPRC=0.124 R@1%=0.00 gate=anomaly trained=15845 canary=0.01 accepted (998s)
 [elliptic_full_s0] E4: n=16133 fraud=619 AUPRC=0.113 R@1%=0.00 gate=regime_change trained=16133 canary=0.00 accepted (1266s)
+[elliptic_full_s0] E5: n=20502 fraud=566 AUPRC=0.059 R@1%=0.00 gate=anomaly trained=19547 canary=0.01 accepted (1596s)
+[elliptic_full_s0] E6: n=12023 fraud=617 AUPRC=0.134 R@1%=0.00 gate=regime_change trained=12023 canary=0.00 accepted (1805s)
+[elliptic_full_s0] E7: n=18485 fraud=690 AUPRC=0.094 R@1%=0.00 gate=anomaly trained=17679 canary=0.00 accepted (2100s)
+[elliptic_full_s0] E8: n=19831 fraud=377 AUPRC=0.043 R@1%=0.00 gate=regime_change trained=19831 canary=0.01 accepted (2431s)
+[elliptic_full_s0] E9: n=28118 fraud=408 AUPRC=0.034 R@1%=0.00 gate=regime_change trained=28118 canary=0.00 accepted (2919s)
+[elliptic_full_s0] E10: n=14048 fraud=116 AUPRC=0.052 R@1%=0.00 gate=anomaly trained=13684 canary=0.00 accepted (3180s)
+wrote D:\SCHOOL\Carleton university\Machine Learning - COMP5116F\Project Control tower\results\pipeline\elliptic_full_s0.csv
