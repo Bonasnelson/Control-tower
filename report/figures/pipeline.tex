@@ -1,0 +1,51 @@
+% Figure 2: one experience of the end-to-end pipeline (scripts/run_pipeline.py, run_seed).
+% Included from main.tex via \input{figures/pipeline}. Needs tikz with positioning, arrows.meta.
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >={Stealth[length=1.6mm]},
+  node distance=5mm and 6mm,
+  box/.style={draw, rounded corners=2pt, align=center, text width=2.35cm,
+              minimum height=1.35cm, inner sep=2pt},
+  store/.style={draw, dashed, rounded corners=2pt, align=center, text width=2.35cm,
+                minimum height=0.9cm, inner sep=2pt, font=\scriptsize}
+]
+% ---- main row: one experience, left to right ----
+\node[box] (feed) {\textbf{Experience $E_e$}\[1pt] new records\ (no labels used)};
+\node[box, right=of feed] (score) {\textbf{M1 Score}\[1pt] field surprisal\ $s_{\text{surp}}$ by the\ current model $\theta_{e-1}$};
+\node[box, right=of score] (alert) {\textbf{M4 Alerts}\[1pt] re-rank (Eq.~\ref{eq:rerank})\ top 1\% + top-3\ reason codes};
+\node[box, right=of alert] (gate) {\textbf{M3 Drift gate}\[1pt] MMD, ADWIN,\ breadth $\to d_e$\ admits $G_e$ (Eq.~\ref{eq:gated})};
+\node[box, right=of gate] (train) {\textbf{M1/M2 Update}\[1pt] fine-tune on\ $G_e\cup\mathcal{M}_{e-1}\cup\mathcal{N}_e$\ (Eq.~\ref{eq:replay})};
+\node[box, right=of train] (canary) {\textbf{M5 Canary}\[1pt] recall $R_c$ (Eq.~\ref{eq:canary-recall})\ accept or\ roll back (Eq.~\ref{eq:canary})};
+% ---- second row: analyst, stores ----
+\node[box, below=of alert] (analyst) {\textbf{Analyst}\[1pt] verdicts: fraud /\ normal / unknown};
+\node[store, below=of gate] (regime) {regime change?\ analyst confirms};
+\node[store, below=of train] (mem) {replay memory $\mathcal{M}$\ + confirmed normals $\mathcal{N}$};
+\node[store, below=of canary] (audit) {model versions\ + audit log (E-23)};
+% ---- arrows ----
+\draw[->] (feed) -- (score);
+\draw[->] (score) -- (alert);
+\draw[->] (alert) -- (gate);
+\draw[->] (gate) -- (train);
+\draw[->] (train) -- (canary);
+\draw[->] (alert) -- (analyst);
+\draw[->] (analyst.east) -- ++(2mm,0) |- (mem.west);
+\draw[->, dashed] (gate) -- (regime);
+\draw[<->, dashed] (train) -- (mem);
+\draw[->, dashed] (canary) -- (audit);
+\draw[->] (canary.north) -- ++(0,4mm) -| node[pos=0.25, above, font=\scriptsize]
+  {model $\theta_e$ scores the next experience $E_{e+1}$} (score.north);
+\end{tikzpicture}%
+}
+\caption{One experience of the predict-then-learn pipeline. The current model
+scores the new records before it learns from them (M1). The top 1\% become
+alerts with reason codes, and the analyst's verdicts re-rank later scores and
+add confirmed-normal records to the replay data (M4). The drift gate decides
+which records the model may learn from (M3); the model is fine-tuned on them
+with the replay memory (M1, M2), and the canary test keeps or rolls back the
+update and logs the decision (M5). Labels are used only by the simulated
+analyst, the canary set and the evaluation.}
+\label{fig:pipeline}
+\end{figure}

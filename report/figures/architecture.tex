@@ -31,6 +31,7 @@
   GELU, dropout 0.1};
 \node[latent, right=of enc] (z) {$z$\\ $\in \mathbb{R}^{32}$};
 \node[box, dashed, right=of z, minimum height=0.9cm] (lat) {latent distance\\ (score)};
+\node[box, dashed, above=4mm of z, text width=3.6cm, minimum height=0.8cm] (uses) {uses of $z$: drift gate (M3),\\ feedback re-rank (M4),\\ diversity memory (M2)};
 % ---- row 2 (right to left): decoder -> heads -> scoring ----
 \node[box, below=of z] (dec) {\textbf{Decoder}\\[1pt]
   MLP $128 \to 256$\\
@@ -52,6 +53,7 @@
 \draw[->] (mask) -- (enc);
 \draw[->] (enc) -- (z);
 \draw[->, dashed] (z) -- (lat);
+\draw[->, dashed] (z) -- (uses);
 \draw[->] (z) -- (dec);
 \draw[->] (dec) -- (heads);
 \draw[->] (heads) -- (score);
@@ -64,6 +66,7 @@ and the model reconstructs the masked fields (Eq.~\eqref{eq:mfr}). At
 inference each field is masked in turn; its error $\ell_j$ is the per-field
 surprisal, the sum over fields is the record's anomaly score and the three
 largest $\ell_j$ give the reason codes. The latent $z$ also feeds a
-latent-distance score (dashed).}
+latent-distance score, the drift gate's two-sample test, the feedback
+re-ranking and the diversity memory (dashed).}
 \label{fig:architecture}
 \end{figure}

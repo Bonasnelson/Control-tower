@@ -52,10 +52,16 @@ def tensors(data: TabularData, idx: np.ndarray, device="cpu"):
 
 @dataclass
 class TrainHooks:
-    """Extension points for continual strategies (EWC penalty, replay sampling)."""
+    """Extension points for continual strategies (EWC penalty, replay sampling, drift gate).
+
+    ``before_experience(model, e, idx) -> idx`` (finetune regime only) runs before training on
+    experience ``e`` (0-based) and returns the records to train on; the drift gate (M3) uses it to
+    keep anomalous records out of training and, through ``after_experience``, out of the buffer.
+    """
     extra_loss: Callable[[torch.nn.Module], torch.Tensor] | None = None
     replay_indices: Callable[[], np.ndarray] | None = None
     after_experience: Callable[[torch.nn.Module, np.ndarray], None] | None = None
+    before_experience: Callable[[torch.nn.Module, int, np.ndarray], np.ndarray] | None = None
 
 
 @dataclass
@@ -123,6 +129,8 @@ def run_regime(regime: str, kind: str, data: TabularData, experiences: list[np.n
         hist.epoch_loss.append(train_experience(model, data, np.concatenate(experiences), cfg, rng, hooks, device))
     else:  # finetune: sequential over experiences, parameters carried over
         for e, idx in enumerate(experiences):
+            if hooks is not None and hooks.before_experience is not None:
+                idx = np.asarray(hooks.before_experience(model, e, idx), dtype=np.int64)
             hist.epoch_loss.append(train_experience(model, data, idx, cfg, rng, hooks, device))
             if on_experience is not None:
                 on_experience(e, model)

@@ -222,11 +222,13 @@ class ReplayBuffer:
 # -------------------------------------------------------------------------- glue
 def combine_hooks(*strategies) -> TrainHooks:
     """Merge strategies (objects with optional ``extra_loss`` / ``replay_indices`` /
-    ``after_experience``, or ``TrainHooks``): sums penalties, concatenates replay
-    indices and calls every ``after_experience`` in order."""
+    ``after_experience`` / ``before_experience``, or ``TrainHooks``): sums penalties,
+    concatenates replay indices, calls every ``after_experience`` in order and chains the
+    ``before_experience`` filters (each gets the indices returned by the previous one)."""
     losses = [s.extra_loss for s in strategies if getattr(s, "extra_loss", None) is not None]
     replays = [s.replay_indices for s in strategies if getattr(s, "replay_indices", None) is not None]
     afters = [s.after_experience for s in strategies if getattr(s, "after_experience", None) is not None]
+    befores = [s.before_experience for s in strategies if getattr(s, "before_experience", None) is not None]
 
     def extra_loss(model):
         return sum((f(model) for f in losses[1:]), losses[0](model))
@@ -238,9 +240,15 @@ def combine_hooks(*strategies) -> TrainHooks:
         for f in afters:
             f(model, idx)
 
+    def before_experience(model, e, idx):
+        for f in befores:
+            idx = f(model, e, idx)
+        return idx
+
     return TrainHooks(extra_loss=extra_loss if losses else None,
                       replay_indices=replay_indices if replays else None,
-                      after_experience=after_experience if afters else None)
+                      after_experience=after_experience if afters else None,
+                      before_experience=before_experience if befores else None)
 
 
 def make_hooks(strategy: str, cfg: dict, data: TabularData, seed: int = 0) -> TrainHooks | None:

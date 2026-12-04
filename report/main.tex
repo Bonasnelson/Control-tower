@@ -164,11 +164,28 @@ continual-learning system and its evaluation with operational measures.
 
 % ---------------------------------------------------------------------
 \section{Approach}\label{sec:approach}
-% Budget: 3.5 pages. Owner: Bonaventure (Week 3). Dataset descriptions go in Sec. 4, not here.
-\todo{Hypothesis: a drift-gated, explainable CL detector cuts alert volume by
-$\geq$20\% vs.\ quarterly retraining at equal recall.}
-\todo{Figure 2: pipeline (feed $\rightarrow$ score
-$\rightarrow$ reasons $\rightarrow$ analyst $\rightarrow$ drift gate $\rightarrow$ update/rollback).}
+% Budget: 3.5 pages. Dataset descriptions go in Sec. 4, not here.
+\paragraph{Hypothesis.} A continual detector that (i)~learns only from
+records a drift gate accepts as normal behaviour, (ii)~explains every alert
+with reason codes and learns from analyst verdicts, and (iii)~keeps an update
+only if it passes a canary test raises fewer alerts at equal fraud recall than
+a detector retrained on a fixed schedule, while every model change stays
+auditable and reversible. Our target, set before any result, is at least
+20\% fewer alerts at equal recall; the hypothesis is tested in
+Section~\ref{sec:experiments}.
+
+\paragraph{Overview.} The system processes a stream of experiences
+$E_1,\dots,E_N$ in predict-then-learn order (Figure~\ref{fig:pipeline}). For
+every experience $E_e$ with $e\ge 2$, the current model first scores all
+records of $E_e$ (M1). The highest-scoring records become alerts with reason
+codes, a simulated analyst returns verdicts, and those verdicts re-rank later
+scores and feed the replay memory (M4). The drift gate (M3) then decides which
+records of $E_e$ the model may learn from. The model is fine-tuned on these
+records together with the replay memory (M1, M2), and the canary test (M5)
+accepts the new version or rolls it back. Labels are never used for training:
+they only drive the simulated analyst, the canary set and the evaluation.
+
+\input{figures/pipeline}
 
 \subsection{M1: Masked-feature continual detector}
 \input{figures/architecture}
@@ -192,12 +209,12 @@ the model minimises the mean error over all masked fields in the batch,
 where $m^{(n)}$ and $\ell^{(n)}_j$ are the mask and the field errors of record $n$,
 and $\hat x_j$ is the prediction from $\tilde t$.
 
-\paragraph{Continual training.}
-The detector is trained by sequential fine-tuning (SFT) over the experiences
-$E_1,\dots,E_N$: the parameters $\theta$ carry over from one experience to the
-next, and each experience is trained for a fixed number of epochs with a newly
-created Adam optimiser. With EWC \citep{kirkpatrick2017overcoming}, every
-mini-batch loss on experience $E_e$ gets a quadratic penalty,
+\subsection{Learning process}\label{sec:learning}
+The detector is trained by sequential fine-tuning (SFT) over the experiences:
+the parameters $\theta$ carry over from one experience to the next, and each
+experience is trained for a fixed number of epochs with a newly created Adam
+optimiser. With EWC \citep{kirkpatrick2017overcoming}, every mini-batch loss on
+experience $E_e$ gets a quadratic penalty,
 \begin{equation}
 \begin{aligned}
 \mathcal{L}(B) &= \mathcal{L}_{\text{rec}}(B) + \frac{\lambda}{2}\sum_i \Omega_i\,(\theta_i - \theta^{*}_i)^2,\\
@@ -209,22 +226,51 @@ mini-batch loss on experience $E_e$ gets a quadratic penalty,
 \end{equation}
 We write $\Omega$ for the diagonal Fisher information because $F$ already
 denotes the number of categorical fields. $\Omega^{(e')}$ is estimated at the
-end of experience $e'$ from 2{,}048 sampled records of $E_{e'}$, split into a
-set $\mathcal{B}_{e'}$ of mini-batches of 64, with dropout switched off and fresh
-random masks. The diagonal Fishers of all past experiences are summed, and
-$\theta^{*}$ is the snapshot of the parameters after the latest experience. The
-penalty is zero during $E_1$, and $\lambda = 10^{4}$. With replay, every epoch of
-experience $E_e$ trains on the current experience together with a memory
-$\mathcal{M}$ of earlier records,
+end of experience $e'$ from 2{,}048 sampled records of $G_{e'}$, split
+into a set $\mathcal{B}_{e'}$ of mini-batches of 64, with dropout switched off
+and fresh random masks. The diagonal Fishers of all past experiences are
+summed, $\theta^{*}$ is the snapshot of the parameters after the latest
+experience, the penalty is zero during $E_1$, and $\lambda = 10^{4}$.
+
+Every epoch of experience $E_e$ trains on
 \begin{equation}
-\mathcal{D}_e = E_e \cup \mathcal{M}_{e-1},\qquad |\mathcal{M}_{e-1}| \le 2{,}000,\qquad \mathcal{M}_0 = \emptyset,
+\mathcal{D}_e = G_e \cup \mathcal{M}_{e-1} \cup \mathcal{N}_e,\qquad |\mathcal{M}_{e-1}| \le 2{,}000,\quad |\mathcal{N}_e| \le 2{,}000,\quad \mathcal{M}_0 = \emptyset,
 \label{eq:replay}
 \end{equation}
-which is reshuffled into mini-batches each epoch. The memory is refreshed after
-every experience by one of the rules of Section~\ref{sec:m2}. Neither EWC nor
-replay uses labels, and the two can be combined.
+reshuffled into mini-batches of 256. Here $G_e\subseteq E_e$ is the part of the
+new experience that the drift gate admits (Eq.~\eqref{eq:gated}),
+$\mathcal{M}_{e-1}$ is the replay memory after $E_{e-1}$ (Section~\ref{sec:m2}),
+and $\mathcal{N}_e$ holds the most recent records that the analyst confirmed as
+normal up to and including $E_e$ (Section~\ref{sec:m4}). After training, the
+memory is refreshed from $G_e$ only, so a record the gate rejects never enters
+the memory. The gate admits
+\begin{equation}
+G_e = \begin{cases}
+E_e & \text{if } d_e \in \{\textsf{first}, \textsf{stable}\} \text{ or } (d_e = \textsf{regime} \text{ and confirmed}),\\
+\{\, r\in E_e : s_{\text{surp}}(r) \le \tau_e \,\} & \text{otherwise},
+\end{cases}
+\label{eq:gated}
+\end{equation}
+where the decision $d_e$ and the threshold $\tau_e$ are defined in
+Section~\ref{sec:m3}. Let $\tilde\theta_e$ be the parameters after training on
+$\mathcal{D}_e$ and $\theta^{\text{acc}}$ the last accepted version. The canary
+test of Section~\ref{sec:m5} keeps the update only if the canary recall $R_c$
+does not drop by more than $\delta = 0.05$:
+\begin{equation}
+\theta_e = \begin{cases}
+\tilde\theta_e & \text{if } e = 1 \text{ or } R_c(\tilde\theta_e) \ge R_c(\theta^{\text{acc}}) - \delta,\\
+\theta^{\text{acc}} & \text{otherwise (rollback)},
+\end{cases}
+\label{eq:canary}
+\end{equation}
+and $\theta^{\text{acc}} \leftarrow \theta_e$ whenever the update is accepted.
+A rollback restores the weights only; the replay memory and the EWC statistics
+keep what they gathered from $E_e$. Equations~\eqref{eq:mfr}--\eqref{eq:canary}
+define the whole learning process. EWC, the gate, the feedback and the rollback
+can each be switched off, which gives the ablations of
+Section~\ref{sec:experiments}; our default system uses replay without EWC.
 
-\paragraph{Scoring.}
+\subsection{Scoring}\label{sec:scoring}
 A trained model scores a record $r$ with one of four functions, where a higher
 score means more anomalous. Let $\ell_j(r; m)$ be the error of field $j$ under
 mask $m$, $\mathbf{0}$ the empty mask, and $e_j$ the mask that hides field $j$
@@ -237,49 +283,127 @@ s_{\text{IF}}(r) &= 2^{-\mathbb{E}[h(\phi(r))]/c(\psi)}. \label{eq:score-ref}
 \end{align}
 The reconstruction error $s_{\text{rec}}$ measures how well the visible fields
 are copied through the bottleneck. The field surprisal $s_{\text{surp}}$ asks
-instead whether the other fields predict each field, and its per-field terms
-$\ell_j(r; e_j)$ give the top-3 reason codes (Section~\ref{sec:m4}). For the
-latent distance, $z(r)$ is the latent code with nothing masked and $N_k(r)$ holds
-the $k = 10$ nearest latent codes of a reference set $R$ (records of
-$E_1,\dots,E_9$, subsampled to at most 20{,}000). Isolation Forest
-\citep{liu2008isolation} does not use our model: $\phi(r)$ replaces each
-categorical value by its relative frequency in $R$ and appends the numerical
-fields, $h$ is the path length in one tree of a forest of 200 trees fitted on
-$R$, and $c(\psi)$ is the usual normalisation for trees grown on subsamples of
-size $\psi$.
+instead whether the other fields predict each field; it is the score the
+system uses for alerts, the gate, the memory and the canary, and its per-field
+terms $\ell_j(r; e_j)$ give the reason codes. For the latent distance, $z(r)$ is
+the latent code with nothing masked and $N_k(r)$ holds the $k = 10$ nearest
+latent codes of a reference set $R$ (the training records seen so far,
+subsampled to at most 20{,}000). Isolation Forest \citep{liu2008isolation} does
+not use our model: $\phi(r)$ replaces each categorical value by its relative
+frequency in $R$ and appends the numerical fields, $h$ is the path length in
+one tree of a forest of 200 trees fitted on $R$, and $c(\psi)$ is the usual
+normalisation for trees grown on subsamples of size $\psi$.
 
 \subsection{M2: Privacy-aware memory}\label{sec:m2}
 The replay memory $\mathcal{M}$ of Eq.~\eqref{eq:replay} holds at most
-$|\mathcal{M}| = 2{,}000$ records, about 20\% of one experience. It is refreshed
-after every experience without using labels, by one of three rules. The
-\emph{random} rule is reservoir sampling over all records seen so far: after
-$n$ records have been seen, each of them is in memory with the same probability
-$|\mathcal{M}|/n$. The other two rules select from a pool
+$|\mathcal{M}| = 2{,}000$ records and is refreshed after every experience
+without labels, by one of four rules. The \emph{random} rule (our default) is
+reservoir sampling over all admitted records: after $n$ records have been seen,
+each of them is in memory with probability $|\mathcal{M}|/n$. The
+\emph{diversity} and \emph{high-error} rules select from a pool
 $P_e = \mathcal{M}_{e-1}\cup C_e$, where $C_e$ is a random sample of at most
-5{,}000 records of $E_e$; if the pool is no larger than the memory, it is kept
-whole. The \emph{diversity} rule runs greedy $k$-center selection on the latent
-codes $z$ of the current model. Starting from one random record, it repeatedly
-adds the record farthest from those already chosen,
+5{,}000 records of $G_e$; a pool no larger than the memory is kept whole.
+Diversity runs greedy $k$-center selection on the latent codes of the current
+model, starting from one random record and repeatedly adding
 \begin{equation}
-r^{\star} = \arg\max_{r\in P_e}\ \min_{s\in\mathcal{M}_e} \lVert z(r) - z(s)\rVert_2,
+r^{\star} = \arg\max_{r\in P_e}\ \min_{s\in\mathcal{M}_e} \lVert z(r) - z(s)\rVert_2
 \label{eq:kcenter}
 \end{equation}
-until $|\mathcal{M}_e| = 2{,}000$. The \emph{high-error} rule keeps the records
-that the current model finds most surprising,
+until $|\mathcal{M}_e| = 2{,}000$. High-error keeps the records the current
+model finds most surprising,
 \begin{equation}
-\mathcal{M}_e = \operatorname{top}_{|\mathcal{M}|}\bigl\{\, s_{\text{surp}}(r) : r\in P_e \,\bigr\},
+\mathcal{M}_e = \operatorname{top}_{|\mathcal{M}|}\bigl\{\, s_{\text{surp}}(r) : r\in P_e \,\bigr\}.
 \label{eq:higherror}
 \end{equation}
-that is, the $|\mathcal{M}|$ records of $P_e$ with the highest field surprisal
-(Eq.~\eqref{eq:score-model}).
-\todo{Memory footprint of the buffer in MB.}
-\subsection{M3: Drift versus anomaly}
-\todo{ADWIN on latent statistics, distribution distance, regime-change confirmation;
-equation for the drift statistic.}
+The \emph{filtered} (anomaly-aware) rule scores $\mathcal{M}_{e-1}\cup G_e$,
+drops the 5\% with the highest $s_{\text{surp}}$, and runs reservoir sampling on
+the rest, so that likely anomalies are not replayed as normal data. The memory
+stores raw records, $8F + 4K$ bytes each (64-bit category codes and 32-bit
+numbers), so its size is $2{,}000\,(8F + 4K)$ bytes. The generative (VAE) replay
+of our proposal was not built.
+
+\subsection{M3: Drift versus anomaly}\label{sec:m3}
+Before training on $E_e$, the gate compares $E_e$ with the reference set
+$R_e = \mathcal{M}_{e-1}$ under the current model, with three statistics.
+First, a kernel two-sample test \citep{gretton2012kernel} on the latent codes:
+with $X$ and $Y$ the codes of up to 1{,}000 records of $R_e$ and of $E_e$ and
+$\kappa(a,b) = \exp(-\lVert a-b\rVert_2^2/\eta)$, where $\eta$ is the median squared
+distance between the pooled codes,
+\begin{equation}
+\widehat{\mathrm{MMD}}{}^2 = \frac{\sum_{i\ne i'}\kappa(x_i,x_{i'})}{n_x(n_x-1)}
+ + \frac{\sum_{i\ne i'}\kappa(y_i,y_{i'})}{n_y(n_y-1)}
+ - \frac{2\sum_{i,i'}\kappa(x_i,y_{i'})}{n_x n_y},
+\label{eq:mmd}
+\end{equation}
+with a $p$-value $p_e$ from 200 random relabellings of the pooled sample.
+Second, ADWIN \citep{bifet2007adwin} reads the means of chunks of 250 records
+of $s_{\text{surp}}$, first from $R_e$ and then from $E_e$. Its window $W$ is cut
+between a part $W_0$ and a newer part $W_1$ when
+\begin{equation}
+\lvert \mu_{W_0} - \mu_{W_1} \rvert > \sqrt{\tfrac{2}{m_W}\,\sigma_W^2 \ln\tfrac{2}{\delta'}} + \tfrac{2}{3m_W}\ln\tfrac{2}{\delta'},\qquad
+m_W = \Bigl(\tfrac{1}{|W_0|}+\tfrac{1}{|W_1|}\Bigr)^{-1},\quad \delta' = \tfrac{\delta_A}{|W|},
+\label{eq:adwin}
+\end{equation}
+where $\mu_{W_0},\mu_{W_1}$ are the means of the two parts, $\sigma_W^2$ is the variance of $W$ and $\delta_A = 0.002$; $a_e$ records whether a cut occurs while $E_e$ is read.
+Third, the breadth $b_e$ is the share of $E_e$ above $\tau_e$, the 99th
+percentile of $s_{\text{surp}}$ on $R_e$ (about 0.01 for an unchanged stream).
+The decision is
+\begin{equation}
+d_e = \begin{cases}
+\textsf{first} & e = 1,\\
+\textsf{stable} & p_e \ge \alpha \text{ and no cut } (a_e = 0),\\
+\textsf{regime} & (p_e < \alpha \text{ or } a_e = 1) \text{ and } b_e \ge \beta,\\
+\textsf{anomaly} & (p_e < \alpha \text{ or } a_e = 1) \text{ and } b_e < \beta,
+\end{cases}
+\label{eq:gate}
+\end{equation}
+with $\alpha = 0.01$ and $\beta = 0.05$. A broad shift (\textsf{regime}) is a
+candidate regime change and goes to the analyst for confirmation; our
+simulated analyst confirms it when fewer than half of the records above
+$\tau_e$ are known fraud. A confirmed change is consolidated by training on all
+of $E_e$; otherwise, and for a narrow shift (\textsf{anomaly}), the records
+above $\tau_e$ stay alerts and are left out of training (Eq.~\eqref{eq:gated}).
+
 \subsection{M4: Reason codes and feedback}\label{sec:m4}
-\todo{Per-field surprisal $\ell_j$ gives the top-3 reasons; feedback re-ranking.}
-\subsection{M5: Governance and safety}
-\todo{Canary set, versioning, rollback rule, model-card report \citep{mitchell2019model} aligned with E-23.}
+The alerts of $E_e$ are the $\lceil 0.01\,|E_e|\rceil$ records with the highest
+(re-ranked) score, a fixed alert budget of 1\%. The reason codes of an alert
+$r$ are the three fields with the largest surprisal $\ell_j(r; e_j)$. The
+simulated analyst returns a verdict for each alert from the evaluation labels:
+fraud, normal, or no verdict when the label is unknown. Verdicts arrive after
+$E_e$ has been scored, so they act from the next experience on. Records
+confirmed as normal join $\mathcal{N}_e$ in Eq.~\eqref{eq:replay}, and a later
+record close to one of them in latent space is down-weighted,
+\begin{equation}
+s'(r) = s_{\text{surp}}(r)\,\Bigl(1 - \gamma\,\mathbb{1}\bigl[\min_{n\in\mathcal{N}_{e-1}} \lVert z(r) - z(n)\rVert_2 \le \varepsilon_e\bigr]\Bigr),
+\label{eq:rerank}
+\end{equation}
+with $\gamma = 0.5$ and $\varepsilon_e$ the 1st percentile of the latent
+distance between 2{,}000 random pairs of records of $E_e$, so that only
+near-duplicates of a dismissed alert are affected. A false alert in $E_e$ that
+lies within $\varepsilon_e$ of a confirmed normal counts as a repeat false
+alert, which the re-ranking aims to remove.
+
+\subsection{M5: Governance and safety}\label{sec:m5}
+A canary set $C = C^{+}\cup C^{-}$ is frozen before training and never trained
+on. $C^{-}$ holds 500 normal records held out from $E_1$. $C^{+}$ holds up to
+100 known-fraud records that no experience contains, or, when every
+known-fraud record belongs to some experience, fraud records held out from
+$E_1$. After every update the canary recall is
+\begin{equation}
+R_c(\theta) = \frac{1}{|C^{+}|}\sum_{r\in C^{+}} \mathbb{1}\bigl[s_{\text{surp}}(r;\theta) > t(\theta)\bigr],\qquad
+t(\theta) = Q_{0.99}\bigl\{ s_{\text{surp}}(r;\theta) : r\in C^{-} \bigr\},
+\label{eq:canary-recall}
+\end{equation}
+so the threshold is calibrated to a 1\% false-positive rate on known-good
+records under each model version; in the uncalibrated variant, $t$ is fixed
+at its value under the first model. Equation~\eqref{eq:canary} turns $R_c$
+into an accept or rollback decision. Every accepted version is saved, and each
+decision is written to an audit log with the fields of the E-23 lifecycle
+\citep{osfi2025e23}: data (canary sizes), model version, validation ($R_c$,
+false-positive rate, threshold, reference recall), decision (accepted or
+rolled back, restored version) and monitoring (the gate decision), in the
+spirit of a model card \citep{mitchell2019model}.
+
 
 % ---------------------------------------------------------------------
 \section{Experiments}\label{sec:experiments}
