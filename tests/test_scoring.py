@@ -7,7 +7,7 @@ from sklearn.metrics import average_precision_score
 
 from controltower.data.payments import GLOBAL_ANOMALY, encode, inject_anomalies, load_yaml, select_top_departments
 from controltower.metrics import reason_codes
-from controltower.scoring import SCORERS, frequency_features, score
+from controltower.scoring import SCORERS, fused, frequency_features, percentile_rank, score
 from controltower.training.loop import run_regime
 from test_pipeline import CFG, fake_payments
 
@@ -99,3 +99,19 @@ def test_bad_inputs(data, split):
         score("bogus", None, data, *split)
     with pytest.raises(ValueError):
         score("field_surprisal", None, data, *split)
+
+
+def test_percentile_rank():
+    ref = np.array([1.0, 2.0, 3.0, 4.0])
+    np.testing.assert_allclose(percentile_rank([0.0, 2.0, 2.5, 9.0], ref), [0.0, 0.375, 0.5, 1.0])
+
+
+def test_fused(data, split, models):
+    s, parts = fused(models["masked"], data, *split, seed=0, return_parts=True)
+    assert s.shape == (len(split[1]),) and ((s >= 0) & (s <= 1)).all()
+    assert set(parts) == {"recon_error", "field_surprisal", "latent_distance"}
+    assert np.array_equal(s, score("fused", models["masked"], data, *split, seed=0))  # seeded
+    y = data.group[split[1]] == GLOBAL_ANOMALY
+    assert s[y].mean() > s[~y].mean()
+    with pytest.raises(ValueError):
+        score("fused", None, data, *split)

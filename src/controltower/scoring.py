@@ -25,6 +25,13 @@
   numerical fields; ``IsolationForest(n_estimators=200, contamination="auto",
   random_state=seed)`` fitted on ``train_idx``; score = ``-score_samples``.
 
+* ``fused`` - mean percentile rank of ``recon_error``, ``field_surprisal`` and ``latent_distance``
+  (changelog #45, ablation 2). ``train_idx`` (subsampled to at most ``max_reference`` = 20,000 records) is split
+  at random into two halves: the first is the k-NN reference of ``latent_distance``, the second is the
+  calibration set. Each score of a record is replaced by its rank among the calibration set's scores
+  (share of calibration records with a lower score, in [0, 1]), and the three ranks are averaged. Splitting keeps
+  calibration records from counting themselves among their own neighbours.
+
 ``per_field`` is only defined for ``recon_error`` and ``field_surprisal``.
 """
 from __future__ import annotations
@@ -39,7 +46,9 @@ from controltower.models.masked import MaskedFeatureModel
 from controltower.training.loop import score_records, tensors
 from controltower.training.strategies import embed
 
-SCORERS = ("recon_error", "field_surprisal", "latent_distance", "isolation_forest")
+SCORERS = ("recon_error", "field_surprisal", "latent_distance", "isolation_forest")  # Week 2 scripts loop over these
+ALL_SCORERS = SCORERS + ("fused",)
+FUSED_PARTS = ("recon_error", "field_surprisal", "latent_distance")
 MAX_REFERENCE = 20_000
 
 
@@ -98,12 +107,45 @@ def isolation_forest(data, train_idx, eval_idx, *, seed=0) -> np.ndarray:
     return -forest.score_samples(frequency_features(data, train_idx, eval_idx))
 
 
+def percentile_rank(values: np.ndarray, reference: np.ndarray) -> np.ndarray:
+    """Share of ``reference`` strictly below each value (ties count half)."""
+    ref = np.sort(np.asarray(reference, dtype=np.float64))
+    v = np.asarray(values, dtype=np.float64)
+    lo, hi = np.searchsorted(ref, v, "left"), np.searchsorted(ref, v, "right")
+    return (lo + hi) / (2.0 * max(len(ref), 1))
+
+
+def fused(model, data, train_idx, eval_idx, *, seed=0, k=10, device="cpu", batch=2048,
+          max_reference: int = MAX_REFERENCE, return_parts: bool = False):
+    """Mean percentile rank of the three model-based scorers (see module docstring). With
+    ``return_parts`` also returns ``{scorer: raw scores of eval_idx}``."""
+    rng = np.random.default_rng(seed)
+    ref = np.asarray(train_idx)
+    if len(ref) > max_reference:
+        ref = rng.choice(ref, max_reference, replace=False)
+    ref = rng.permutation(ref)
+    knn_ref, cal = np.sort(ref[: len(ref) // 2]), np.sort(ref[len(ref) // 2:])
+    if len(knn_ref) == 0 or len(cal) == 0:
+        raise ValueError("fused needs at least 2 reference records")
+    model.to(device)
+    both = np.concatenate([cal, np.asarray(eval_idx)])
+    raw = {
+        "recon_error": recon_error(model, data, both, device=device, batch=batch),
+        "field_surprisal": field_surprisal(model, data, both, device=device, batch=batch),
+        "latent_distance": latent_distance(model, data, knn_ref, both, k=k, device=device, batch=batch,
+                                           max_reference=len(knn_ref)),
+    }
+    n = len(cal)
+    out = np.mean([percentile_rank(r[n:], r[:n]) for r in raw.values()], axis=0)
+    return (out, {s: r[n:] for s, r in raw.items()}) if return_parts else out
+
+
 def score(name: str, model, data: TabularData, train_idx: np.ndarray, eval_idx: np.ndarray, *,
           seed: int = 0, k: int = 10, device="cpu", batch: int = 2048, per_field: bool = False) -> np.ndarray:
     """Score ``eval_idx`` with scorer ``name`` (see module docstring). ``train_idx`` is the
     reference/fit set for ``latent_distance`` and ``isolation_forest`` (ignored otherwise)."""
-    if name not in SCORERS:
-        raise ValueError(f"scorer must be one of {SCORERS}")
+    if name not in ALL_SCORERS:
+        raise ValueError(f"scorer must be one of {ALL_SCORERS}")
     train_idx, eval_idx = np.asarray(train_idx, dtype=np.int64), np.asarray(eval_idx, dtype=np.int64)
     if per_field and name not in ("recon_error", "field_surprisal"):
         raise ValueError(f"per_field is not defined for {name!r}")
@@ -111,6 +153,8 @@ def score(name: str, model, data: TabularData, train_idx: np.ndarray, eval_idx: 
         return isolation_forest(data, train_idx, eval_idx, seed=seed)
     if model is None:
         raise ValueError(f"scorer {name!r} needs a trained model")
+    if name == "fused":
+        return fused(model, data, train_idx, eval_idx, seed=seed, k=k, device=device, batch=batch)
     if name == "recon_error":
         return recon_error(model, data, eval_idx, device=device, batch=batch, per_field=per_field)
     if name == "field_surprisal":

@@ -38,3 +38,6 @@ variants:
   no_feedback:     {gate: true,  feedback: false, rollback: true,  calibrate: true}
   no_rollback:     {gate: true,  feedback: true,  rollback: false, calibrate: true}
   fixed_threshold: {gate: true,  feedback: true,  rollback: true,  calibrate: false}
+evaluation:
+  equal_recall: 0.8        # alert volume = share of records alerted to catch 80% of the known fraud (hypothesis metric)
+  alert_budget: 0.01       # Recall@1% / false alerts budget for every run; ablation 5 changes only feedback.budget

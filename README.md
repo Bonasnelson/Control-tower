@@ -83,6 +83,20 @@ are in `configs/pipeline.yaml` and `configs/train.yaml`. Outputs, one file set p
 canary decisions); accepted model versions go to `results/pipeline/versions/` (gitignored); every run is listed in
 `results/logs/pipeline_runs.md` with its command and git commit.
 
+### Final runs, baselines and ablations (Week 4)
+
+```bash
+python scripts/run_queue.py --list                    # every final run (plan: docs/design/week4_runs.md) and its status
+python scripts/run_queue.py --workers 4 --threads 3   # run what is missing -> results/final/ (resumable)
+python scripts/run_pipeline.py --dataset chicago --variant off --regime quarterly --name quarterly --out-dir results/final
+python scripts/run_scoring_ablation.py --dataset chicago --seeds 0 1 2   # ablation 2: re-score saved versions
+python scripts/make_tables.py                         # report/tables/*.tex, report/figures/*.pdf, results/tables/*.md
+```
+
+Baselines (`--regime`): `sel`, `jel`, `quarterly`, `window` (fresh masked model), `iforest`, `xgboost`
+(`src/controltower/stream_baselines.py`). `--set section.key=value` overrides a config value; `--name` names the
+outputs. Every row also holds the alert volume at 80% recall, the hypothesis metric.
+
 ## Demo dashboard
 
 A read-only web dashboard for the demo. It shows only numbers read from files in `results/`; anything not

@@ -44,3 +44,6 @@ ProjReportTemplate/ProjReportTemplate/ReportTemplate.pdf
 ProjReportTemplate/__MACOSX/ProjReportTemplate/._ReportTemplate.pdf
 ProjReportTemplate/ProjReportTemplate/ReportTemplate.tex
 ProjReportTemplate/
+# per-experience scores of the pipeline runs (large; regenerate with scripts/run_pipeline.py)
+results/pipeline/scores/
+results/final/scores/

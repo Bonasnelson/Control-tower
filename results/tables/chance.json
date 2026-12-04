@@ -1,0 +1,17 @@
+{
+ "philadelphia": {
+  "auprc": 0.003052238119911408,
+  "alert_volume": 0.8,
+  "seeds": 5
+ },
+ "chicago": {
+  "auprc": 0.003395748315179075,
+  "alert_volume": 0.8,
+  "seeds": 5
+ },
+ "elliptic": {
+  "auprc": 0.12783542657801494,
+  "alert_volume": 0.8,
+  "seeds": 1
+ }
+}

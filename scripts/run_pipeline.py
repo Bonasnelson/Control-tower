@@ -12,6 +12,14 @@ Predict-then-learn over 10 experiences. For every experience E_e (e >= 2):
     python scripts/run_pipeline.py --dataset philadelphia --seeds 0 1 2
     python scripts/run_pipeline.py --dataset elliptic --seeds 0 --variant off
     python scripts/run_pipeline.py --dataset chicago --quick            # 2 epochs, smoke run
+    # Week 4 (docs/design/week4_runs.md): baselines and ablations, outputs in results/final/
+    python scripts/run_pipeline.py --dataset chicago --variant off --regime quarterly --name quarterly --out-dir results/final
+    python scripts/run_pipeline.py --dataset chicago --set train.mask_ratio=0.15 --name mask015 --out-dir results/final
+
+--regime: continual (default) or a baseline (sel, jel, quarterly, window, iforest, xgboost; see
+controltower.stream_baselines). --set SECTION.KEY=VALUE overrides configs (train.* = configs/train.yaml).
+--name sets the output name (default: the variant). Each row also has the alert volume at equal recall
+(configs/pipeline.yaml evaluation.equal_recall) and the scores are saved to <out-dir>/scores/<name>.npz.
 
 Settings: configs/pipeline.yaml (modules, variants) and configs/train.yaml (model, training).
 Outputs, one set per (dataset, variant, seed) so seeds can run in parallel:
@@ -35,6 +43,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import torch
+import yaml
 
 from controltower.data.elliptic_adapter import evaluate_labelled, to_tabular
 from controltower.data.payments import build_experiences, load_or_prepare, load_yaml
@@ -42,6 +51,7 @@ from controltower.drift import DriftGate
 from controltower.feedback import AnalystFeedback
 from controltower.governance import CanaryGovernor, build_canary
 from controltower.training.loop import build_model, score_records, set_seed, train_experience
+from controltower.stream_baselines import FRESH, MODEL_FREE, REGIMES, alert_volume, iforest_scores, retrain_window, xgboost_scores
 from controltower.training.strategies import EWC, ReplayBuffer, combine_hooks
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -79,40 +89,61 @@ def git_commit() -> str:
 
 def run_seed(dataset: str, variant: str, seed: int, pcfg: dict, tcfg: dict, out_dir: Path, tag: str,
              root: Path = ROOT, elliptic_root: Path | None = None, log=print,
-             loaded: tuple | None = None) -> tuple[list[dict], dict]:
+             loaded: tuple | None = None, regime: str = "continual", scores_path: Path | None = None,
+             threads: int = 1, run_name: str | None = None) -> tuple[list[dict], dict]:
     """One seed. ``loaded``: optional ``(data, experiences, labels, info)`` instead of loading
-    ``dataset`` from disk (used by the tests)."""
+    ``dataset`` from disk (used by the tests). ``regime``: ``continual`` (our pipeline) or a baseline of
+    :mod:`controltower.stream_baselines`. ``scores_path``: optional ``.npz`` for the per-experience scores."""
+    if regime not in REGIMES:
+        raise ValueError(f"regime must be one of {REGIMES}")
     v = pcfg["variants"][variant]
+    if regime != "continual" and (v["gate"] or v["feedback"] or v["rollback"]):
+        raise ValueError("baseline regimes run with the modules off (use --variant off)")
     data, exps, labels, info = loaded if loaded is not None else load_dataset(dataset, pcfg, seed, root, elliptic_root)
     set_seed(seed)
     rng = np.random.default_rng(seed)
     ccfg = dict(pcfg["canary"]) | {"enabled": v["rollback"], "calibrate": v["calibrate"]}
     good, bad, exps, canary_source = build_canary(exps, labels, ccfg["n_good"], ccfg["max_bad"],
                                                   np.random.default_rng(seed))
-    model = build_model(pcfg["model"], data, tcfg)
-    buf = ReplayBuffer(data, tcfg["buffer_size"], pcfg["strategy"]["replay_rule"], seed=seed,
-                       max_candidates=tcfg.get("buffer_candidates", 5000))
-    parts = [buf]
-    if pcfg["strategy"].get("ewc"):
+    neural = regime not in MODEL_FREE
+    model = build_model(pcfg["model"], data, tcfg) if neural else None
+    rule = pcfg["strategy"].get("replay_rule") or "none"
+    buf = None
+    parts = []
+    if regime == "continual" and rule != "none":
+        buf = ReplayBuffer(data, tcfg["buffer_size"], rule, seed=seed,
+                           max_candidates=tcfg.get("buffer_candidates", 5000),
+                           filter_q=tcfg.get("buffer_filter_q", 0.05))
+        parts.append(buf)
+    if regime == "continual" and pcfg["strategy"].get("ewc"):
         parts.append(EWC(data, tcfg["ewc_lambda"], n_samples=tcfg.get("ewc_samples", 2048), seed=seed))
     fb = AnalystFeedback(data, labels, pcfg["feedback"], seed=seed) if v["feedback"] else None
     if fb is not None:
         parts.append(fb)  # confirmed normals join the replayed data
-    hooks = combine_hooks(*parts)
-    gate = DriftGate(data, pcfg["gate"], reference=buf.replay_indices, labels=labels, seed=seed) if v["gate"] else None
-    run_id = f"{dataset}_{variant}{tag}_s{seed}"
-    gov = CanaryGovernor(data, good, bad, ccfg, version_dir=out_dir / "versions", run_id=run_id)
-    budget = pcfg["feedback"]["budget"]
-    rows, reviews, t0 = [], [], time.perf_counter()
+    hooks = combine_hooks(*parts) if parts else None
+    gate = (DriftGate(data, pcfg["gate"], reference=buf.replay_indices if buf else None, labels=labels, seed=seed)
+            if v["gate"] else None)
+    run_id = f"{dataset}_{run_name or variant}{tag}_s{seed}"
+    gov = CanaryGovernor(data, good, bad, ccfg, version_dir=out_dir / "versions", run_id=run_id) if neural else None
+    budget = pcfg.get("evaluation", {}).get("alert_budget", 0.01)  # metric budget; M4 uses feedback.budget
+    recall_target = pcfg.get("evaluation", {}).get("equal_recall", 0.8)
+    rows, reviews, saved, t0 = [], [], {}, time.perf_counter()
     log(f"[{run_id}] {len(data):,} records, {len(exps)} experiences, canary {len(good)} good / {len(bad)} bad "
-        f"({canary_source}), modules {v}")
+        f"({canary_source}), regime {regime}, replay {rule}, ewc {bool(pcfg['strategy'].get('ewc'))}, modules {v}")
     for e, idx in enumerate(exps):
-        row = {"dataset": dataset, "variant": variant, "seed": seed, "experience": e + 1, "n": int(len(idx)),
-               "n_fraud": int((labels[idx] == 1).sum())}
+        row = {"dataset": dataset, "variant": variant, "name": run_name or variant, "regime": regime, "seed": seed,
+               "experience": e + 1, "n": int(len(idx)), "n_fraud": int((labels[idx] == 1).sum())}
         if "steps" in info:
             row["steps"] = info["steps"][e]
+        s = None
         if e > 0:  # predict before learning
-            s = score_records(model, data, idx)
+            past = np.concatenate(exps[:e])
+            if regime == "iforest":
+                s = iforest_scores(data, past, idx, seed=seed, threads=threads)
+            elif regime == "xgboost":
+                s, row["xgb_labelled"] = xgboost_scores(data, labels, past, idx, seed=seed, threads=threads)
+            else:
+                s = score_records(model, data, idx)
             row.update({f"raw_{k}": val for k, val in evaluate_labelled(s, labels[idx], budget).items()
                         if k in ("auprc", "recall_at_1pct")})
             s_final, near = s, None
@@ -121,33 +152,75 @@ def run_seed(dataset: str, variant: str, seed: int, pcfg: dict, tcfg: dict, out_
                 near = st.pop("_near")
                 row.update(st)
             ev = evaluate_labelled(s_final, labels[idx], budget)
-            row.update(auprc=ev["auprc"], recall_at_1pct=ev["recall_at_1pct"])
+            row.update(auprc=ev["auprc"], recall_at_1pct=ev["recall_at_1pct"],
+                       alert_volume=alert_volume(s_final, labels[idx], recall_target),
+                       n_alerts=max(1, int(np.ceil(budget * len(idx)))),
+                       false_alerts_budget=int((labels[idx][np.argsort(-np.asarray(s_final), kind="stable")[
+                           :max(1, int(np.ceil(budget * len(idx))))]] == 0).sum()))
+            saved[f"E{e + 1}_idx"], saved[f"E{e + 1}_score"] = idx, np.asarray(s_final, dtype=np.float32)
             if fb is not None:
                 rv = fb.review(model, idx, s_final, near=near)
                 reviews.append({"experience": e + 1, **rv})
                 row.update({k: val for k, val in rv.items() if k != "alerts"})
         if gate is not None:
-            keep, rep = gate.assess(model, e, idx, new_scores=s if e > 0 else None)
+            keep, rep = gate.assess(model, e, idx, new_scores=s)
             row.update({f"gate_{k}": val for k, val in rep.as_dict().items() if k != "experience"})
         else:
             keep = idx
         row["n_trained"] = int(len(keep))
-        losses = train_experience(model, data, keep, tcfg, rng, hooks)
-        row["final_train_loss"] = losses[-1]
-        entry = gov.commit(model, e + 1, extra={"gate": row.get("gate_decision")})
-        row.update(canary_recall=entry["validation"]["canary_recall"], canary_fpr=entry["validation"]["canary_fpr"],
-                   canary_threshold=entry["validation"]["threshold"], canary_decision=entry["decision"],
-                   canary_recall_after=entry["canary_recall_after"], seconds=round(time.perf_counter() - t0, 1))
+        t_train = time.perf_counter()
+        if regime == "continual":
+            row["final_train_loss"] = train_experience(model, data, keep, tcfg, rng, hooks)[-1]
+        elif regime in FRESH and (win := retrain_window(regime, e)) is not None:
+            torch.manual_seed(seed * 1000 + e)
+            model = build_model(pcfg["model"], data, tcfg)
+            train_idx = np.concatenate([exps[k] for k in win])
+            row["n_trained"] = int(len(train_idx))
+            row["final_train_loss"] = train_experience(model, data, train_idx, tcfg, rng)[-1]
+        else:
+            row["n_trained"] = 0
+        row["train_seconds"] = round(time.perf_counter() - t_train, 1)
+        if gov is not None:
+            entry = gov.commit(model, e + 1, extra={"gate": row.get("gate_decision")})
+            row.update(canary_recall=entry["validation"]["canary_recall"], canary_fpr=entry["validation"]["canary_fpr"],
+                       canary_threshold=entry["validation"]["threshold"], canary_decision=entry["decision"],
+                       canary_recall_after=entry["canary_recall_after"])
+            dec = entry["decision"]
+        else:
+            row.update(canary_decision="n/a")
+            dec = "n/a"
+        row["seconds"] = round(time.perf_counter() - t0, 1)
         rows.append(row)
         log(f"[{run_id}] E{e + 1}: n={row['n']} fraud={row['n_fraud']} AUPRC={row.get('auprc', float('nan')):.3f} "
             f"R@1%={row.get('recall_at_1pct', float('nan')):.2f} gate={row.get('gate_decision', '-')} "
-            f"trained={row['n_trained']} canary={row['canary_recall']:.2f} {entry['decision']} ({row['seconds']:.0f}s)")
-    audit = {"run": run_id, "dataset": dataset, "variant": variant, "seed": seed, "modules": v, "info": info,
+            f"trained={row['n_trained']} canary={row.get('canary_recall', float('nan')):.2f} {dec} ({row['seconds']:.0f}s)")
+    if scores_path is not None and saved:
+        scores_path.parent.mkdir(parents=True, exist_ok=True)
+        np.savez_compressed(scores_path, labels_note=np.array("labels: results are joined with the dataset"),
+                            **saved)
+    mem = None
+    if buf is not None:
+        mem = round(tcfg["buffer_size"] * (8 * data.cat.shape[1] + 4 * data.num.shape[1]) / 2 ** 20, 4)
+    audit = {"run": run_id, "dataset": dataset, "variant": variant, "name": run_name or variant, "regime": regime,
+             "seed": seed, "modules": v, "info": info, "buffer_mb": mem,
              "canary": {"good": int(len(good)), "bad": int(len(bad)), "bad_source": canary_source},
-             "config": {"pipeline": {k: pcfg[k] for k in ("gate", "feedback", "canary", "strategy")},
+             "config": {"pipeline": {k: pcfg.get(k) for k in ("gate", "feedback", "canary", "strategy", "evaluation")},
                         "train": tcfg},
-             "gate_reports": gate.report_rows() if gate else [], "analyst_reviews": reviews, "canary_log": gov.log}
+             "gate_reports": gate.report_rows() if gate else [], "analyst_reviews": reviews,
+             "canary_log": gov.log if gov else []}
     return rows, audit
+
+
+def apply_overrides(pcfg: dict, tcfg: dict, sets: list[str]) -> None:
+    """``section.key=value`` (value parsed as YAML); section ``train`` edits configs/train.yaml's model block,
+    any other section edits configs/pipeline.yaml."""
+    for item in sets:
+        key, _, val = item.partition("=")
+        section, _, name = key.partition(".")
+        if not name or not _:
+            raise ValueError(f"--set expects section.key=value, got {item!r}")
+        target = tcfg if section == "train" else pcfg.setdefault(section, {})
+        target[name] = yaml.safe_load(val)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -162,6 +235,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--root", type=Path, default=ROOT, help="project root holding data/ and configs/")
     ap.add_argument("--elliptic-root", type=Path, default=None)
     ap.add_argument("--no-run-log", action="store_true")
+    ap.add_argument("--regime", default="continual", choices=REGIMES,
+                    help="continual (our pipeline) or a baseline of controltower.stream_baselines")
+    ap.add_argument("--name", default=None, help="output name (default: the variant), e.g. sft, quarterly, ewc1e3")
+    ap.add_argument("--set", dest="sets", action="append", default=[], metavar="SECTION.KEY=VALUE",
+                    help="override a config value, e.g. train.mask_ratio=0.15 or strategy.replay_rule=none")
+    ap.add_argument("--no-scores", action="store_true", help="do not save per-experience scores (.npz)")
     a = ap.parse_args(argv)
     torch.set_num_threads(a.threads)
     pcfg = load_yaml(ROOT / "configs" / "pipeline.yaml")
@@ -172,14 +251,19 @@ def main(argv: list[str] | None = None) -> int:
         a.epochs = a.epochs or 2
     if a.epochs is not None:
         tcfg["epochs"] = a.epochs
+    apply_overrides(pcfg, tcfg, a.sets)
     tag = "_quick" if a.quick else ""
+    name = a.name or a.variant
     a.out_dir.mkdir(parents=True, exist_ok=True)
     commit, start = git_commit(), time.strftime("%Y-%m-%d %H:%M:%S")
     for seed in a.seeds:
+        stem = a.out_dir / f"{a.dataset}_{name}{tag}_s{seed}"
         rows, audit = run_seed(a.dataset, a.variant, seed, pcfg, tcfg, a.out_dir, tag, a.root, a.elliptic_root,
-                               log=lambda m: print(m, flush=True))
-        audit.update(commit=commit, command=" ".join([Path(sys.argv[0]).name] + (argv or sys.argv[1:])))
-        stem = a.out_dir / f"{a.dataset}_{a.variant}{tag}_s{seed}"
+                               log=lambda m: print(m, flush=True), regime=a.regime, threads=a.threads,
+                               scores_path=None if a.no_scores else a.out_dir / "scores" / f"{stem.name}.npz",
+                               run_name=name)
+        audit.update(commit=commit, command=" ".join([Path(sys.argv[0]).name] + (argv or sys.argv[1:])),
+                     overrides=a.sets)
         pd.DataFrame(rows).to_csv(f"{stem}.csv", index=False)
         Path(f"{stem}_audit.json").write_text(json.dumps(audit, indent=1, default=str), encoding="utf-8")
         print(f"wrote {stem}.csv", flush=True)
