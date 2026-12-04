@@ -64,6 +64,25 @@ of the linear scenario with a 2,000-record random replay buffer; scored on E10, 
 | Latent k-NN distance | 0.23 ± 0.03 | 0.32 ± 0.06 | 0.25 ± 0.06 | 0.53 ± 0.08 |
 | Isolation forest | 0.36 ± 0.07 | 0.53 ± 0.03 | 0.23 ± 0.06 | 0.43 ± 0.03 |
 
+## End-to-end pipeline (M1–M5) on the three datasets
+
+```bash
+python scripts/download_data.py --elliptic   # Elliptic CSVs from the public PyTorch Geometric mirror -> data/elliptic/
+python scripts/run_pipeline.py --dataset philadelphia --seeds 0 1 2
+python scripts/run_pipeline.py --dataset chicago --seeds 0 1 2
+python scripts/run_pipeline.py --dataset elliptic --seeds 0 1 2
+python scripts/run_pipeline.py --dataset chicago --quick         # 2-epoch smoke run (_quick outputs)
+python scripts/run_pipeline.py --dataset chicago --variant off   # modules off (v1 on the same data); see configs/pipeline.yaml
+```
+
+Per experience: score before learning (M1), alerts with top-3 reason codes and simulated analyst feedback (M4), drift gate
+(M3, `src/controltower/drift.py`, design in `docs/design/drift_gate.md`), fine-tuning with random replay (M1/M2), and
+canary accept / rollback (M5). Cities use the `linear_spread` scenario, Elliptic 5 time steps per experience. Settings
+are in `configs/pipeline.yaml` and `configs/train.yaml`. Outputs, one file set per seed:
+`results/pipeline/<dataset>_<variant>_s<seed>.csv` and `..._audit.json` (gate reports, analyst reviews with reason codes,
+canary decisions); accepted model versions go to `results/pipeline/versions/` (gitignored); every run is listed in
+`results/logs/pipeline_runs.md` with its command and git commit.
+
 ## Demo dashboard
 
 A read-only web dashboard for the demo. It shows only numbers read from files in `results/`; anything not
@@ -88,7 +107,8 @@ On Windows with several Pythons installed, use `py -3.12` instead of `python` in
 | Scoring | v1 scorers: AUPRC and Recall@1% with ± std, all metrics | `results/v1_<city>_scoring.csv` |
 | Strategies | none / EWC / replay (3 rules) / EWC+replay on E10 (seed 0), replay-buffer composition | `results/strategies_<city>.csv`, `results/dashboard/<city>_buffer.json` (`python scripts/run_strategies.py`) |
 | Alerts | top-1% records on E10, per-field surprisal, reason codes | `results/dashboard/<city>_alerts.json` (`python scripts/export_dashboard_data.py`) |
-| Elliptic | blocked until the Kaggle files are in `data/elliptic/`; what is ready | `data/elliptic/`, `src/controltower/data/elliptic.py` |
+| Drift gate | per experience: gate decision, breadth, records kept out of training, canary recall and rollbacks (all three datasets) | `results/pipeline/<dataset>_full_s<seed>.csv` (`python scripts/run_pipeline.py`) |
+| Elliptic | data files present or missing; what is tested | `data/elliptic/`, `src/controltower/data/elliptic.py` |
 
 Checks: `python -m pytest -q -p no:cacheprovider tests/test_api.py` (API), and in `app/web`:
 `npm run typecheck`, `npm run build`, and `node --experimental-strip-types --no-warnings checks/<page>_values.ts`
@@ -101,7 +121,9 @@ configs/                 city configs, training hyper-parameters, decay scenario
 src/controltower/
   data/payments.py       Philadelphia & Chicago: top-10 departments, anomaly injection, encoding, 10 experiences
   data/elliptic.py       Elliptic Bitcoin: loader, edge features, delayed-label stream, npz cache
-                         (data from Kaggle; tested on synthetic CSVs only so far)
+  drift.py               M3 drift gate: latent MMD test, ADWIN, breadth, gated update
+  feedback.py            M4 reason codes, simulated analyst, re-ranking, confirmed normals for replay
+  governance.py          M5 canary set, calibrated threshold, rollback, audit log
   models/autoencoder.py  baseline one-hot autoencoder (Hemati et al., 2022)
   models/masked.py       M1 masked-feature model (embeddings + masked reconstruction, per-field scores)
   training/loop.py       training loop; regimes single / joint / finetune; hooks for EWC & replay (Week 2)
@@ -121,7 +143,7 @@ docs/meetings/           agendas + .ics invites; docs/literature/ novelty check
 |---|---|---|
 | Philadelphia City Payments FY2017 | OpenDataPhilly (Carto table `city_payments_fy2017`) | 238,894 raw; 180,684 in the top-10 departments |
 | Chicago Payments | data.cityofchicago.org `s4vu-giwb` (rows with a department) | 192,175 raw; 134,563 in the top-10 departments |
-| Elliptic Bitcoin | Kaggle `ellipticco/elliptic-data-set` (manual download to `data/elliptic/`) | 203,769 tx |
+| Elliptic Bitcoin | Kaggle `ellipticco/elliptic-data-set` (login), same files on the PyTorch Geometric mirror: `python scripts/download_data.py --elliptic` | 203,769 tx, 49 time steps |
 
 ## Deviations from the paper's setup (please read before comparing numbers)
 

@@ -185,10 +185,9 @@ records together with the replay memory (M1, M2), and the canary test (M5)
 accepts the new version or rolls it back. Labels are never used for training:
 they only drive the simulated analyst, the canary set and the evaluation.
 
-\input{figures/pipeline}
-
 \subsection{M1: Masked-feature continual detector}
 \input{figures/architecture}
+\input{figures/pipeline}
 Figure~\ref{fig:architecture} shows the architecture of the masked-feature model.
 Each record has categorical fields $c_1,\dots,c_F$ and numerical fields
 $x_1,\dots,x_K$. Field $j$ is mapped to a token $t_j\in\mathbb{R}^d$ (an
@@ -241,7 +240,9 @@ reshuffled into mini-batches of 256. Here $G_e\subseteq E_e$ is the part of the
 new experience that the drift gate admits (Eq.~\eqref{eq:gated}),
 $\mathcal{M}_{e-1}$ is the replay memory after $E_{e-1}$ (Section~\ref{sec:m2}),
 and $\mathcal{N}_e$ holds the most recent records that the analyst confirmed as
-normal up to and including $E_e$ (Section~\ref{sec:m4}). After training, the
+normal up to and including $E_e$ (Section~\ref{sec:m4}). The three index sets
+are concatenated, so a record that belongs to two of them is seen twice per
+epoch. After training, the
 memory is refreshed from $G_e$ only, so a record the gate rejects never enters
 the memory. The gate admits
 \begin{equation}

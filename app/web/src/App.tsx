@@ -5,19 +5,20 @@ import Scoring from "./pages/Scoring";
 import Alerts from "./pages/Alerts";
 import Elliptic from "./pages/Elliptic";
 import Strategies from "./pages/Strategies";
+import DriftGate from "./pages/DriftGate";
 
 export { PageHeader } from "./components/ui";
 
-export type Page = "overview" | "stream" | "scoring" | "strategies" | "alerts" | "elliptic";
+export type Page = "overview" | "stream" | "scoring" | "strategies" | "alerts" | "gate" | "elliptic";
 const NAV: { id: Page; label: string }[] = [
   { id: "overview", label: "Overview" },
   { id: "stream", label: "Data stream" },
   { id: "scoring", label: "Scoring" },
   { id: "strategies", label: "Strategies" },
   { id: "alerts", label: "Alerts" },
+  { id: "gate", label: "Drift gate" },
   { id: "elliptic", label: "Elliptic" },
 ];
-const LATER = ["Drift gate", "Analyst feedback", "Canary and rollback"];
 
 const fromHash = (): Page => {
   const h = window.location.hash.slice(1) as Page;
@@ -62,12 +63,6 @@ export default function App() {
                 );
               })}
             </ul>
-            <p className="mt-8 hidden px-3 text-xs text-ink-3 lg:block">Coming with milestones M3–M5</p>
-            <ul className="hidden lg:mt-1 lg:block">
-              {LATER.map((s) => (
-                <li key={s} aria-disabled="true" className="cursor-not-allowed px-3 py-1.5 text-sm text-ink-3">{s}</li>
-              ))}
-            </ul>
           </nav>
           <p className="mt-10 hidden max-w-[24ch] text-xs text-ink-3 lg:block">
             COMP 5116 project. Every number here is read from a file in <code className="font-code">results/</code>.
@@ -79,6 +74,7 @@ export default function App() {
           {page === "scoring" && <Scoring />}
           {page === "strategies" && <Strategies />}
           {page === "alerts" && <Alerts />}
+          {page === "gate" && <DriftGate />}
           {page === "elliptic" && <Elliptic />}
         </main>
       </div>

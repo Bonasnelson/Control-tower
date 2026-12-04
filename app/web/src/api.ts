@@ -114,3 +114,17 @@ export type SpreadResp = {
   status: "ok"; scenario: string; description: string;
   cities: Record<string, { source: string; scenario: string; seeds: number[]; rows: SpreadRow[] }>;
 };
+
+export type PipelineExperience = {
+  experience: string; steps: string | null; seeds: number;
+  n: MeanStd; n_fraud: MeanStd; decisions: Partial<Record<"first" | "stable" | "regime_change" | "anomaly", number>>;
+  confirmed: number; p_value: MeanStd; breadth: MeanStd; adwin_cuts: number;
+  excluded: MeanStd; excluded_injected: MeanStd; canary_recall: MeanStd; rollbacks: number;
+  auprc: MeanStd; recall_at_1pct: MeanStd; false_alerts: MeanStd;
+};
+export type PipelineResp = {
+  status: "ok"; dataset: string; variant: string; seeds: number[]; sources: string[];
+  gate: { alpha: number | null; beta: number | null; q: number | null };
+  totals: { experiences_gated: number; rows: number; rollbacks: number; excluded: number; excluded_injected: number };
+  experiences: PipelineExperience[];
+};

@@ -202,3 +202,27 @@ def test_strategies_linear_spread(monkeypatch, tmp_path):
     assert f["filter_dropped_injected_total"]["mean"] == pytest.approx(102) and f["buffer_injected_used_total"]["mean"] == 1
     assert r["filter_dropped_injected_total"] is None and r["buffer_injected_after_E9"]["mean"] == 2
     assert c.get("/api/strategies").json()["status"] == "pending"   # main endpoint ignores the spread file
+
+
+def test_pipeline_endpoint(monkeypatch, tmp_path):
+    (tmp_path / "results" / "pipeline").mkdir(parents=True)
+    c = load_app(monkeypatch, tmp_path)
+    assert c.get("/api/pipeline/chicago").json()["status"] == "pending"
+    assert c.get("/api/pipeline/nope").status_code == 404
+    head = ("dataset,variant,seed,experience,n,n_fraud,auprc,recall_at_1pct,n_false_alerts,gate_decision,gate_confirmed,"
+            "gate_p_value,gate_adwin_cut,gate_breadth,gate_n_excluded,gate_n_excluded_injected,canary_recall,canary_decision\n")
+    for seed, (dec2, rb) in enumerate([("anomaly", "rolled_back"), ("stable", "accepted")]):
+        (tmp_path / "results" / "pipeline" / f"chicago_full_s{seed}.csv").write_text(
+            head + f"chicago,full,{seed},1,100,0,,,,first,,,False,,0,0,0.5,accepted\n"
+            f"chicago,full,{seed},2,90,10,0.{seed + 4},0.5,2,{dec2},,0.00{seed},True,0.0{seed + 1},{3 - 3 * seed},{2 - 2 * seed},0.6,{rb}\n")
+    (tmp_path / "results" / "pipeline" / "chicago_full_quick_s0.csv").write_text(head)  # smoke run: ignored
+    (tmp_path / "results" / "pipeline" / "chicago_full_s0_audit.json").write_text(
+        json.dumps({"config": {"pipeline": {"gate": {"alpha": 0.01, "beta": 0.05, "q": 0.99}}}}))
+    r = c.get("/api/pipeline/chicago").json()
+    assert r["status"] == "ok" and r["seeds"] == [0, 1] and len(r["sources"]) == 2
+    assert r["gate"] == {"alpha": 0.01, "beta": 0.05, "q": 0.99}
+    e1, e2 = r["experiences"]
+    assert e1["decisions"] == {"first": 2} and e1["auprc"]["n"] == 0
+    assert e2["decisions"] == {"stable": 1, "anomaly": 1} and e2["adwin_cuts"] == 2 and e2["rollbacks"] == 1
+    assert abs(e2["auprc"]["mean"] - 0.45) < 1e-9 and abs(e2["breadth"]["mean"] - 0.015) < 1e-9
+    assert r["totals"] == {"experiences_gated": 1, "rows": 4, "rollbacks": 1, "excluded": 3, "excluded_injected": 2}

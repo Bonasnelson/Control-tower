@@ -39,6 +39,7 @@ PAGES: dict[str, tuple[str, str]] = {
     "strategies": ("Which continual-learning strategy helps?", "does not exist yet"),
     "alerts": ("Records flagged in E10", "does not exist yet"),
     "elliptic": ("Elliptic Bitcoin transactions", "Blocked: the dataset is not in the repository"),
+    "gate": ("Drift gate, feedback and canary", "No full pipeline run yet"),
     # add new pages here (id -> expected h1, text shown when its results are missing)
 }
 WIDTHS = [(1440, 1000), (390, 844)]

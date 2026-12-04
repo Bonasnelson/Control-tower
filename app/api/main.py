@@ -252,14 +252,16 @@ def elliptic() -> dict:
     files = [{"name": f, "present": (data_dir / f).exists()} for f in ELLIPTIC_FILES]
     info = _module_info(ROOT / "src" / "controltower" / "data" / "elliptic.py")
     c = info["constants"]
-    results = sorted(p.name for p in RESULTS.glob("elliptic_*"))
+    results = sorted(p.name for p in RESULTS.glob("elliptic_*")) + sorted(
+        f"pipeline/{p.name}" for p in (RESULTS / "pipeline").glob("elliptic_*_s*.csv") if "_quick_" not in p.name)
     status = "blocked" if not all(f["present"] for f in files) else ("results_present" if results else "data_present")
     return {
         "status": status,
         "data_dir": "data/elliptic/",
         "files": files,
         "source": {"name": "Kaggle: ellipticco/elliptic-data-set", "url": "https://www.kaggle.com/datasets/ellipticco/elliptic-data-set",
-                   "note": "needs a Kaggle login; download and unzip the three CSV files into data/elliptic/"},
+                   "note": "Kaggle needs a login; the same three CSV files are on the public PyTorch Geometric mirror",
+                   "command": "python scripts/download_data.py --elliptic"},
         "expected": {  # from the loader's constants and docstring, not measured
             "local_features": c.get("N_LOCAL"), "aggregated_features": c.get("N_AGG"),
             "time_steps": "1..49", "drift_step": c.get("SHUTDOWN_STEP"),
@@ -389,3 +391,75 @@ def strategies_linear_spread() -> dict:
     return {"status": "ok", "scenario": "linear_spread",
             "description": "anomalies injected in E5-E10 (10 global + 10 local per experience); E10 as in linear",
             "cities": cities}
+
+
+# ------------------------------------------------------------------ pipeline (M1-M5, drift gate)
+PIPELINE_DATASETS = ["philadelphia", "chicago", "elliptic"]
+GATE_DECISIONS = ["first", "stable", "regime_change", "anomaly"]
+PIPELINE_RE = re.compile(r"^(?P<ds>[a-z]+)_(?P<variant>[a-z_]+?)_s(?P<seed>\d+)\.csv$")
+
+
+def _pipeline_files(dataset: str, variant: str) -> list[Path]:
+    """Per-seed CSVs of one dataset/variant; smoke runs (``_quick``) are never shown."""
+    out = []
+    for p in sorted((RESULTS / "pipeline").glob(f"{dataset}_{variant}_s*.csv")):
+        m = PIPELINE_RE.match(p.name)
+        if m and m["ds"] == dataset and m["variant"] == variant:
+            out.append(p)
+    return out
+
+
+@app.get("/api/pipeline/{dataset}")
+def pipeline(dataset: str, variant: str = Query("full")) -> dict:
+    """Drift gate, feedback and canary per experience, mean ± std over the available seeds.
+
+    Reads results/pipeline/<dataset>_<variant>_s<seed>.csv and the matching _audit.json
+    (scripts/run_pipeline.py). Decision and rollback columns are counts over seeds."""
+    if dataset not in PIPELINE_DATASETS or not re.fullmatch(r"[a-z_]+", variant):
+        raise HTTPException(404, f"unknown dataset or variant: {dataset} / {variant}")
+    files = _pipeline_files(dataset, variant)
+    cmd = f"python scripts/run_pipeline.py --dataset {dataset} --variant {variant} --seeds 0 1 2"
+    if not files:
+        return pending(f"results/pipeline/{dataset}_{variant}_s<seed>.csv", cmd)
+    rows = [r for p in files for r in read_csv(p)]
+    seeds = sorted({int(r["seed"]) for r in rows})
+    gate_cfg = {}
+    audits = [RESULTS / "pipeline" / f"{p.stem}_audit.json" for p in files]
+    for a in audits:
+        if a.exists():
+            gate_cfg = json.loads(a.read_text(encoding="utf-8"))["config"]["pipeline"]["gate"]
+            break
+    by_e: dict[int, list[dict]] = {}
+    for r in rows:
+        by_e.setdefault(int(r["experience"]), []).append(r)
+    exps = []
+    for e in sorted(by_e):
+        rs = by_e[e]
+        dec = [r.get("gate_decision") or "" for r in rs]
+        exps.append({
+            "experience": f"E{e}", "steps": rs[0].get("steps") or None, "seeds": len(rs),
+            "n": mean_std([num(r["n"]) for r in rs]), "n_fraud": mean_std([num(r["n_fraud"]) for r in rs]),
+            "decisions": {d: dec.count(d) for d in GATE_DECISIONS if dec.count(d)},
+            "confirmed": sum(1 for r in rs if r.get("gate_confirmed") == "True"),
+            "p_value": mean_std([num(r.get("gate_p_value")) for r in rs]),
+            "breadth": mean_std([num(r.get("gate_breadth")) for r in rs]),
+            "adwin_cuts": sum(1 for r in rs if r.get("gate_adwin_cut") == "True"),
+            "excluded": mean_std([num(r.get("gate_n_excluded")) for r in rs]),
+            "excluded_injected": mean_std([num(r.get("gate_n_excluded_injected")) for r in rs]),
+            "canary_recall": mean_std([num(r["canary_recall"]) for r in rs]),
+            "rollbacks": sum(1 for r in rs if r["canary_decision"] == "rolled_back"),
+            "auprc": mean_std([num(r.get("auprc")) for r in rs]),
+            "recall_at_1pct": mean_std([num(r.get("recall_at_1pct")) for r in rs]),
+            "false_alerts": mean_std([num(r.get("n_false_alerts")) for r in rs]),
+        })
+    return {"status": "ok", "dataset": dataset, "variant": variant, "seeds": seeds,
+            "sources": [f"results/pipeline/{p.name}" for p in files],
+            "gate": {k: gate_cfg.get(k) for k in ("alpha", "beta", "q")},
+            "totals": {
+                "experiences_gated": sum(1 for r in rows if r.get("gate_decision") in ("regime_change", "anomaly")),
+                "rows": len(rows),
+                "rollbacks": sum(1 for r in rows if r["canary_decision"] == "rolled_back"),
+                "excluded": sum(int(num(r.get("gate_n_excluded")) or 0) for r in rows),
+                "excluded_injected": sum(int(num(r.get("gate_n_excluded_injected")) or 0) for r in rows),
+            },
+            "experiences": exps}

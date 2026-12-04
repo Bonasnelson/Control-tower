@@ -5,7 +5,7 @@ import { DataTable, Loader, PageHeader, Panel, Source } from "../components/ui";
 const STATUS_TEXT: Record<EllipticResp["status"], { title: string; body: string }> = {
   blocked: {
     title: "Blocked: the dataset is not in the repository",
-    body: "The Elliptic files need a Kaggle login, so they cannot be downloaded automatically. Until they are in place this page shows no results, only what is ready.",
+    body: "The Elliptic files are not in data/elliptic/ yet. Until they are in place this page shows no results, only what is ready.",
   },
   data_present: {
     title: "Data present, no results yet",
@@ -13,7 +13,7 @@ const STATUS_TEXT: Record<EllipticResp["status"], { title: string; body: string 
   },
   results_present: {
     title: "Data and result files present",
-    body: "Result files exist (listed below). This page does not display them yet.",
+    body: "Result files exist (listed below). The end-to-end pipeline results are shown on the Drift gate page (dataset: Elliptic).",
   },
 };
 
@@ -46,9 +46,9 @@ function EllipticView({ e }: { e: EllipticResp }) {
           columns={[{ key: "f", label: "File" }, { key: "s", label: "Status" }]}
           rows={e.files.map((f) => ({ f: <code className="font-code" translate="no">{f.name}</code>, s: <FileStatus present={f.present} /> }))} />
         <ol className="mt-5 max-w-[72ch] list-inside list-decimal space-y-1 text-sm text-ink-2">
-          <li>Sign in to Kaggle and open <a href={e.source.url} target="_blank" rel="noreferrer"
-            className="text-beacon underline underline-offset-4">{e.source.name}</a>.</li>
-          <li>Download the archive and unzip the three CSV files into <code className="font-code">{e.data_dir}</code>.</li>
+          <li>Run <code className="font-code">python scripts/download_data.py --elliptic</code>: it fetches the three CSV files from the
+            public PyTorch Geometric mirror (no login) and checks their size. The original source is <a href={e.source.url} target="_blank" rel="noreferrer"
+            className="text-beacon underline underline-offset-4">{e.source.name}</a> (login needed).</li>
           <li>Reload this page; the status changes to “Data present”. <code className="font-code">load_elliptic_cached</code> builds the cache <code className="font-code">data/processed/elliptic.npz</code> the first time it runs.</li>
         </ol>
       </Panel>
@@ -66,8 +66,9 @@ function EllipticView({ e }: { e: EllipticResp }) {
         </dl>
       </Panel>
 
-      <Panel title="Ready and tested on synthetic data"
-        lead="These functions in src/controltower/data/elliptic.py run on small synthetic CSVs written by the tests. They have not yet been run on the real files.">
+      <Panel title="Tested on synthetic data"
+        lead={`These functions in src/controltower/data/elliptic.py are tested on small synthetic CSVs written by the tests.${
+          e.status === "results_present" ? " They have also been run on the real files (results below)." : " They have not yet been run on the real files."}`}>
         <ul className="space-y-3">
           {e.ready.map((r) => (
             <li key={r.function} className="text-sm">

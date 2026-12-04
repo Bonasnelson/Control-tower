@@ -31,9 +31,9 @@
   GELU, dropout 0.1};
 \node[latent, right=of enc] (z) {$z$\\ $\in \mathbb{R}^{32}$};
 \node[box, dashed, right=of z, minimum height=0.9cm] (lat) {latent distance\\ (score)};
-\node[box, dashed, above=4mm of z, text width=3.6cm, minimum height=0.8cm] (uses) {uses of $z$: drift gate (M3),\\ feedback re-rank (M4),\\ diversity memory (M2)};
+\node[box, dashed, above=9mm of z, text width=3.6cm, minimum height=0.8cm] (uses) {uses of $z$: drift gate (M3),\\ feedback re-rank (M4),\\ diversity memory (M2)};
 % ---- row 2 (right to left): decoder -> heads -> scoring ----
-\node[box, below=of z] (dec) {\textbf{Decoder}\\[1pt]
+\node[box, below=16mm of z] (dec) {\textbf{Decoder}\\[1pt]
   MLP $128 \to 256$\\
   GELU};
 \node[box, left=of dec] (heads) {\textbf{Output heads}\\[1pt]
