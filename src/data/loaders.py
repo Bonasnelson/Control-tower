@@ -9,8 +9,8 @@ import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import MinMaxScaler, OneHotEncoder
 
-PHL_FILES = 'city_payments_fy2017.csv'
-CHI_FILES = 'Payments_20261115.csv'
+PHL_FILES = ('city_payments_fy2017.csv',)
+CHI_FILES = ('Payments_20261115.csv',)
 
 PHL_CAT_COLS = (
     'fy', 'fm', 'check_date', 'document_no', 'dept', 'department_title',
@@ -32,8 +32,10 @@ class ExperienceBatch:
 
 def _require_csv(raw_dir: str | Path, candidates: Sequence[str]) -> Path:
     p = Path(raw_dir)
+
     if p.is_file():
         return p
+    
     for name in candidates:
         if (p / name).is_file():
             return p / name

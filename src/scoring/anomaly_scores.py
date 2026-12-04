@@ -1,17 +1,11 @@
 from __future__ import annotations
 
-from typing import Any, Mapping, Optional, Sequence
+from typing import Mapping, Optional, Sequence
 
 import numpy as np
 from scipy.stats import rankdata
 
-ArrayLike = Any
-
-def _to_numpy(arr: ArrayLike) -> np.ndarray:
-    if hasattr(arr, 'detach'):
-        return arr.detach().cpu().numpy().astype(np.float32)
-    
-    return np.asarray(arr, dtype=np.float32)
+from src.utils.common import ArrayLike, to_numpy
 
 def element_bce(
     x: ArrayLike,
@@ -19,8 +13,8 @@ def element_bce(
     *,
     eps: float = 1e-7,
 ) -> np.ndarray:
-    x_arr = _to_numpy(x)
-    p = np.clip(_to_numpy(x_hat), eps, 1.0 - eps)
+    x_arr = to_numpy(x)
+    p = np.clip(to_numpy(x_hat), eps, 1.0 - eps)
 
     return -(x_arr * np.log(p) + (1.0 - x_arr) * np.log(1.0 - p)).astype(np.float32)
 
@@ -52,8 +46,8 @@ def surprisal_score(
     if field_slices is not None:
         err = np.stack([err[:, sl].sum(axis=1) for sl in field_slices], axis=1)
 
-    mu = err.mean(axis=0) if ref_mean is None else _to_numpy(ref_mean)
-    sig = err.std(axis=0) if ref_std is None else _to_numpy(ref_std)
+    mu = err.mean(axis=0) if ref_mean is None else to_numpy(ref_mean)
+    sig = err.std(axis=0) if ref_std is None else to_numpy(ref_std)
     z = ((err - mu) / (sig + eps)).astype(np.float32)
 
     if reduce is None:
@@ -72,12 +66,12 @@ def latent_distance_score(
     ref_mean: ArrayLike,
     ref_cov_inv: Optional[ArrayLike] = None,
 ) -> np.ndarray:
-    diff = _to_numpy(z) - _to_numpy(ref_mean)
+    diff = to_numpy(z) - to_numpy(ref_mean)
     if diff.ndim == 1:
         diff = diff[:, None]
     if ref_cov_inv is None:
         return np.linalg.norm(diff, axis=1).astype(np.float32)
-    cov_inv = _to_numpy(ref_cov_inv)
+    cov_inv = to_numpy(ref_cov_inv)
     sq = np.einsum('ni,ij,nj->n', diff, cov_inv, diff)
 
     return np.sqrt(np.maximum(sq, 0.0)).astype(np.float32)
@@ -101,10 +95,11 @@ def fuse_scores(
 ) -> np.ndarray:
     if not components:
         raise ValueError('components must not be empty')
+    
     names = list(components.keys())
     w_map = weights if weights is not None else {k: 1.0 / len(names) for k in names}
     terms = [
-        float(w_map.get(k, 0.0)) * _calibrate(_to_numpy(components[k]).reshape(-1), method, eps)
+        float(w_map.get(k, 0.0)) * _calibrate(to_numpy(components[k]).reshape(-1), method, eps)
         for k in names
     ]
     

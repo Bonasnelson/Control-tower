@@ -1,0 +1,2 @@
+variant,n_seeds,auprc_mean,auprc_std,recall_at_1pct_mean,recall_at_1pct_std,alert_volume_mean,alert_volume_std,canary_forgetting_mean,canary_forgetting_std,reason_code_acc_mean,reason_code_acc_std
+recon,1,0.515037555190996,0.0,0.49000000000000005,0.0,1032.8,0.0,0.0,0.0,0.9899999999999999,0.0

@@ -10,17 +10,12 @@ from typing import Any, Callable, Dict, List, Mapping, Optional
 import numpy as np
 import torch
 
-logger = logging.getLogger(__name__)
-ArrayLike = Any
+from src.utils.common import ArrayLike, to_numpy
 
-def _to_numpy(arr: ArrayLike) -> np.ndarray:
-    if hasattr(arr, 'detach'):
-        return arr.detach().cpu().numpy().astype(np.float32)
-    
-    return np.asarray(arr, dtype=np.float32)
+logger = logging.getLogger(__name__)
 
 def _freeze(arr: ArrayLike) -> np.ndarray:
-    out = np.array(_to_numpy(arr), dtype=np.float32, copy=True)
+    out = np.array(to_numpy(arr), dtype=np.float32, copy=True)
     out.flags.writeable = False
     
     return out
@@ -60,8 +55,9 @@ class CanaryEvaluator:
         scorer: Callable[[np.ndarray], ArrayLike] = (
             model_or_fn.score_samples if hasattr(model_or_fn, 'score_samples') else model_or_fn
         )
-        good_scores = _to_numpy(scorer(self.X_good)).reshape(-1)
-        bad_scores = _to_numpy(scorer(self.X_bad)).reshape(-1)
+
+        good_scores = to_numpy(scorer(self.X_good)).reshape(-1)
+        bad_scores = to_numpy(scorer(self.X_bad)).reshape(-1)
 
         recall = float((bad_scores >= thr).mean()) if len(bad_scores) else 0.0
         fpr = float((good_scores >= thr).mean()) if len(good_scores) else 0.0
@@ -105,8 +101,10 @@ class CanaryGovernanceManager:
 
     def rollback(self, model: Any, version_id: str) -> Any:
         ckpt_path = self.ckpt_dir / f'{version_id}.pt'
+        
         if not ckpt_path.is_file():
             raise FileNotFoundError(f'Checkpoint not found: {ckpt_path}')
+        
         state = torch.load(ckpt_path, map_location='cpu', weights_only=True)
         model.load_state_dict(state)
 

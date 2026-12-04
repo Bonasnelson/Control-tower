@@ -1,17 +1,12 @@
 from __future__ import annotations
 
-from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple, Union
+from typing import Dict, List, Mapping, Optional, Sequence, Tuple, Union
 
 import numpy as np
 
-ArrayLike = Any
-FieldIndex = Union[slice, Sequence[int], int]
+from src.utils.common import ArrayLike, to_numpy
 
-def _to_numpy(arr: ArrayLike) -> np.ndarray:
-    if hasattr(arr, 'detach'):
-        return arr.detach().cpu().numpy().astype(np.float32)
-    
-    return np.asarray(arr, dtype=np.float32)
+FieldIndex = Union[slice, Sequence[int], int]
 
 def aggregate_field_errors(
     bce_errs: ArrayLike,
@@ -19,7 +14,7 @@ def aggregate_field_errors(
 ) -> Tuple[np.ndarray, Tuple[str, ...]]:
     if not field_map:
         raise ValueError('field_map must not be empty')
-    err = _to_numpy(bce_errs)
+    err = to_numpy(bce_errs)
     is_single = err.ndim == 1
     err_2d = err[None, :] if is_single else err
 
@@ -41,9 +36,11 @@ def extract_top_k_reasons(
 ) -> Union[List[str], List[List[str]]]:
     field_errs, names = aggregate_field_errors(bce_errs, field_map)
     top_k = max(0, min(k, len(names)))
+
     if field_errs.ndim == 1:
         order = np.argsort(-field_errs, kind='stable')[:top_k]
         return [names[int(i)] for i in order]
+    
     order = np.argsort(-field_errs, axis=1, kind='stable')[:, :top_k]
     
     return [[names[int(i)] for i in row] for row in order]
@@ -53,7 +50,7 @@ def update_suppression_mask(
     *,
     discount: float = 0.5,
 ) -> np.ndarray:
-    label = _to_numpy(labels).reshape(-1)
+    label = to_numpy(labels).reshape(-1)
 
     return np.where(label == 0, float(discount), 1.0).astype(np.float32)
 
@@ -66,9 +63,10 @@ def suppress_repeat_fp(
     similarity_threshold: float = 0.9,
     eps: float = 1e-8,
 ) -> np.ndarray:
-    s = _to_numpy(scores).reshape(-1).copy()
-    x_arr = _to_numpy(X)
-    ref = _to_numpy(normal_buf_X)
+    s = to_numpy(scores).reshape(-1).copy()
+    x_arr = to_numpy(X)
+    ref = to_numpy(normal_buf_X)
+
     if len(s) == 0 or len(ref) == 0:
         return s
 
@@ -79,20 +77,20 @@ def suppress_repeat_fp(
     return np.where(max_sim >= similarity_threshold, s * float(discount), s).astype(np.float32)
 
 def append_confirmed_normals(
-    buffer: Optional[Mapping[str, ArrayLike]],
+    buf: Optional[Mapping[str, ArrayLike]],
     X: ArrayLike,
     labels: ArrayLike,
     *,
     max_size: Optional[int] = None,
 ) -> Dict[str, np.ndarray]:
-    x_arr = _to_numpy(X)
-    label = _to_numpy(labels).reshape(-1)
+    x_arr = to_numpy(X)
+    label = to_numpy(labels).reshape(-1)
     normals = x_arr[label == 0].astype(np.float32)
 
-    if buffer is None or len(buffer.get('X', ())) == 0:
+    if buf is None or len(buf.get('X', ())) == 0:
         merged = normals
     else:
-        prev = _to_numpy(buffer['X'])
+        prev = to_numpy(buf['X'])
         merged = np.vstack([prev, normals]).astype(np.float32) if len(normals) else prev
 
     if max_size is not None and len(merged) > max_size:
