@@ -1,0 +1,26 @@
+C:\Users\Alfre\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\joblib\externals\loky\backend\context.py:136: UserWarning: Could not find the number of physical cores for the following reason:
+[WinError 2] The system cannot find the file specified
+Returning the number of logical cores instead. You can silence this warning by setting LOKY_MAX_CPU_COUNT to the number of cores you want to use.
+  warnings.warn(
+  File "C:\Users\Alfre\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\joblib\externals\loky\backend\context.py", line 257, in _count_physical_cores
+    cpu_info = subprocess.run(
+               ^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 1538, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[elliptic_full_s2] E2 (elliptic_full_s2_v1): recon_error=0.055 field_surprisal=0.055 latent_distance=0.056 fused=0.054 isolation_forest=0.051 (175s)
+[elliptic_full_s2] E3 (elliptic_full_s2_v2): recon_error=0.128 field_surprisal=0.125 latent_distance=0.131 fused=0.127 isolation_forest=0.115 (128s)
+[elliptic_full_s2] E4 (elliptic_full_s2_v3): recon_error=0.113 field_surprisal=0.111 latent_distance=0.115 fused=0.113 isolation_forest=0.101 (126s)
+[elliptic_full_s2] E5 (elliptic_full_s2_v4): recon_error=0.059 field_surprisal=0.059 latent_distance=0.059 fused=0.058 isolation_forest=0.058 (146s)
+[elliptic_full_s2] E6 (elliptic_full_s2_v5): recon_error=0.132 field_surprisal=0.132 latent_distance=0.130 fused=0.131 isolation_forest=0.134 (105s)
+[elliptic_full_s2] E7 (elliptic_full_s2_v6): recon_error=0.093 field_surprisal=0.092 latent_distance=0.091 fused=0.091 isolation_forest=0.092 (93s)
+[elliptic_full_s2] E8 (elliptic_full_s2_v7): recon_error=0.044 field_surprisal=0.044 latent_distance=0.041 fused=0.042 isolation_forest=0.039 (85s)
+[elliptic_full_s2] E9 (elliptic_full_s2_v8): recon_error=0.034 field_surprisal=0.033 latent_distance=0.034 fused=0.033 isolation_forest=0.032 (84s)
+[elliptic_full_s2] E10 (elliptic_full_s2_v9): recon_error=0.047 field_surprisal=0.052 latent_distance=0.041 fused=0.047 isolation_forest=0.035 (53s)
+check: max |field_surprisal AUPRC - run raw_auprc| = 7.63e-17
+wrote D:\SCHOOL\Carleton university\Machine Learning - COMP5116F\Project Control tower\results\final\scoring_elliptic_full_s2.csv

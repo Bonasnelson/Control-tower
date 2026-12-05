@@ -1,0 +1,348 @@
+{
+ "run": "chicago_replay_s4",
+ "dataset": "chicago",
+ "variant": "off",
+ "name": "replay",
+ "regime": "continual",
+ "seed": 4,
+ "modules": {
+  "gate": false,
+  "feedback": false,
+  "rollback": false,
+  "calibrate": true
+ },
+ "info": {
+  "scenario": "linear_spread"
+ },
+ "buffer_mb": 0.0992,
+ "canary": {
+  "good": 500,
+  "bad": 80,
+  "bad_source": "unused known-fraud records"
+ },
+ "config": {
+  "pipeline": {
+   "gate": {
+    "alpha": 0.01,
+    "beta": 0.05,
+    "q": 0.99,
+    "n_mmd": 1000,
+    "n_perm": 200,
+    "chunk": 250,
+    "delta": 0.002,
+    "ref_size": 2000,
+    "confirm_max_fraud": 0.5
+   },
+   "feedback": {
+    "budget": 0.01,
+    "gamma": 0.5,
+    "eps_q": 0.01,
+    "k": 3,
+    "max_normals": 2000
+   },
+   "canary": {
+    "n_good": 500,
+    "max_bad": 100,
+    "q": 0.99,
+    "delta": 0.05,
+    "calibrate": true,
+    "enabled": true
+   },
+   "strategy": {
+    "replay_rule": "random",
+    "ewc": false
+   },
+   "evaluation": {
+    "equal_recall": 0.8,
+    "alert_budget": 0.01
+   }
+  },
+  "train": {
+   "d_embed": 16,
+   "hidden": [
+    256,
+    128
+   ],
+   "latent": 32,
+   "mask_ratio": 0.3,
+   "dropout": 0.1,
+   "lr": 0.001,
+   "weight_decay": 1e-05,
+   "batch_size": 256,
+   "epochs": 30,
+   "ewc_lambda": 10000.0,
+   "ewc_samples": 2048,
+   "buffer_size": 2000,
+   "buffer_rule": "random",
+   "buffer_candidates": 5000,
+   "buffer_filter_q": 0.05
+  }
+ },
+ "gate_reports": [],
+ "analyst_reviews": [],
+ "canary_log": [
+  {
+   "run": "chicago_replay_s4",
+   "version": "chicago_replay_s4_v1",
+   "experience": 1,
+   "timestamp": "2026-12-04T02:38:25",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.975,
+    "canary_fpr": 0.01,
+    "threshold": 27.199295196533203,
+    "reference_recall": null,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": false,
+   "rollback_enabled": false,
+   "restored_version": null,
+   "monitoring": {
+    "gate": null
+   },
+   "canary_recall_after": 0.975
+  },
+  {
+   "run": "chicago_replay_s4",
+   "version": "chicago_replay_s4_v2",
+   "experience": 2,
+   "timestamp": "2026-12-04T02:40:19",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.975,
+    "canary_fpr": 0.01,
+    "threshold": 25.541855525970455,
+    "reference_recall": 0.975,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": false,
+   "rollback_enabled": false,
+   "restored_version": null,
+   "monitoring": {
+    "gate": null
+   },
+   "canary_recall_after": 0.975
+  },
+  {
+   "run": "chicago_replay_s4",
+   "version": "chicago_replay_s4_v3",
+   "experience": 3,
+   "timestamp": "2026-12-04T02:41:51",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 1.0,
+    "canary_fpr": 0.01,
+    "threshold": 23.987059268951413,
+    "reference_recall": 0.975,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": false,
+   "rollback_enabled": false,
+   "restored_version": null,
+   "monitoring": {
+    "gate": null
+   },
+   "canary_recall_after": 1.0
+  },
+  {
+   "run": "chicago_replay_s4",
+   "version": "chicago_replay_s4_v4",
+   "experience": 4,
+   "timestamp": "2026-12-04T02:43:27",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 1.0,
+    "canary_fpr": 0.01,
+    "threshold": 25.349898719787575,
+    "reference_recall": 1.0,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": false,
+   "rollback_enabled": false,
+   "restored_version": null,
+   "monitoring": {
+    "gate": null
+   },
+   "canary_recall_after": 1.0
+  },
+  {
+   "run": "chicago_replay_s4",
+   "version": "chicago_replay_s4_v5",
+   "experience": 5,
+   "timestamp": "2026-12-04T02:45:06",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.9375,
+    "canary_fpr": 0.01,
+    "threshold": 25.587533168792724,
+    "reference_recall": 1.0,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": true,
+   "rollback_enabled": false,
+   "restored_version": null,
+   "monitoring": {
+    "gate": null
+   },
+   "canary_recall_after": 0.9375
+  },
+  {
+   "run": "chicago_replay_s4",
+   "version": "chicago_replay_s4_v6",
+   "experience": 6,
+   "timestamp": "2026-12-04T02:46:31",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.85,
+    "canary_fpr": 0.01,
+    "threshold": 26.40208656311035,
+    "reference_recall": 0.9375,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": true,
+   "rollback_enabled": false,
+   "restored_version": null,
+   "monitoring": {
+    "gate": null
+   },
+   "canary_recall_after": 0.85
+  },
+  {
+   "run": "chicago_replay_s4",
+   "version": "chicago_replay_s4_v7",
+   "experience": 7,
+   "timestamp": "2026-12-04T02:47:56",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.8875,
+    "canary_fpr": 0.01,
+    "threshold": 27.0495202255249,
+    "reference_recall": 0.85,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": false,
+   "rollback_enabled": false,
+   "restored_version": null,
+   "monitoring": {
+    "gate": null
+   },
+   "canary_recall_after": 0.8875
+  },
+  {
+   "run": "chicago_replay_s4",
+   "version": "chicago_replay_s4_v8",
+   "experience": 8,
+   "timestamp": "2026-12-04T02:48:53",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.8375,
+    "canary_fpr": 0.01,
+    "threshold": 30.012130317687948,
+    "reference_recall": 0.8875,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": false,
+   "rollback_enabled": false,
+   "restored_version": null,
+   "monitoring": {
+    "gate": null
+   },
+   "canary_recall_after": 0.8375
+  },
+  {
+   "run": "chicago_replay_s4",
+   "version": "chicago_replay_s4_v9",
+   "experience": 9,
+   "timestamp": "2026-12-04T02:49:48",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.9,
+    "canary_fpr": 0.01,
+    "threshold": 28.96027046203611,
+    "reference_recall": 0.8375,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": false,
+   "rollback_enabled": false,
+   "restored_version": null,
+   "monitoring": {
+    "gate": null
+   },
+   "canary_recall_after": 0.9
+  },
+  {
+   "run": "chicago_replay_s4",
+   "version": "chicago_replay_s4_v10",
+   "experience": 10,
+   "timestamp": "2026-12-04T02:50:44",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.8125,
+    "canary_fpr": 0.01,
+    "threshold": 32.883315544128415,
+    "reference_recall": 0.9,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": true,
+   "rollback_enabled": false,
+   "restored_version": null,
+   "monitoring": {
+    "gate": null
+   },
+   "canary_recall_after": 0.8125
+  }
+ ],
+ "commit": "9417916+dirty",
+ "command": "run_pipeline.py --dataset chicago --seeds 4 --threads 3 --name replay --out-dir D:\\SCHOOL\\Carleton university\\Machine Learning - COMP5116F\\Project Control tower\\results\\final --variant off",
+ "overrides": []
+}

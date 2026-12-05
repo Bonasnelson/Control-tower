@@ -1,0 +1,11 @@
+dataset,variant,name,regime,seed,experience,n,n_fraud,n_trained,train_seconds,canary_decision,seconds,raw_auprc,raw_recall_at_1pct,auprc,recall_at_1pct,alert_volume,n_alerts,false_alerts_budget
+chicago,off,iforest,iforest,2,1,9030,0,0,0.0,n/a,0.0,,,,,,,
+chicago,off,iforest,iforest,2,2,9460,0,0,0.0,n/a,0.9,,,,,,95.0,95.0
+chicago,off,iforest,iforest,2,3,9300,0,0,0.0,n/a,1.8,,,,,,93.0,93.0
+chicago,off,iforest,iforest,2,4,9270,0,0,0.0,n/a,3.0,,,,,,93.0,93.0
+chicago,off,iforest,iforest,2,5,9080,20,0,0.0,n/a,4.2,0.09614671412679422,0.45,0.09614671412679422,0.45,0.22973568281938325,91.0,82.0
+chicago,off,iforest,iforest,2,6,8502,20,0,0.0,n/a,5.4,0.10519192809428082,0.4,0.10519192809428082,0.4,0.3045165843330981,86.0,78.0
+chicago,off,iforest,iforest,2,7,6268,20,0,0.0,n/a,6.4,0.08273025872617808,0.35,0.08273025872617808,0.35,0.15619017230376517,63.0,56.0
+chicago,off,iforest,iforest,2,8,5054,20,0,0.0,n/a,7.5,0.24535250827358235,0.4,0.24535250827358235,0.4,0.1881677878907796,51.0,43.0
+chicago,off,iforest,iforest,2,9,4960,20,0,0.0,n/a,8.6,0.2030011598198547,0.45,0.2030011598198547,0.45,0.14455645161290323,50.0,41.0
+chicago,off,iforest,iforest,2,10,4410,20,0,0.0,n/a,9.7,0.2881449365808947,0.45,0.2881449365808947,0.45,0.14943310657596373,45.0,36.0

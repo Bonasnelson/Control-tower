@@ -78,3 +78,9 @@ into `report/tables/*.tex`, `report/figures/*.pdf` and `results/tables/*.md`.
   chance-level row (`results/tables/chance.json`, `--chance` recomputes it) (#53).
 - Consistency check for audit 4: `full` seeds 0–2 in `results/final/` use the same code path as the Week 3 runs in
   `results/pipeline/`, so their AUPRC must match.
+
+## Status (2026-12-05, 03:30): queue finished, freeze in effect
+- 273 of 273 jobs done, 0 failed; queue end Dec 5 03:23. Freeze from then on (#56).
+- `python scripts/make_tables.py` writes `report/tables/*.tex`, `report/figures/*.pdf` and `results/tables/*`,
+  including `per_experience.md` (the values behind the AUPRC figure) (#58).
+- Main result: the hypothesis is not supported (#57). Discussed in report §1, §4.4 and §4.5.

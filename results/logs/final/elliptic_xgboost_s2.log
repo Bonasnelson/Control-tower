@@ -1,0 +1,12 @@
+[elliptic_xgboost_s2] 203,769 records, 10 experiences, canary 500 good / 84 bad (known-fraud records of E1 (held out)), regime xgboost, replay random, ewc False, modules {'gate': False, 'feedback': False, 'rollback': False, 'calibrate': True}
+[elliptic_xgboost_s2] E1: n=30957 fraud=0 AUPRC=nan R@1%=nan gate=- trained=0 canary=nan n/a (0s)
+[elliptic_xgboost_s2] E2: n=26556 fraud=440 AUPRC=0.096 R@1%=0.03 gate=- trained=0 canary=nan n/a (0s)
+[elliptic_xgboost_s2] E3: n=16532 fraud=628 AUPRC=0.994 R@1%=0.21 gate=- trained=0 canary=nan n/a (5s)
+[elliptic_xgboost_s2] E4: n=16133 fraud=619 AUPRC=0.968 R@1%=0.19 gate=- trained=0 canary=nan n/a (10s)
+[elliptic_xgboost_s2] E5: n=20502 fraud=566 AUPRC=0.857 R@1%=0.29 gate=- trained=0 canary=nan n/a (16s)
+[elliptic_xgboost_s2] E6: n=12023 fraud=617 AUPRC=0.987 R@1%=0.17 gate=- trained=0 canary=nan n/a (24s)
+[elliptic_xgboost_s2] E7: n=18485 fraud=690 AUPRC=0.994 R@1%=0.22 gate=- trained=0 canary=nan n/a (33s)
+[elliptic_xgboost_s2] E8: n=19831 fraud=377 AUPRC=0.898 R@1%=0.27 gate=- trained=0 canary=nan n/a (43s)
+[elliptic_xgboost_s2] E9: n=28118 fraud=408 AUPRC=0.865 R@1%=0.39 gate=- trained=0 canary=nan n/a (53s)
+[elliptic_xgboost_s2] E10: n=14048 fraud=116 AUPRC=0.565 R@1%=0.00 gate=- trained=0 canary=nan n/a (64s)
+wrote D:\SCHOOL\Carleton university\Machine Learning - COMP5116F\Project Control tower\results\final\elliptic_xgboost_s2.csv

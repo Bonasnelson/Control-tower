@@ -1,0 +1,12 @@
+[chicago_sel_s3] 134,763 records, 10 experiences, canary 500 good / 80 bad (unused known-fraud records), regime sel, replay random, ewc False, modules {'gate': False, 'feedback': False, 'rollback': False, 'calibrate': True}
+[chicago_sel_s3] E1: n=8860 fraud=0 AUPRC=nan R@1%=nan gate=- trained=8860 canary=0.90 accepted (86s)
+[chicago_sel_s3] E2: n=9300 fraud=0 AUPRC=nan R@1%=nan gate=- trained=9300 canary=0.95 accepted (157s)
+[chicago_sel_s3] E3: n=9410 fraud=0 AUPRC=nan R@1%=nan gate=- trained=9410 canary=0.91 accepted (253s)
+[chicago_sel_s3] E4: n=9090 fraud=0 AUPRC=nan R@1%=nan gate=- trained=9090 canary=0.99 accepted (322s)
+[chicago_sel_s3] E5: n=9260 fraud=20 AUPRC=0.538 R@1%=0.90 gate=- trained=9260 canary=0.90 accepted (379s)
+[chicago_sel_s3] E6: n=8507 fraud=20 AUPRC=0.474 R@1%=0.85 gate=- trained=8507 canary=0.88 accepted (445s)
+[chicago_sel_s3] E7: n=6217 fraud=20 AUPRC=0.591 R@1%=0.90 gate=- trained=6217 canary=0.42 accepted (493s)
+[chicago_sel_s3] E8: n=5048 fraud=20 AUPRC=0.630 R@1%=0.80 gate=- trained=5048 canary=0.17 accepted (542s)
+[chicago_sel_s3] E9: n=5020 fraud=20 AUPRC=0.523 R@1%=0.70 gate=- trained=5020 canary=0.24 accepted (588s)
+[chicago_sel_s3] E10: n=4293 fraud=20 AUPRC=0.782 R@1%=0.80 gate=- trained=4293 canary=0.40 accepted (625s)
+wrote D:\SCHOOL\Carleton university\Machine Learning - COMP5116F\Project Control tower\results\final\chicago_sel_s3.csv

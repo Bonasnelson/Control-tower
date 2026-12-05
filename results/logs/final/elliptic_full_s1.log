@@ -1,0 +1,27 @@
+[elliptic_full_s1] 203,769 records, 10 experiences, canary 500 good / 84 bad (known-fraud records of E1 (held out)), regime continual, replay random, ewc False, modules {'gate': True, 'feedback': True, 'rollback': True, 'calibrate': True}
+[elliptic_full_s1] E1: n=30957 fraud=0 AUPRC=nan R@1%=nan gate=first trained=30957 canary=0.02 accepted (158s)
+[elliptic_full_s1] E2: n=26556 fraud=440 AUPRC=0.054 R@1%=0.00 gate=regime_change trained=26556 canary=0.00 accepted (437s)
+C:\Users\Alfre\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\joblib\externals\loky\backend\context.py:136: UserWarning: Could not find the number of physical cores for the following reason:
+[WinError 2] The system cannot find the file specified
+Returning the number of logical cores instead. You can silence this warning by setting LOKY_MAX_CPU_COUNT to the number of cores you want to use.
+  warnings.warn(
+  File "C:\Users\Alfre\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\joblib\externals\loky\backend\context.py", line 257, in _count_physical_cores
+    cpu_info = subprocess.run(
+               ^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 1538, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[elliptic_full_s1] E3: n=16532 fraud=628 AUPRC=0.121 R@1%=0.00 gate=anomaly trained=16023 canary=0.00 accepted (611s)
+[elliptic_full_s1] E4: n=16133 fraud=619 AUPRC=0.112 R@1%=0.00 gate=anomaly trained=15652 canary=0.00 accepted (790s)
+[elliptic_full_s1] E5: n=20502 fraud=566 AUPRC=0.058 R@1%=0.00 gate=anomaly trained=19544 canary=0.00 accepted (1000s)
+[elliptic_full_s1] E6: n=12023 fraud=617 AUPRC=0.132 R@1%=0.00 gate=anomaly trained=11468 canary=0.00 accepted (1132s)
+[elliptic_full_s1] E7: n=18485 fraud=690 AUPRC=0.094 R@1%=0.00 gate=regime_change trained=18485 canary=0.00 accepted (1351s)
+[elliptic_full_s1] E8: n=19831 fraud=377 AUPRC=0.045 R@1%=0.00 gate=anomaly trained=19137 canary=0.00 accepted (1595s)
+[elliptic_full_s1] E9: n=28118 fraud=408 AUPRC=0.035 R@1%=0.00 gate=regime_change trained=28118 canary=0.00 accepted (1961s)
+[elliptic_full_s1] E10: n=14048 fraud=116 AUPRC=0.048 R@1%=0.00 gate=anomaly trained=13778 canary=0.00 accepted (2132s)
+wrote D:\SCHOOL\Carleton university\Machine Learning - COMP5116F\Project Control tower\results\final\elliptic_full_s1.csv

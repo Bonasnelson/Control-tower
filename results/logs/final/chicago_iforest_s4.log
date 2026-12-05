@@ -1,0 +1,12 @@
+[chicago_iforest_s4] 134,763 records, 10 experiences, canary 500 good / 80 bad (unused known-fraud records), regime iforest, replay random, ewc False, modules {'gate': False, 'feedback': False, 'rollback': False, 'calibrate': True}
+[chicago_iforest_s4] E1: n=9020 fraud=0 AUPRC=nan R@1%=nan gate=- trained=0 canary=nan n/a (0s)
+[chicago_iforest_s4] E2: n=9470 fraud=0 AUPRC=nan R@1%=nan gate=- trained=0 canary=nan n/a (1s)
+[chicago_iforest_s4] E3: n=9410 fraud=0 AUPRC=nan R@1%=nan gate=- trained=0 canary=nan n/a (2s)
+[chicago_iforest_s4] E4: n=9150 fraud=0 AUPRC=nan R@1%=nan gate=- trained=0 canary=nan n/a (2s)
+[chicago_iforest_s4] E5: n=8850 fraud=20 AUPRC=0.203 R@1%=0.45 gate=- trained=0 canary=nan n/a (4s)
+[chicago_iforest_s4] E6: n=8538 fraud=20 AUPRC=0.200 R@1%=0.50 gate=- trained=0 canary=nan n/a (5s)
+[chicago_iforest_s4] E7: n=6084 fraud=20 AUPRC=0.176 R@1%=0.50 gate=- trained=0 canary=nan n/a (6s)
+[chicago_iforest_s4] E8: n=4983 fraud=20 AUPRC=0.183 R@1%=0.40 gate=- trained=0 canary=nan n/a (7s)
+[chicago_iforest_s4] E9: n=4880 fraud=20 AUPRC=0.224 R@1%=0.50 gate=- trained=0 canary=nan n/a (8s)
+[chicago_iforest_s4] E10: n=4252 fraud=20 AUPRC=0.324 R@1%=0.45 gate=- trained=0 canary=nan n/a (9s)
+wrote D:\SCHOOL\Carleton university\Machine Learning - COMP5116F\Project Control tower\results\final\chicago_iforest_s4.csv

@@ -1,0 +1,26 @@
+C:\Users\Alfre\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\joblib\externals\loky\backend\context.py:136: UserWarning: Could not find the number of physical cores for the following reason:
+[WinError 2] The system cannot find the file specified
+Returning the number of logical cores instead. You can silence this warning by setting LOKY_MAX_CPU_COUNT to the number of cores you want to use.
+  warnings.warn(
+  File "C:\Users\Alfre\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\joblib\externals\loky\backend\context.py", line 257, in _count_physical_cores
+    cpu_info = subprocess.run(
+               ^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 1538, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[chicago_full_s0] E2 (chicago_full_s0_v1): recon_error=nan field_surprisal=nan latent_distance=nan fused=nan isolation_forest=nan (7s)
+[chicago_full_s0] E3 (chicago_full_s0_v2): recon_error=nan field_surprisal=nan latent_distance=nan fused=nan isolation_forest=nan (8s)
+[chicago_full_s0] E4 (chicago_full_s0_v3): recon_error=nan field_surprisal=nan latent_distance=nan fused=nan isolation_forest=nan (8s)
+[chicago_full_s0] E5 (chicago_full_s0_v4): recon_error=0.508 field_surprisal=0.941 latent_distance=0.014 fused=0.409 isolation_forest=0.080 (9s)
+[chicago_full_s0] E6 (chicago_full_s0_v4): recon_error=0.384 field_surprisal=0.840 latent_distance=0.054 fused=0.509 isolation_forest=0.283 (8s)
+[chicago_full_s0] E7 (chicago_full_s0_v6): recon_error=0.734 field_surprisal=0.984 latent_distance=0.042 fused=0.569 isolation_forest=0.137 (7s)
+[chicago_full_s0] E8 (chicago_full_s0_v6): recon_error=0.833 field_surprisal=0.967 latent_distance=0.172 fused=0.798 isolation_forest=0.226 (6s)
+[chicago_full_s0] E9 (chicago_full_s0_v6): recon_error=0.805 field_surprisal=0.979 latent_distance=0.111 fused=0.567 isolation_forest=0.234 (6s)
+[chicago_full_s0] E10 (chicago_full_s0_v6): recon_error=0.708 field_surprisal=0.929 latent_distance=0.093 fused=0.631 isolation_forest=0.243 (6s)
+check: max |field_surprisal AUPRC - run raw_auprc| = 2.22e-16
+wrote D:\SCHOOL\Carleton university\Machine Learning - COMP5116F\Project Control tower\results\final\scoring_chicago_full_s0.csv

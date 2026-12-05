@@ -1,0 +1,12 @@
+[philadelphia_sft_s2] 180,884 records, 10 experiences, canary 500 good / 80 bad (unused known-fraud records), regime continual, replay none, ewc False, modules {'gate': False, 'feedback': False, 'rollback': False, 'calibrate': True}
+[philadelphia_sft_s2] E1: n=9150 fraud=0 AUPRC=nan R@1%=nan gate=- trained=9150 canary=0.70 accepted (110s)
+[philadelphia_sft_s2] E2: n=9300 fraud=0 AUPRC=nan R@1%=nan gate=- trained=9300 canary=0.61 accepted (211s)
+[philadelphia_sft_s2] E3: n=9260 fraud=0 AUPRC=nan R@1%=nan gate=- trained=9260 canary=0.68 accepted (308s)
+[philadelphia_sft_s2] E4: n=9100 fraud=0 AUPRC=nan R@1%=nan gate=- trained=9100 canary=0.84 accepted (409s)
+[philadelphia_sft_s2] E5: n=9070 fraud=20 AUPRC=0.618 R@1%=0.80 gate=- trained=9070 canary=0.76 accepted (503s)
+[philadelphia_sft_s2] E6: n=8990 fraud=20 AUPRC=0.599 R@1%=0.85 gate=- trained=8990 canary=0.81 accepted (597s)
+[philadelphia_sft_s2] E7: n=7617 fraud=20 AUPRC=0.554 R@1%=0.75 gate=- trained=7617 canary=0.75 accepted (684s)
+[philadelphia_sft_s2] E8: n=6000 fraud=20 AUPRC=0.510 R@1%=0.60 gate=- trained=6000 canary=0.38 accepted (738s)
+[philadelphia_sft_s2] E9: n=5870 fraud=20 AUPRC=0.465 R@1%=0.65 gate=- trained=5870 canary=0.26 accepted (798s)
+[philadelphia_sft_s2] E10: n=4422 fraud=20 AUPRC=0.712 R@1%=0.70 gate=- trained=4422 canary=0.28 accepted (855s)
+wrote D:\SCHOOL\Carleton university\Machine Learning - COMP5116F\Project Control tower\results\final\philadelphia_sft_s2.csv

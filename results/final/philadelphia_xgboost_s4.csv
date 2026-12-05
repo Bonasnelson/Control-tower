@@ -1,0 +1,11 @@
+dataset,variant,name,regime,seed,experience,n,n_fraud,n_trained,train_seconds,canary_decision,seconds,xgb_labelled,raw_auprc,raw_recall_at_1pct,auprc,recall_at_1pct,alert_volume,n_alerts,false_alerts_budget
+philadelphia,off,xgboost,xgboost,4,1,9050,0,0,0.0,n/a,0.0,,,,,,,,
+philadelphia,off,xgboost,xgboost,4,2,9460,0,0,0.0,n/a,0.1,9050.0,,,,,,95.0,95.0
+philadelphia,off,xgboost,xgboost,4,3,9310,0,0,0.0,n/a,0.1,18510.0,,,,,,94.0,94.0
+philadelphia,off,xgboost,xgboost,4,4,9000,0,0,0.0,n/a,0.1,27820.0,,,,,,90.0,90.0
+philadelphia,off,xgboost,xgboost,4,5,9080,20,0,0.0,n/a,0.2,36820.0,0.0022026431718061676,0.0,0.0022026431718061676,0.0,0.9995594713656387,91.0,91.0
+philadelphia,off,xgboost,xgboost,4,6,8900,20,0,0.0,n/a,1.5,45900.0,0.5456262402291776,0.6,0.5456262402291776,0.6,0.14168539325842697,89.0,77.0
+philadelphia,off,xgboost,xgboost,4,7,7640,20,0,0.0,n/a,2.6,54800.0,0.6201100425277659,0.65,0.6201100425277659,0.65,0.06871727748691099,77.0,64.0
+philadelphia,off,xgboost,xgboost,4,8,5950,20,0,0.0,n/a,4.0,62440.0,0.7668175651607186,0.8,0.7668175651607186,0.8,0.004033613445378151,60.0,44.0
+philadelphia,off,xgboost,xgboost,4,9,5770,20,0,0.0,n/a,5.4,68390.0,0.808100307759015,0.85,0.808100307759015,0.85,0.004506065857885615,58.0,41.0
+philadelphia,off,xgboost,xgboost,4,10,4398,20,0,0.0,n/a,6.9,74160.0,0.8854198497960808,0.85,0.8854198497960808,0.85,0.0036380172805820826,44.0,27.0
