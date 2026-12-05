@@ -39,6 +39,45 @@ written only after the experiment freeze, from `scripts/make_tables.py` output.
 | Hyper-parameters (§4.3) | `configs/train.yaml` `masked`, `configs/pipeline.yaml` |
 | Python 3.12, PyTorch 2.6, scikit-learn 1.4, XGBoost 3.4; 12 logical cores, 4 runs × 3 threads | installed versions; `run_queue.py` defaults |
 
+## Update 2026-12-05: Results and ablations (after the queue finished)
+**Partner review: PENDING.** The report compiles to 16 pages (`tectonic`). The only overfull box left is the
+Week 1 `tab:baselines` (Week 5 layout). Remaining `\todo`s: Abstract and Conclusion (Week 5).
+- §1 gets the headline paragraph: the hypothesis is not supported; the modules improve v1; rollback is the
+  most useful module; feedback hurts Chicago; 3–4 of 9 updates are rolled back; Elliptic is below chance.
+- §4.4 Results: Tables `tab:main`, `tab:hypothesis`, `tab:secondary`, `tab:cost` and Figure `fig:auprc`, all generated.
+  The text covers the hypothesis, the main comparison, cost, the supervised reference and Elliptic, governance, and
+  the reproduction check.
+- §4.5 Ablations: Tables `tab:ablations` and `tab:scoring`, discussed as: the three modules; model and memory;
+  scoring function. The Week 2 single-experience ablations are kept and labelled as earlier.
+
+Numbers check (master): every number in the new text was traced to `results/tables/*.md`. The per-experience values
+come from `results/tables/per_experience.md`. Key cells were recomputed directly from the result CSVs
+(scratch script, independent of `make_tables.py`): all matched. Rollbacks are counted over the 9 updates E2–E10.
+
+| Text claim | Source |
+|---|---|
+| AV@80% 0.4 vs 1.1 (Phil.), 0.3 vs 0.9 (Chic.), 0/5 seeds | `hypothesis.md` |
+| v1 → ours AUPRC 0.56 → 0.62, 0.74 → 0.79; AV 1.4 → 1.1, 0.9 → 0.9 (±0.7) | `main.md` |
+| Periodic/JEL 0.76/0.78 (Phil.), 0.94 (Chic.); EWC 0.66/0.88; EWC + replay 0.68/0.90 | `main.md` |
+| Chicago ours 0.89 in E5, 0.72–0.83 after; periodic/JEL > 0.9 | `per_experience.md` |
+| R@1% 0.80/0.85 vs 0.99/1.00 | `secondary.md` |
+| Train minutes 30/24 (periodic), 73/59 (JEL), 16/13 (ours) | `cost.md` |
+| XGBoost Elliptic 0.80, AV 17.1%; E9 0.87 → E10 0.56; cities 0.58/0.67, AV 24.6/19.1 | `main.md`, `per_experience.md` |
+| Neural methods on Elliptic AV 74.5–83.0% | `main.md` (JEL, SEL) |
+| Rollbacks 4.2 and 3.4 of 9 | `cost.md` |
+| Ablation numbers (gate, rollback, feedback, EWC, mask, replay, threshold) | `ablations.md` |
+| Phil. no-gate arm identical: gate excluded only in E9/E10, E9 rolled back in both arms | result CSVs, seeds 0–2 (checked) |
+| Scoring: field surprisal 0.60/0.94; recon 0.38/0.62; latent 0.07; fused 0.46/0.51; Elliptic 0.07–0.08 | `scoring.md` |
+
+New open questions:
+4. **Page budget (urgent for Week 5).** The Experiments section now runs about 7.4 pages, against 4.25 planned, and
+   the report has 16 pages (limit 12–14). Candidates to cut or move: `tab:baselines` (Week 1 reproduction),
+   `tab:experiences`, the two Week 2 ablation tables, and `tab:secondary`/`tab:cost` (their numbers fit in the text).
+5. The Introduction and §4.4 now present the main result as negative. Is the framing acceptable: the system and its
+   evaluation are the contribution, not a win over scheduled retraining?
+6. Ablation 4 suggests that our system with EWC (λ = 10⁴) could close part of the gap. Testing that would be a new run
+   after the freeze, and needs the user's exception. The text states only the ablation result.
+
 ## Open questions for the partner
 1. **Page budget.** §4.1–§4.3 already take about 2.7 pages, and the Experiments budget is 4.25. `tab:experiences`
    (the linear scenario with A′ decay) partly overlaps the new `tab:stream`. Proposal: keep only `tab:stream` and
