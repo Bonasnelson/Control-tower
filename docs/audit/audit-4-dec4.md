@@ -103,3 +103,18 @@ Rules:
   - decide on question 6 (an exception for an "ours + EWC" run, or not).
 - Report agent (Week 5): layout to ≤ 14 pages; Conclusion and Abstract from the final tables.
 - Code agent (Week 5): README, then a fresh-clone test that runs `make_tables.py` and `pytest`.
+
+## 9. Addendum (2026-12-05, 09:45): post-freeze variant "Ours + EWC" (#59, #60)
+- **Exception:** granted by the user after the results; logged before the runs started (#59).
+  - Queue group C1, 15 runs, 0 failed.
+  - Its own code manifest: `results/final/code_manifest_20261205_074002.json`.
+  - The run code is unchanged. Only `run_queue.py` gains the C1 jobs, and `make_tables.py` gains a table row.
+- **Check:** seeds 0–2 on the cities reproduce ablation 4 at λ = 10⁴ exactly (max AUPRC difference 0.0).
+- **Result:**
+  - Alert volume 0.6% (Philadelphia) and 0.3% (Chicago).
+  - Equal to periodic retraining on Chicago; still above it on Philadelphia.
+  - AUPRC still below periodic retraining and JEL.
+  - On top of EWC + replay, the modules add +0.04 AUPRC on Philadelphia and nothing on Chicago.
+- **Reporting:** the report labels the variant *post hoc*, says it was motivated by ablation 4 on the same streams, and keeps the original rows. The hypothesis wording is "not supported for the system as specified". The auditor accepts this.
+- **R1:** stays PARTIAL. The Conclusion and Abstract must not present the post hoc tie on Chicago as confirmation of the hypothesis.
+- The freeze is back in effect. Any further run needs another exception from the user.

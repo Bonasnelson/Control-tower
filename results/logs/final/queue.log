@@ -547,3 +547,36 @@
 2026-12-05 03:20:51 done elliptic_scoring_s1 rc=0 20.5 min
 2026-12-05 03:23:31 done elliptic_scoring_s2 rc=0 16.9 min
 2026-12-05 03:23:36 queue end: 0 failed []
+2026-12-05 07:40:02 code manifest code_manifest_20261205_074002.json
+2026-12-05 07:40:02 queue start: 15 of 15 jobs to run, 4 workers x 3 threads
+2026-12-05 07:40:02 start C1 philadelphia_full_ewc_s0
+2026-12-05 07:40:02 start C1 chicago_full_ewc_s0
+2026-12-05 07:40:02 start C1 elliptic_full_ewc_s0
+2026-12-05 07:40:02 start C1 philadelphia_full_ewc_s1
+2026-12-05 07:59:07 done chicago_full_ewc_s0 rc=0 19.1 min
+2026-12-05 07:59:07 start C1 chicago_full_ewc_s1
+2026-12-05 08:03:32 done philadelphia_full_ewc_s0 rc=0 23.5 min
+2026-12-05 08:03:32 start C1 elliptic_full_ewc_s1
+2026-12-05 08:03:37 done philadelphia_full_ewc_s1 rc=0 23.6 min
+2026-12-05 08:03:37 start C1 philadelphia_full_ewc_s2
+2026-12-05 08:19:23 done chicago_full_ewc_s1 rc=0 20.3 min
+2026-12-05 08:19:23 start C1 chicago_full_ewc_s2
+2026-12-05 08:22:23 done elliptic_full_ewc_s0 rc=0 42.3 min
+2026-12-05 08:22:23 start C1 elliptic_full_ewc_s2
+2026-12-05 08:28:43 done philadelphia_full_ewc_s2 rc=0 25.1 min
+2026-12-05 08:28:43 start C1 philadelphia_full_ewc_s3
+2026-12-05 08:39:43 done chicago_full_ewc_s2 rc=0 20.3 min
+2026-12-05 08:39:43 start C1 chicago_full_ewc_s3
+2026-12-05 08:47:43 done elliptic_full_ewc_s1 rc=0 44.2 min
+2026-12-05 08:47:43 start C1 elliptic_full_ewc_s3
+2026-12-05 08:54:38 done philadelphia_full_ewc_s3 rc=0 25.9 min
+2026-12-05 08:54:39 start C1 philadelphia_full_ewc_s4
+2026-12-05 09:00:29 done chicago_full_ewc_s3 rc=0 20.8 min
+2026-12-05 09:00:29 start C1 chicago_full_ewc_s4
+2026-12-05 09:06:14 done elliptic_full_ewc_s2 rc=0 43.8 min
+2026-12-05 09:06:14 start C1 elliptic_full_ewc_s4
+2026-12-05 09:18:04 done philadelphia_full_ewc_s4 rc=0 23.4 min
+2026-12-05 09:18:59 done chicago_full_ewc_s4 rc=0 18.5 min
+2026-12-05 09:25:24 done elliptic_full_ewc_s3 rc=0 37.7 min
+2026-12-05 09:31:59 done elliptic_full_ewc_s4 rc=0 25.8 min
+2026-12-05 09:32:04 queue end: 0 failed []

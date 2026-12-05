@@ -5,16 +5,22 @@
 \caption{Hypothesis check: alert volume at 80\% recall (AV@80\%) of our system against periodic retraining, paired by seed. Paired difference = ours $-$ baseline in percentage points (mean $\pm$ std over the seeds both have); negative favours our system. No significance test is claimed. Source: \texttt{results/final}.}
 \label{tab:hypothesis}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{llcccc}
+\begin{tabular}{lllcccc}
 \toprule
-Dataset & Periodic baseline & AV ours (\%) & AV baseline (\%) & Paired diff. (pp) & Seeds ours lower \\
+Dataset & System & Periodic baseline & AV ours (\%) & AV baseline (\%) & Paired diff. (pp) & Seeds ours lower \\
 \midrule
-Philadelphia & Periodic retraining (every 3 exp.) & $1.1$ & $0.4$ & $0.6 \pm 0.3$ & 0/5 \\
-Philadelphia & Sliding window (last 3 exp.) & $1.1$ & $0.7$ & $0.4 \pm 0.2$ & 0/5 \\
-Chicago & Periodic retraining (every 3 exp.) & $0.9$ & $0.3$ & $0.6 \pm 0.7$ & 0/5 \\
-Chicago & Sliding window (last 3 exp.) & $0.9$ & $0.4$ & $0.5 \pm 0.6$ & 0/5 \\
-Elliptic & Periodic retraining (every 3 exp.) & $76.7$ & $75.7$ & $1.0 \pm 1.1$ & 1/5 \\
-Elliptic & Sliding window (last 3 exp.) & $76.7$ & $77.4$ & $-0.7 \pm 1.4$ & 3/5 \\
+Philadelphia & Ours & Periodic retraining (every 3 exp.) & $1.1$ & $0.4$ & $0.6 \pm 0.3$ & 0/5 \\
+Philadelphia & Ours & Sliding window (last 3 exp.) & $1.1$ & $0.7$ & $0.4 \pm 0.2$ & 0/5 \\
+Philadelphia & Ours + EWC & Periodic retraining (every 3 exp.) & $0.6$ & $0.4$ & $0.2 \pm 0.2$ & 1/5 \\
+Philadelphia & Ours + EWC & Sliding window (last 3 exp.) & $0.6$ & $0.7$ & $-0.1 \pm 0.2$ & 3/5 \\
+Chicago & Ours & Periodic retraining (every 3 exp.) & $0.9$ & $0.3$ & $0.6 \pm 0.7$ & 0/5 \\
+Chicago & Ours & Sliding window (last 3 exp.) & $0.9$ & $0.4$ & $0.5 \pm 0.6$ & 0/5 \\
+Chicago & Ours + EWC & Periodic retraining (every 3 exp.) & $0.3$ & $0.3$ & $-0.0 \pm 0.0$ & 2/5 \\
+Chicago & Ours + EWC & Sliding window (last 3 exp.) & $0.3$ & $0.4$ & $-0.1 \pm 0.1$ & 5/5 \\
+Elliptic & Ours & Periodic retraining (every 3 exp.) & $76.7$ & $75.7$ & $1.0 \pm 1.1$ & 1/5 \\
+Elliptic & Ours & Sliding window (last 3 exp.) & $76.7$ & $77.4$ & $-0.7 \pm 1.4$ & 3/5 \\
+Elliptic & Ours + EWC & Periodic retraining (every 3 exp.) & $77.3$ & $75.7$ & $1.6 \pm 1.0$ & 0/5 \\
+Elliptic & Ours + EWC & Sliding window (last 3 exp.) & $77.3$ & $77.4$ & $-0.1 \pm 1.6$ & 3/5 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}

@@ -3,6 +3,7 @@
 | Dataset | Method | E2 | E3 | E4 | E5 | E6 | E7 | E8 | E9 | E10 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Philadelphia | Ours (gate + feedback + canary) | – | – | – | 0.550 | 0.589 | 0.609 | 0.572 | 0.620 | 0.761 |
+| Philadelphia | Ours + EWC (post hoc) | – | – | – | 0.691 | 0.673 | 0.725 | 0.673 | 0.727 | 0.829 |
 | Philadelphia | Fine-tuning + replay (v1) | – | – | – | 0.528 | 0.613 | 0.543 | 0.502 | 0.559 | 0.642 |
 | Philadelphia | Fine-tuning (SFT) | – | – | – | 0.516 | 0.586 | 0.513 | 0.507 | 0.548 | 0.657 |
 | Philadelphia | EWC | – | – | – | 0.532 | 0.658 | 0.659 | 0.624 | 0.731 | 0.781 |
@@ -14,6 +15,7 @@
 | Philadelphia | Isolation Forest | – | – | – | 0.107 | 0.106 | 0.169 | 0.290 | 0.256 | 0.308 |
 | Philadelphia | XGBoost (delayed labels) | – | – | – | 0.002 | 0.536 | 0.658 | 0.712 | 0.759 | 0.790 |
 | Chicago | Ours (gate + feedback + canary) | – | – | – | 0.885 | 0.768 | 0.751 | 0.718 | 0.783 | 0.828 |
+| Chicago | Ours + EWC (post hoc) | – | – | – | 0.855 | 0.878 | 0.903 | 0.883 | 0.924 | 0.907 |
 | Chicago | Fine-tuning + replay (v1) | – | – | – | 0.928 | 0.679 | 0.723 | 0.708 | 0.724 | 0.670 |
 | Chicago | Fine-tuning (SFT) | – | – | – | 0.914 | 0.742 | 0.728 | 0.723 | 0.760 | 0.655 |
 | Chicago | EWC | – | – | – | 0.835 | 0.864 | 0.918 | 0.889 | 0.894 | 0.884 |
@@ -25,6 +27,7 @@
 | Chicago | Isolation Forest | – | – | – | 0.125 | 0.163 | 0.169 | 0.216 | 0.228 | 0.284 |
 | Chicago | XGBoost (delayed labels) | – | – | – | 0.002 | 0.613 | 0.834 | 0.907 | 0.831 | 0.863 |
 | Elliptic | Ours (gate + feedback + canary) | 0.054 | 0.123 | 0.111 | 0.058 | 0.133 | 0.093 | 0.044 | 0.034 | 0.053 |
+| Elliptic | Ours + EWC (post hoc) | 0.054 | 0.122 | 0.105 | 0.058 | 0.137 | 0.095 | 0.045 | 0.037 | 0.037 |
 | Elliptic | Fine-tuning + replay (v1) | 0.054 | 0.124 | 0.111 | 0.058 | 0.133 | 0.092 | 0.043 | 0.034 | 0.050 |
 | Elliptic | Fine-tuning (SFT) | 0.054 | 0.124 | 0.110 | 0.058 | 0.132 | 0.092 | 0.043 | 0.034 | 0.050 |
 | Elliptic | EWC | 0.054 | 0.124 | 0.105 | 0.058 | 0.137 | 0.094 | 0.046 | 0.035 | 0.035 |

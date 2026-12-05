@@ -87,6 +87,9 @@ ABLATIONS = {  # (ablation number, datasets, run_pipeline arguments); the refere
     "mask05": (6, CITIES, ["--variant", "full", "--set", "train.mask_ratio=0.5"]),
 }
 ABLATION_ORDER = (1, 7, 8, 5, 3, 4, 6)
+# Post-freeze exception granted by the user on 2026-12-05 (changelog #59): our system with the EWC penalty of the
+# Approach (lambda = 1e4, the value fixed in configs/train.yaml before any run), main-comparison seeds.
+POST_FREEZE = {"full_ewc": ["--variant", "full", "--set", "strategy.ewc=true"]}
 
 
 def build_jobs() -> list[Job]:
@@ -115,6 +118,10 @@ def build_jobs() -> list[Job]:
             stem = OUT / f"{ds}_full_s{seed}"
             jobs.append(Job("B2", ds, "scoring", seed, [], script="run_scoring_ablation.py",
                             requires=[Path(f"{stem}.csv"), Path(f"{stem}_audit.json")]))
+    for name, args in POST_FREEZE.items():
+        for seed in MAIN_SEEDS:
+            for ds in ALL:
+                jobs.append(Job("C1", ds, name, seed, args))
     return jobs
 
 

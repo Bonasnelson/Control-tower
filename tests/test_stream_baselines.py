@@ -149,4 +149,6 @@ def test_queue_jobs_are_valid():
                 assert name in (tcfg if section == "train" else pcfg[section]), (j.key, val)
         if j.script == "run_pipeline.py":
             assert "--threads" in j.command(3) and str(q.OUT) in j.command(3)
-    assert {j.group for j in jobs} == {"A1", "A2", "A3", "B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8"}
+    assert {j.group for j in jobs} == {"A1", "A2", "A3", "B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "C1"}
+    # C1 (post-freeze, #59) is ``full`` plus EWC only: nothing else differs from the frozen system
+    assert all(j.args == ["--variant", "full", "--set", "strategy.ewc=true"] for j in jobs if j.group == "C1")

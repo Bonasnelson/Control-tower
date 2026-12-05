@@ -33,7 +33,9 @@ ROOT = Path(__file__).resolve().parents[1]
 DATASETS = ("philadelphia", "chicago", "elliptic")
 DS_LABEL = {"philadelphia": "Philadelphia", "chicago": "Chicago", "elliptic": "Elliptic"}
 METHODS = {  # name -> label, in table order
-    "full": "Ours (gate + feedback + canary)", "replay": "Fine-tuning + replay (v1)", "sft": "Fine-tuning (SFT)",
+    "full": "Ours (gate + feedback + canary)",
+    "full_ewc": "Ours + EWC (post hoc)",  # user exception after the freeze; shown only if its runs exist
+    "replay": "Fine-tuning + replay (v1)", "sft": "Fine-tuning (SFT)",
     "ewc": "EWC", "ewc_replay": "EWC + replay", "quarterly": "Periodic retraining (every 3 exp.)",
     "window": "Sliding window (last 3 exp.)", "sel": "SEL (last exp.)", "jel": "JEL (all exp.)",
     "iforest": "Isolation Forest", "xgboost": "XGBoost (delayed labels)",
@@ -53,7 +55,8 @@ ABL_SEEDS = (0, 1, 2)
 SCORERS = {"recon_error": "Reconstruction error", "field_surprisal": "Field surprisal (ours)",
            "latent_distance": "Latent $k$-NN distance", "isolation_forest": "Isolation Forest",
            "fused": "Fused (mean percentile rank)"}
-FIG_METHODS = ("full", "replay", "quarterly", "jel", "iforest", "xgboost")
+OURS = {"full": "Ours", "full_ewc": "Ours + EWC"}  # systems checked against the hypothesis
+FIG_METHODS = ("full", "replay", "quarterly", "jel", "iforest", "xgboost", "full_ewc")  # append only: colour by position
 SERIES = ("#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647")  # fixed order
 RUN_RE = re.compile(r"^(?P<dataset>philadelphia|chicago|elliptic)_(?P<name>.+)_s(?P<seed>\d+)\.csv$")
 METRICS = ("auprc", "recall_at_1pct", "alert_volume", "false_alerts_budget", "canary_recall", "rollbacks",
@@ -261,8 +264,9 @@ def build(run_dir: Path, report_dir: Path | None, tables_dir: Path, figures: boo
 
     # hypothesis: our alert volume vs periodic retraining, paired by seed
     hyp_rows, hyp_num = [], {}
-    for ds in DATASETS:
-        a = runs[(runs["dataset"] == ds) & (runs["name"] == "full")].set_index("seed")["alert_volume"]
+    ours_names = [n for n in OURS if n in set(runs["name"])] or ["full"]
+    for ds, ours in [(ds, n) for ds in DATASETS for n in ours_names]:
+        a = runs[(runs["dataset"] == ds) & (runs["name"] == ours)].set_index("seed")["alert_volume"]
         for other in ("quarterly", "window"):
             b = runs[(runs["dataset"] == ds) & (runs["name"] == other)].set_index("seed")["alert_volume"]
             both = pd.concat([a, b], axis=1, keys=["full", "other"]).dropna()
@@ -271,17 +275,19 @@ def build(run_dir: Path, report_dir: Path | None, tables_dir: Path, figures: boo
                    "other": float(both["other"].mean()) if len(d) else np.nan,
                    "diff_mean": float(d.mean()) if len(d) else np.nan,
                    "diff_std": float(d.std()) if len(d) > 1 else np.nan, "full_lower": int((d < 0).sum())}
-            hyp_num[f"{ds}/{other}"] = rec
-            hyp_rows.append([DS_LABEL[ds], METHODS[other], fmt(rec["full"], np.nan, 1, True, True),
+            hyp_num[f"{ds}/{other}" if ours == "full" else f"{ds}/{ours}/{other}"] = rec
+            hyp_rows.append([DS_LABEL[ds]] + ([OURS[ours]] if len(ours_names) > 1 else []) + [
+                             METHODS[other], fmt(rec["full"], np.nan, 1, True, True),
                              fmt(rec["other"], np.nan, 1, True, True),
                              fmt(rec["diff_mean"], rec["diff_std"], 1, True, True),
                              f"{rec['full_lower']}/{rec['n']}" if rec["n"] else "–"])
-    hh = ["Dataset", "Periodic baseline", r"AV ours (\%)", r"AV baseline (\%)", r"Paired diff. (pp)", "Seeds ours lower"]
+    hh = ["Dataset"] + (["System"] if len(ours_names) > 1 else []) + [
+        "Periodic baseline", r"AV ours (\%)", r"AV baseline (\%)", r"Paired diff. (pp)", "Seeds ours lower"]
     out["hypothesis"] = (latex_table(
         "tab:hypothesis", "Hypothesis check: alert volume at 80\\% recall (AV@80\\%) of our system against periodic "
         "retraining, paired by seed. Paired difference = ours $-$ baseline in percentage points (mean $\\pm$ std over "
         "the seeds both have); negative favours our system. No significance test is claimed. Source: " + src + ".",
-        hh, None, hyp_rows, "llcccc"),
+        hh, None, hyp_rows, "l" * (len(hh) - 4) + "cccc"),
         md_table("Hypothesis: alert volume at 80% recall, ours vs periodic retraining (paired by seed)", hh, hyp_rows))
 
     # the stream actually used: records and known fraud per experience (``full``, lowest seed present)
