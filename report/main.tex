@@ -124,16 +124,19 @@ describes the five modules. Section~\ref{sec:experiments} describes the
 datasets, baselines and protocol and reports the results and ablations, and
 Section~\ref{sec:conclusion} concludes.
 
-Our results do not support the hypothesis. On both cities, retraining from
-scratch every three periods reaches 80\% recall with fewer alerts than our
+Our results do not support the hypothesis as stated. On both cities, retraining
+from scratch every three periods reaches 80\% recall with fewer alerts than our
 system (0.4\% against 1.1\% of the records on Philadelphia, 0.3\% against 0.9\%
 on Chicago), in every one of five seeds, although it trains about twice as long.
 The modules do improve the continual model they are built on, and the canary
 rollback is the most useful of them. The analyst feedback, however, lowers
 detection on Chicago, and the canary rolls back three to four of nine updates.
-On Elliptic no unsupervised method, ours included, ranks above chance; a
-supervised model with delayed labels does. We report these negative results in
-full (Section~\ref{sec:results}).
+Adding the EWC penalty to our system, a variant chosen after these results,
+closes most of the gap: it matches periodic retraining on Chicago (0.3\%) and
+comes close on Philadelphia (0.6\% against 0.4\%), at about three quarters of
+its training time. On Elliptic no unsupervised method, ours included, ranks
+above chance; a supervised model with delayed labels does. We report these
+negative results in full (Section~\ref{sec:results}).
 
 % ---------------------------------------------------------------------
 \section{Related Work}\label{sec:related}
@@ -687,14 +690,27 @@ section is taken from them.
 \input{tables/main}
 \input{tables/hypothesis}
 
-\paragraph{Hypothesis.} The hypothesis is not supported.
-Table~\ref{tab:hypothesis} shows that, on both cities, periodic retraining
-reaches 80\% recall with fewer alerts than our system: 0.4\% against 1.1\% of
-the records on Philadelphia and 0.3\% against 0.9\% on Chicago. Our system is
-lower in none of the five seeds, against periodic retraining and against the
-sliding window alike. On Elliptic every neural method needs between 74.5\% and
-83.0\% of the records, close to the 80\% of a random ranking, so the comparison
-carries no information there.
+\paragraph{Hypothesis.} The hypothesis is not supported for the system as
+specified. Table~\ref{tab:hypothesis} shows that, on both cities, periodic
+retraining reaches 80\% recall with fewer alerts than our system: 0.4\% against
+1.1\% of the records on Philadelphia and 0.3\% against 0.9\% on Chicago. Our
+system is lower in none of the five seeds, against periodic retraining and
+against the sliding window alike. On Elliptic every neural method needs between
+74.5\% and 83.0\% of the records, close to the 80\% of a random ranking, so the
+comparison carries no information there.
+
+\paragraph{Our system with EWC (post hoc).} Our system updates the model by
+fine-tuning with replay; the EWC penalty of Eq.~\eqref{eq:ewc} is an option of
+the Approach that the main runs left off. After the results above, and because
+ablation 4 (Section~\ref{sec:ablations}) showed a large gain from it, we ran our
+system with EWC at the pre-set $\lambda = 10^4$ on the same five seeds; nothing
+else was changed. The choice was made after seeing results on the same streams,
+so this row is not an independent test of the hypothesis. With EWC the alert
+volume falls to 0.6\% on Philadelphia and 0.3\% on Chicago. On Chicago it equals
+periodic retraining (paired difference $0.0$, lower in 2 of 5 seeds) and is
+below the sliding window in all five seeds; on Philadelphia periodic retraining
+remains lower (0.4\%, ours lower in 1 of 5 seeds). AUPRC rises to 0.72 and
+0.89, still below periodic retraining (0.76 and 0.94).
 
 \paragraph{Main comparison.} The three modules improve on the model they are
 built on, fine-tuning with random replay (v1). AUPRC rises from 0.56 to 0.62 on
@@ -704,7 +720,10 @@ on Chicago, where it varies more across seeds ($\pm 0.7$). The models that are
 retrained from scratch on all past data are, however, the best unsupervised
 detectors: periodic retraining and JEL reach AUPRC 0.76 and 0.78 on
 Philadelphia and 0.94 on Chicago. EWC alone (0.66 and 0.88) and EWC with replay
-(0.68 and 0.90) also beat our system, which uses no EWC. Figure~\ref{fig:auprc}
+(0.68 and 0.90) also beat our system without EWC. With EWC, the modules add
+little to EWC with replay, the model they are then built on: AUPRC 0.72 against
+0.68 on Philadelphia and 0.89 against 0.90 on Chicago, at the same alert
+volumes (0.6\% and 0.3\%). Figure~\ref{fig:auprc}
 shows where the gap opens on Chicago: our system scores 0.89 in $E_5$ and
 0.72--0.83 afterwards, while periodic retraining and JEL stay above 0.9 in
 every experience. Within the 1\% alert budget our system finds 0.80 and 0.85 of
@@ -727,8 +746,9 @@ known fraud. Dashed line: chance level (random ranking). Generated by
 \paragraph{Cost.} Retraining buys its detection with compute that grows with
 the stream (Table~\ref{tab:cost}). Over the ten experiences periodic retraining
 trains for 30 and 24 minutes on the two cities and JEL for 73 and 59, against
-16 and 13 for our system. Our system therefore costs about half of periodic
-retraining, but at a higher alert volume.
+16 and 13 for our system and 23 and 19 with EWC. Our system therefore costs
+about half of periodic retraining, but at a higher alert volume; with EWC it
+costs about three quarters and comes close in alert volume.
 
 \paragraph{Supervised reference and Elliptic.} With labels delayed by one
 experience, XGBoost is the only method that detects Elliptic's illicit
@@ -747,7 +767,9 @@ XGBoost reaches a lower AUPRC than the unsupervised retraining regimes (0.58 and
 Philadelphia and 3.4 on Chicago (Table~\ref{tab:cost}). With 80 known-bad
 canary records and $\delta = 0.05$, a loss of four detected records triggers a
 rollback, so this rate partly reflects canary noise; ablation 8 below measures
-what the rollbacks are worth.
+what the rollbacks are worth. With EWC
+the canary rolls back only 0.6 updates per run on Philadelphia and none on
+Chicago.
 
 \paragraph{Reproduction check.} Table~\ref{tab:baselines} compares our
 one-hot autoencoder with the SEL and JEL results of
