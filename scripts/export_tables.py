@@ -135,8 +135,8 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
 
 def main(argv: Sequence[str] | None = None) -> None:
     args = parse_args(argv)
-    exported = export_all_tables(args.results_dir, args.out_dir, decimals=args.decimals)
-    print(f'[done] Exported {len(exported)} table pair(s) to {args.out_dir}')
+    exported = export_all_tables(args.results_dir, args.output_dir, decimals=args.decimals)
+    print(f'[done] Exported {len(exported)} table pair(s) to {args.output_dir}')
 
 if __name__ == '__main__':
     main()

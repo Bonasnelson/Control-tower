@@ -77,3 +77,26 @@ def test_elliptic_and_missing_files(tmp_path: Path) -> None:
         list(load_chicago(tmp_path))
     with pytest.raises(FileNotFoundError):
         list(load_elliptic(tmp_path))
+
+
+def test_chicago_currency_parsing_and_empty_dept_guard(tmp_path: Path) -> None:
+    df = pd.DataFrame(
+        {
+            'Voucher Number': [f'V-{i}' for i in range(40)],
+            'Check Date': ['01/15/2020'] * 40,
+            'Department Name': ['POLICE'] * 20 + ['FIRE'] * 20,
+            'Vendor Name': ['ACME'] * 20 + ['BETA'] * 20,
+            'Amount': ['$1,250.50' if i % 2 == 0 else '($45.25)' for i in range(40)],
+        }
+    )
+    csv_path = tmp_path / 'Payments_20261115.csv'
+    df.to_csv(csv_path, index=False)
+
+    batches = list(load_chicago(tmp_path, n_exps=10, eta=40, alpha1=2, alpha2=2, seed=1))
+    assert len(batches) == 10
+    assert all(b.X_train.shape[1] == len(b.feature_names) for b in batches)
+    assert not any('Voucher Number' in n for n in batches[0].feature_names)
+
+    empty_df = pd.DataFrame({'Department Name': [None, ''], 'Amount': ['$10.00', '$20.00']})
+    with pytest.raises(ValueError, match='No valid departments found'):
+        preprocess(empty_df, ['Department Name'], 'Amount', 'Department Name', label='chi')

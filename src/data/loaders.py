@@ -17,8 +17,8 @@ PHL_CAT_COLS = (
     'char_', 'character_title', 'sub_obj', 'vendor_name', 'doc_ref_no_prefix', 'contract_number',
 )
 CHI_CAT_COLS = (
-    'VOUCHER NUMBER', 'CHECK DATE', 'DEPARTMENT NAME', 'CONTRACT NUMBER', 'VENDOR NAME',
-    'voucher_number', 'check_date', 'department_name', 'contract_number', 'vendor_name',
+    'voucher_number', 'check_date', 'department_name', 'department_description',
+    'department', 'dept', 'contract_number', 'vendor_name',
 )
 
 @dataclass
@@ -69,15 +69,19 @@ def preprocess(
     cat_cols = [c for c in cat_cols if c in df.columns]
     data = df.iloc[:row_limit][list(dict.fromkeys([*cat_cols, dept_col, num_col]))].copy()
 
-    if data[num_col].dtype == object:
-        data[num_col] = data[num_col].astype(str).str.replace(r'[\$,]', '', regex=True)
-    data[num_col] = pd.to_numeric(data[num_col], errors='coerce')
-    data = data.dropna(subset=[num_col]).copy()
+    if num_col in data.columns:
+        s = data[num_col].astype(str).str.strip().str.replace(r'[\$,]', '', regex=True)
+        s = s.str.replace(r'^\((.*)\)$', r'-\1', regex=True)
+        data[num_col] = pd.to_numeric(s, errors='coerce')
+        data = data.dropna(subset=[num_col]).copy()
 
     for col in dict.fromkeys([*cat_cols, dept_col]):
-        data[col] = data[col].fillna('MISSING').astype(str)
+        data[col] = data[col].fillna('MISSING').astype(str).str.strip().replace({'': 'MISSING'})
 
-    top_depts = data.loc[data[dept_col] != 'MISSING', dept_col].value_counts().head(tau).index
+    counts = data.loc[data[dept_col] != 'MISSING', dept_col].value_counts()
+    if counts.empty:
+        raise ValueError(f'No valid departments found in {dept_col} after preprocessing.')
+    top_depts = counts.head(tau).index
     top_data = data[data[dept_col].isin(top_depts)]
 
     samples = pd.concat(
@@ -86,8 +90,8 @@ def preprocess(
     )
     dept_labels = samples[dept_col].to_numpy()
 
-    drop_ids = {'document_no'} if label == 'phl' else {'VOUCHER NUMBER', 'CONTRACT NUMBER', 'voucher_number', 'contract_number'}
-    cols_to_encode = [c for c in cat_cols if c not in drop_ids]
+    drop_ids = {'document_no'} if label == 'phl' else {'voucher_number', 'contract_number'}
+    cols_to_encode = [c for c in cat_cols if c.strip().lower().replace(' ', '_') not in drop_ids]
 
     ct = ColumnTransformer(
         [
@@ -219,9 +223,22 @@ def load_chicago(
     alpha2: int = 10,
 ) -> Iterator[ExperienceBatch]:
     df = pd.read_csv(_require_csv(raw_dir, CHI_FILES), low_memory=False)
-    dept_col = 'DEPARTMENT NAME' if 'DEPARTMENT NAME' in df.columns else 'department_name'
-    num_col = 'AMOUNT' if 'AMOUNT' in df.columns else 'amount'
-    X, depts, names = preprocess(df, CHI_CAT_COLS, num_col, dept_col, 'chi', tau=tau, eta=eta, seed=seed)
+    col_map = {c.strip().lower(): c for c in df.columns}
+    col_map.update({c.strip().lower().replace(' ', '_'): c for c in df.columns})
+    dept_col = next(
+        (col_map[k] for k in ('department_description', 'department', 'dept', 'department_name') if k in col_map),
+        None,
+    )
+    num_col = next(
+        (col_map[k] for k in ('amount', 'transaction_amount', 'total_amount', 'payment_amount') if k in col_map),
+        None,
+    )
+    if dept_col is None or num_col is None:
+        raise ValueError(f'Missing Chicago department or amount column in {list(df.columns)}.')
+
+    cat_keys = {c.lower() for c in CHI_CAT_COLS} | {dept_col.strip().lower().replace(' ', '_')}
+    cat_cols = [c for c in df.columns if c.strip().lower().replace(' ', '_') in cat_keys]
+    X, depts, names = preprocess(df, cat_cols, num_col, dept_col, 'chi', tau=tau, eta=eta, seed=seed)
 
     yield from build_experiences(
         X, depts, names, n_exps=n_exps, decay_dept=decay_dept,
