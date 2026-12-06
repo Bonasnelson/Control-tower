@@ -1,0 +1,549 @@
+2026-12-04 00:18:34 code manifest code_manifest_20261204_001833.json
+2026-12-04 00:18:34 queue start: 273 of 273 jobs to run, 4 workers x 3 threads
+2026-12-04 00:18:34 start A1 philadelphia_full_s0
+2026-12-04 00:18:34 start A1 chicago_full_s0
+2026-12-04 00:18:34 start A1 elliptic_full_s0
+2026-12-04 00:18:34 start A1 philadelphia_full_s1
+2026-12-04 00:32:09 done chicago_full_s0 rc=0 13.6 min
+2026-12-04 00:32:09 start A1 chicago_full_s1
+2026-12-04 00:35:14 done philadelphia_full_s0 rc=0 16.7 min
+2026-12-04 00:35:14 start A1 elliptic_full_s1
+2026-12-04 00:35:19 done philadelphia_full_s1 rc=0 16.8 min
+2026-12-04 00:35:19 start A1 philadelphia_full_s2
+2026-12-04 00:44:54 done chicago_full_s1 rc=0 12.8 min
+2026-12-04 00:44:54 start A1 chicago_full_s2
+2026-12-04 00:51:29 done philadelphia_full_s2 rc=0 16.2 min
+2026-12-04 00:51:29 start A1 elliptic_full_s2
+2026-12-04 00:52:30 done elliptic_full_s0 rc=0 33.9 min
+2026-12-04 00:52:30 start A1 philadelphia_full_s3
+2026-12-04 00:58:30 done chicago_full_s2 rc=0 13.6 min
+2026-12-04 00:58:30 start A1 chicago_full_s3
+2026-12-04 01:11:05 done elliptic_full_s1 rc=0 35.8 min
+2026-12-04 01:11:05 start A1 elliptic_full_s3
+2026-12-04 01:11:55 done philadelphia_full_s3 rc=0 19.4 min
+2026-12-04 01:11:55 start A1 philadelphia_full_s4
+2026-12-04 01:14:20 done chicago_full_s3 rc=0 15.8 min
+2026-12-04 01:14:20 start A1 chicago_full_s4
+2026-12-04 01:29:00 done elliptic_full_s2 rc=0 37.5 min
+2026-12-04 01:29:01 start A1 elliptic_full_s4
+2026-12-04 01:29:06 done chicago_full_s4 rc=0 14.8 min
+2026-12-04 01:29:06 start A2 philadelphia_replay_s0
+2026-12-04 01:30:06 done philadelphia_full_s4 rc=0 18.2 min
+2026-12-04 01:30:06 start A2 chicago_replay_s0
+2026-12-04 01:44:26 done chicago_replay_s0 rc=0 14.3 min
+2026-12-04 01:44:26 start A2 elliptic_replay_s0
+2026-12-04 01:46:41 done philadelphia_replay_s0 rc=0 17.6 min
+2026-12-04 01:46:41 start A2 philadelphia_replay_s1
+2026-12-04 01:48:01 done elliptic_full_s3 rc=0 36.9 min
+2026-12-04 01:48:01 start A2 chicago_replay_s1
+2026-12-04 02:02:11 done chicago_replay_s1 rc=0 14.2 min
+2026-12-04 02:02:11 start A2 elliptic_replay_s1
+2026-12-04 02:04:16 done philadelphia_replay_s1 rc=0 17.6 min
+2026-12-04 02:04:16 start A2 philadelphia_replay_s2
+2026-12-04 02:06:17 done elliptic_full_s4 rc=0 37.3 min
+2026-12-04 02:06:17 start A2 chicago_replay_s2
+2026-12-04 02:19:37 done elliptic_replay_s0 rc=0 35.2 min
+2026-12-04 02:19:37 start A2 elliptic_replay_s2
+2026-12-04 02:19:47 done chicago_replay_s2 rc=0 13.5 min
+2026-12-04 02:19:47 start A2 philadelphia_replay_s3
+2026-12-04 02:21:12 done philadelphia_replay_s2 rc=0 16.9 min
+2026-12-04 02:21:12 start A2 chicago_replay_s3
+2026-12-04 02:35:27 done chicago_replay_s3 rc=0 14.3 min
+2026-12-04 02:35:27 start A2 elliptic_replay_s3
+2026-12-04 02:36:47 done elliptic_replay_s1 rc=0 34.6 min
+2026-12-04 02:36:47 start A2 philadelphia_replay_s4
+2026-12-04 02:36:52 done philadelphia_replay_s3 rc=0 17.1 min
+2026-12-04 02:36:52 start A2 chicago_replay_s4
+2026-12-04 02:50:47 done chicago_replay_s4 rc=0 13.9 min
+2026-12-04 02:50:48 start A2 elliptic_replay_s4
+2026-12-04 02:53:48 done elliptic_replay_s2 rc=0 34.2 min
+2026-12-04 02:53:48 start A2 philadelphia_sft_s0
+2026-12-04 02:53:58 done philadelphia_replay_s4 rc=0 17.2 min
+2026-12-04 02:53:58 start A2 chicago_sft_s0
+2026-12-04 03:05:43 done chicago_sft_s0 rc=0 11.8 min
+2026-12-04 03:05:43 start A2 elliptic_sft_s0
+2026-12-04 03:08:18 done philadelphia_sft_s0 rc=0 14.5 min
+2026-12-04 03:08:18 start A2 philadelphia_sft_s1
+2026-12-04 03:10:03 done elliptic_replay_s3 rc=0 34.6 min
+2026-12-04 03:10:03 start A2 chicago_sft_s1
+2026-12-04 03:21:53 done chicago_sft_s1 rc=0 11.8 min
+2026-12-04 03:21:53 start A2 elliptic_sft_s1
+2026-12-04 03:22:58 done philadelphia_sft_s1 rc=0 14.7 min
+2026-12-04 03:22:59 start A2 philadelphia_sft_s2
+2026-12-04 03:25:59 done elliptic_replay_s4 rc=0 35.2 min
+2026-12-04 03:25:59 start A2 chicago_sft_s2
+2026-12-04 03:37:39 done philadelphia_sft_s2 rc=0 14.7 min
+2026-12-04 03:37:39 start A2 elliptic_sft_s2
+2026-12-04 03:37:44 done chicago_sft_s2 rc=0 11.8 min
+2026-12-04 03:37:44 start A2 philadelphia_sft_s3
+2026-12-04 03:39:04 done elliptic_sft_s0 rc=0 33.3 min
+2026-12-04 03:39:04 start A2 chicago_sft_s3
+2026-12-04 03:51:09 done chicago_sft_s3 rc=0 12.1 min
+2026-12-04 03:51:09 start A2 elliptic_sft_s3
+2026-12-04 03:52:14 done philadelphia_sft_s3 rc=0 14.5 min
+2026-12-04 03:52:14 start A2 philadelphia_sft_s4
+2026-12-04 03:55:20 done elliptic_sft_s1 rc=0 33.4 min
+2026-12-04 03:55:20 start A2 chicago_sft_s4
+2026-12-04 04:07:15 done chicago_sft_s4 rc=0 11.9 min
+2026-12-04 04:07:15 start A2 elliptic_sft_s4
+2026-12-04 04:07:20 done philadelphia_sft_s4 rc=0 15.1 min
+2026-12-04 04:07:20 start A2 philadelphia_ewc_s0
+2026-12-04 04:11:15 done elliptic_sft_s2 rc=0 33.6 min
+2026-12-04 04:11:15 start A2 chicago_ewc_s0
+2026-12-04 04:26:30 done philadelphia_ewc_s0 rc=0 19.2 min
+2026-12-04 04:26:30 start A2 elliptic_ewc_s0
+2026-12-04 04:26:50 done elliptic_sft_s3 rc=0 35.7 min
+2026-12-04 04:26:50 start A2 philadelphia_ewc_s1
+2026-12-04 04:26:55 done chicago_ewc_s0 rc=0 15.7 min
+2026-12-04 04:26:55 start A2 chicago_ewc_s1
+2026-12-04 04:42:01 done elliptic_sft_s4 rc=0 34.8 min
+2026-12-04 04:42:01 start A2 elliptic_ewc_s1
+2026-12-04 04:42:51 done chicago_ewc_s1 rc=0 15.9 min
+2026-12-04 04:42:51 start A2 philadelphia_ewc_s2
+2026-12-04 04:46:31 done philadelphia_ewc_s1 rc=0 19.7 min
+2026-12-04 04:46:31 start A2 chicago_ewc_s2
+2026-12-04 05:02:16 done chicago_ewc_s2 rc=0 15.8 min
+2026-12-04 05:02:16 start A2 elliptic_ewc_s2
+2026-12-04 05:02:31 done philadelphia_ewc_s2 rc=0 19.7 min
+2026-12-04 05:02:31 start A2 philadelphia_ewc_s3
+2026-12-04 05:06:01 done elliptic_ewc_s0 rc=0 39.5 min
+2026-12-04 05:06:01 start A2 chicago_ewc_s3
+2026-12-04 05:22:07 done chicago_ewc_s3 rc=0 16.1 min
+2026-12-04 05:22:07 start A2 elliptic_ewc_s3
+2026-12-04 05:22:17 done elliptic_ewc_s1 rc=0 40.3 min
+2026-12-04 05:22:17 done philadelphia_ewc_s3 rc=0 19.8 min
+2026-12-04 05:22:17 start A2 philadelphia_ewc_s4
+2026-12-04 05:22:17 start A2 chicago_ewc_s4
+2026-12-04 05:38:07 done chicago_ewc_s4 rc=0 15.8 min
+2026-12-04 05:38:07 start A2 elliptic_ewc_s4
+2026-12-04 05:41:57 done philadelphia_ewc_s4 rc=0 19.7 min
+2026-12-04 05:41:57 start A2 philadelphia_ewc_replay_s0
+2026-12-04 05:42:17 done elliptic_ewc_s2 rc=0 40.0 min
+2026-12-04 05:42:17 start A2 chicago_ewc_replay_s0
+2026-12-04 06:00:42 done chicago_ewc_replay_s0 rc=0 18.4 min
+2026-12-04 06:00:42 start A2 elliptic_ewc_replay_s0
+2026-12-04 06:01:27 done elliptic_ewc_s3 rc=0 39.3 min
+2026-12-04 06:01:28 start A2 philadelphia_ewc_replay_s1
+2026-12-04 06:04:28 done philadelphia_ewc_replay_s0 rc=0 22.5 min
+2026-12-04 06:04:28 start A2 chicago_ewc_replay_s1
+2026-12-04 06:17:13 done elliptic_ewc_s4 rc=0 39.1 min
+2026-12-04 06:17:13 start A2 elliptic_ewc_replay_s1
+2026-12-04 06:23:38 done chicago_ewc_replay_s1 rc=0 19.2 min
+2026-12-04 06:23:38 start A2 philadelphia_ewc_replay_s2
+2026-12-04 06:24:48 done philadelphia_ewc_replay_s1 rc=0 23.3 min
+2026-12-04 06:24:48 start A2 chicago_ewc_replay_s2
+2026-12-04 06:43:23 done elliptic_ewc_replay_s0 rc=0 42.7 min
+2026-12-04 06:43:23 start A2 elliptic_ewc_replay_s2
+2026-12-04 06:44:43 done chicago_ewc_replay_s2 rc=0 19.9 min
+2026-12-04 06:44:44 start A2 philadelphia_ewc_replay_s3
+2026-12-04 06:47:49 done philadelphia_ewc_replay_s2 rc=0 24.2 min
+2026-12-04 06:47:49 start A2 chicago_ewc_replay_s3
+2026-12-04 06:59:59 done elliptic_ewc_replay_s1 rc=0 42.8 min
+2026-12-04 06:59:59 start A2 elliptic_ewc_replay_s3
+2026-12-04 07:06:54 done chicago_ewc_replay_s3 rc=0 19.1 min
+2026-12-04 07:06:54 start A2 philadelphia_ewc_replay_s4
+2026-12-04 07:08:14 done philadelphia_ewc_replay_s3 rc=0 23.5 min
+2026-12-04 07:08:14 start A2 chicago_ewc_replay_s4
+2026-12-04 07:25:29 done elliptic_ewc_replay_s2 rc=0 42.1 min
+2026-12-04 07:25:30 start A2 elliptic_ewc_replay_s4
+2026-12-04 07:27:25 done chicago_ewc_replay_s4 rc=0 19.2 min
+2026-12-04 07:27:25 start A3 philadelphia_quarterly_s0
+2026-12-04 07:30:40 done philadelphia_ewc_replay_s4 rc=0 23.8 min
+2026-12-04 07:30:40 start A3 chicago_quarterly_s0
+2026-12-04 07:40:55 done elliptic_ewc_replay_s3 rc=0 40.9 min
+2026-12-04 07:40:55 start A3 elliptic_quarterly_s0
+2026-12-04 07:54:20 done chicago_quarterly_s0 rc=0 23.7 min
+2026-12-04 07:54:20 start A3 philadelphia_quarterly_s1
+2026-12-04 07:57:35 done philadelphia_quarterly_s0 rc=0 30.2 min
+2026-12-04 07:57:35 start A3 chicago_quarterly_s1
+2026-12-04 08:03:20 done elliptic_ewc_replay_s4 rc=0 37.8 min
+2026-12-04 08:03:20 start A3 elliptic_quarterly_s1
+2026-12-04 08:22:31 done chicago_quarterly_s1 rc=0 24.9 min
+2026-12-04 08:22:31 start A3 philadelphia_quarterly_s2
+2026-12-04 08:25:26 done philadelphia_quarterly_s1 rc=0 31.1 min
+2026-12-04 08:25:26 start A3 chicago_quarterly_s2
+2026-12-04 08:36:41 done elliptic_quarterly_s0 rc=0 55.8 min
+2026-12-04 08:36:41 start A3 elliptic_quarterly_s2
+2026-12-04 08:49:41 done chicago_quarterly_s2 rc=0 24.3 min
+2026-12-04 08:49:41 start A3 philadelphia_quarterly_s3
+2026-12-04 08:52:21 done philadelphia_quarterly_s2 rc=0 29.8 min
+2026-12-04 08:52:21 start A3 chicago_quarterly_s3
+2026-12-04 08:59:37 done elliptic_quarterly_s1 rc=0 56.3 min
+2026-12-04 08:59:37 start A3 elliptic_quarterly_s3
+2026-12-04 09:17:22 done chicago_quarterly_s3 rc=0 25.0 min
+2026-12-04 09:17:22 start A3 philadelphia_quarterly_s4
+2026-12-04 09:20:42 done philadelphia_quarterly_s3 rc=0 31.0 min
+2026-12-04 09:20:42 start A3 chicago_quarterly_s4
+2026-12-04 09:34:37 done elliptic_quarterly_s2 rc=0 57.9 min
+2026-12-04 09:34:37 start A3 elliptic_quarterly_s4
+2026-12-04 09:45:17 done chicago_quarterly_s4 rc=0 24.6 min
+2026-12-04 09:45:17 start A3 philadelphia_window_s0
+2026-12-04 09:47:57 done philadelphia_quarterly_s4 rc=0 30.6 min
+2026-12-04 09:47:57 start A3 chicago_window_s0
+2026-12-04 09:56:38 done elliptic_quarterly_s3 rc=0 57.0 min
+2026-12-04 09:56:38 start A3 elliptic_window_s0
+2026-12-04 10:17:08 done chicago_window_s0 rc=0 29.2 min
+2026-12-04 10:17:08 start A3 philadelphia_window_s1
+2026-12-04 10:21:33 done philadelphia_window_s0 rc=0 36.3 min
+2026-12-04 10:21:33 start A3 chicago_window_s1
+2026-12-04 10:31:08 done elliptic_quarterly_s4 rc=0 56.5 min
+2026-12-04 10:31:08 start A3 elliptic_window_s1
+2026-12-04 10:50:18 done chicago_window_s1 rc=0 28.8 min
+2026-12-04 10:50:18 start A3 philadelphia_window_s2
+2026-12-04 10:53:18 done philadelphia_window_s1 rc=0 36.2 min
+2026-12-04 10:53:19 start A3 chicago_window_s2
+2026-12-04 11:00:29 done elliptic_window_s0 rc=0 63.8 min
+2026-12-04 11:00:29 start A3 elliptic_window_s2
+2026-12-04 11:22:14 done chicago_window_s2 rc=0 28.9 min
+2026-12-04 11:22:14 start A3 philadelphia_window_s3
+2026-12-04 11:26:09 done philadelphia_window_s2 rc=0 35.8 min
+2026-12-04 11:26:09 start A3 chicago_window_s3
+2026-12-04 11:35:09 done elliptic_window_s1 rc=0 64.0 min
+2026-12-04 11:35:09 start A3 elliptic_window_s3
+2026-12-04 11:55:14 done chicago_window_s3 rc=0 29.1 min
+2026-12-04 11:55:15 start A3 philadelphia_window_s4
+2026-12-04 11:58:40 done philadelphia_window_s3 rc=0 36.4 min
+2026-12-04 11:58:40 start A3 chicago_window_s4
+2026-12-04 12:04:50 done elliptic_window_s2 rc=0 64.4 min
+2026-12-04 12:04:50 start A3 elliptic_window_s4
+2026-12-04 12:27:20 done chicago_window_s4 rc=0 28.7 min
+2026-12-04 12:27:20 start A3 philadelphia_sel_s0
+2026-12-04 12:31:10 done philadelphia_window_s4 rc=0 35.9 min
+2026-12-04 12:31:10 start A3 chicago_sel_s0
+2026-12-04 12:39:20 done elliptic_window_s3 rc=0 64.2 min
+2026-12-04 12:39:20 start A3 elliptic_sel_s0
+2026-12-04 12:40:45 done philadelphia_sel_s0 rc=0 13.4 min
+2026-12-04 12:40:46 start A3 philadelphia_sel_s1
+2026-12-04 12:41:46 done chicago_sel_s0 rc=0 10.6 min
+2026-12-04 12:41:46 start A3 chicago_sel_s1
+2026-12-04 12:53:16 done chicago_sel_s1 rc=0 11.5 min
+2026-12-04 12:53:16 start A3 elliptic_sel_s1
+2026-12-04 12:54:56 done philadelphia_sel_s1 rc=0 14.2 min
+2026-12-04 12:54:56 start A3 philadelphia_sel_s2
+2026-12-04 13:10:11 done philadelphia_sel_s2 rc=0 15.3 min
+2026-12-04 13:10:11 start A3 chicago_sel_s2
+2026-12-04 13:11:01 done elliptic_window_s4 rc=0 66.2 min
+2026-12-04 13:11:01 start A3 elliptic_sel_s2
+2026-12-04 13:12:56 done elliptic_sel_s0 rc=0 33.6 min
+2026-12-04 13:12:56 start A3 philadelphia_sel_s3
+2026-12-04 13:21:56 done chicago_sel_s2 rc=0 11.8 min
+2026-12-04 13:21:57 start A3 chicago_sel_s3
+2026-12-04 13:27:42 done elliptic_sel_s1 rc=0 34.4 min
+2026-12-04 13:27:42 done philadelphia_sel_s3 rc=0 14.8 min
+2026-12-04 13:27:42 start A3 elliptic_sel_s3
+2026-12-04 13:27:42 start A3 philadelphia_sel_s4
+2026-12-04 13:32:47 done chicago_sel_s3 rc=0 10.8 min
+2026-12-04 13:32:47 start A3 chicago_sel_s4
+2026-12-04 13:40:57 done philadelphia_sel_s4 rc=0 13.3 min
+2026-12-04 13:40:57 start A3 elliptic_sel_s4
+2026-12-04 13:43:27 done chicago_sel_s4 rc=0 10.7 min
+2026-12-04 13:43:27 start A3 philadelphia_iforest_s0
+2026-12-04 13:43:42 done elliptic_sel_s2 rc=0 32.7 min
+2026-12-04 13:43:42 start A3 chicago_iforest_s0
+2026-12-04 13:43:57 done philadelphia_iforest_s0 rc=0 0.5 min
+2026-12-04 13:43:57 start A3 elliptic_iforest_s0
+2026-12-04 13:44:12 done chicago_iforest_s0 rc=0 0.5 min
+2026-12-04 13:44:12 start A3 philadelphia_iforest_s1
+2026-12-04 13:44:37 done elliptic_iforest_s0 rc=0 0.7 min
+2026-12-04 13:44:37 start A3 chicago_iforest_s1
+2026-12-04 13:44:47 done philadelphia_iforest_s1 rc=0 0.6 min
+2026-12-04 13:44:47 start A3 elliptic_iforest_s1
+2026-12-04 13:45:07 done chicago_iforest_s1 rc=0 0.5 min
+2026-12-04 13:45:08 start A3 philadelphia_iforest_s2
+2026-12-04 13:45:28 done elliptic_iforest_s1 rc=0 0.7 min
+2026-12-04 13:45:28 start A3 chicago_iforest_s2
+2026-12-04 13:45:43 done philadelphia_iforest_s2 rc=0 0.6 min
+2026-12-04 13:45:43 start A3 elliptic_iforest_s2
+2026-12-04 13:45:58 done chicago_iforest_s2 rc=0 0.5 min
+2026-12-04 13:45:58 start A3 philadelphia_iforest_s3
+2026-12-04 13:46:23 done elliptic_iforest_s2 rc=0 0.7 min
+2026-12-04 13:46:23 start A3 chicago_iforest_s3
+2026-12-04 13:46:28 done philadelphia_iforest_s3 rc=0 0.5 min
+2026-12-04 13:46:28 start A3 elliptic_iforest_s3
+2026-12-04 13:46:53 done chicago_iforest_s3 rc=0 0.5 min
+2026-12-04 13:46:53 start A3 philadelphia_iforest_s4
+2026-12-04 13:47:03 done elliptic_iforest_s3 rc=0 0.6 min
+2026-12-04 13:47:03 start A3 chicago_iforest_s4
+2026-12-04 13:47:23 done philadelphia_iforest_s4 rc=0 0.5 min
+2026-12-04 13:47:23 start A3 elliptic_iforest_s4
+2026-12-04 13:47:33 done chicago_iforest_s4 rc=0 0.5 min
+2026-12-04 13:47:33 start A3 philadelphia_xgboost_s0
+2026-12-04 13:48:03 done philadelphia_xgboost_s0 rc=0 0.5 min
+2026-12-04 13:48:03 start A3 chicago_xgboost_s0
+2026-12-04 13:48:08 done elliptic_iforest_s4 rc=0 0.8 min
+2026-12-04 13:48:08 start A3 elliptic_xgboost_s0
+2026-12-04 13:48:28 done chicago_xgboost_s0 rc=0 0.4 min
+2026-12-04 13:48:28 start A3 philadelphia_xgboost_s1
+2026-12-04 13:48:58 done philadelphia_xgboost_s1 rc=0 0.5 min
+2026-12-04 13:48:59 start A3 chicago_xgboost_s1
+2026-12-04 13:49:29 done elliptic_xgboost_s0 rc=0 1.3 min
+2026-12-04 13:49:29 done chicago_xgboost_s1 rc=0 0.5 min
+2026-12-04 13:49:29 start A3 elliptic_xgboost_s1
+2026-12-04 13:49:29 start A3 philadelphia_xgboost_s2
+2026-12-04 13:49:54 done philadelphia_xgboost_s2 rc=0 0.4 min
+2026-12-04 13:49:54 start A3 chicago_xgboost_s2
+2026-12-04 13:50:24 done chicago_xgboost_s2 rc=0 0.5 min
+2026-12-04 13:50:24 start A3 elliptic_xgboost_s2
+2026-12-04 13:50:59 done elliptic_xgboost_s1 rc=0 1.5 min
+2026-12-04 13:50:59 start A3 philadelphia_xgboost_s3
+2026-12-04 13:51:29 done philadelphia_xgboost_s3 rc=0 0.5 min
+2026-12-04 13:51:29 start A3 chicago_xgboost_s3
+2026-12-04 13:51:54 done elliptic_xgboost_s2 rc=0 1.5 min
+2026-12-04 13:51:54 start A3 elliptic_xgboost_s3
+2026-12-04 13:51:59 done chicago_xgboost_s3 rc=0 0.5 min
+2026-12-04 13:51:59 start A3 philadelphia_xgboost_s4
+2026-12-04 13:52:29 done philadelphia_xgboost_s4 rc=0 0.5 min
+2026-12-04 13:52:29 start A3 chicago_xgboost_s4
+2026-12-04 13:52:59 done chicago_xgboost_s4 rc=0 0.5 min
+2026-12-04 13:52:59 start A3 elliptic_xgboost_s4
+2026-12-04 13:53:19 done elliptic_xgboost_s3 rc=0 1.4 min
+2026-12-04 13:53:19 start A3 philadelphia_jel_s0
+2026-12-04 13:54:24 done elliptic_xgboost_s4 rc=0 1.4 min
+2026-12-04 13:54:25 start A3 chicago_jel_s0
+2026-12-04 13:56:50 done elliptic_sel_s3 rc=0 29.1 min
+2026-12-04 13:56:50 start A3 elliptic_jel_s0
+2026-12-04 14:10:45 done elliptic_sel_s4 rc=0 29.8 min
+2026-12-04 14:10:45 start A3 philadelphia_jel_s1
+2026-12-04 14:55:20 done chicago_jel_s0 rc=0 60.9 min
+2026-12-04 14:55:20 start A3 chicago_jel_s1
+2026-12-04 15:08:05 done philadelphia_jel_s0 rc=0 74.8 min
+2026-12-04 15:08:05 start A3 elliptic_jel_s1
+2026-12-04 15:25:06 done philadelphia_jel_s1 rc=0 74.3 min
+2026-12-04 15:25:06 start A3 philadelphia_jel_s2
+2026-12-04 15:54:01 done chicago_jel_s1 rc=0 58.7 min
+2026-12-04 15:54:01 start A3 chicago_jel_s2
+2026-12-04 15:54:31 done elliptic_jel_s0 rc=0 117.7 min
+2026-12-04 15:54:31 start A3 elliptic_jel_s2
+2026-12-04 16:39:06 done philadelphia_jel_s2 rc=0 74.0 min
+2026-12-04 16:39:07 start A3 philadelphia_jel_s3
+2026-12-04 16:54:37 done chicago_jel_s2 rc=0 60.6 min
+2026-12-04 16:54:37 start A3 chicago_jel_s3
+2026-12-04 17:04:57 done elliptic_jel_s1 rc=0 116.9 min
+2026-12-04 17:04:57 start A3 elliptic_jel_s3
+2026-12-04 17:53:37 done elliptic_jel_s2 rc=0 119.1 min
+2026-12-04 17:53:37 start A3 philadelphia_jel_s4
+2026-12-04 17:53:57 done philadelphia_jel_s3 rc=0 74.8 min
+2026-12-04 17:53:57 start A3 chicago_jel_s4
+2026-12-04 17:54:27 done chicago_jel_s3 rc=0 59.8 min
+2026-12-04 17:54:28 start A3 elliptic_jel_s4
+2026-12-04 18:54:23 done chicago_jel_s4 rc=0 60.4 min
+2026-12-04 18:54:23 start B1 philadelphia_no_gate_s0
+2026-12-04 19:03:38 done elliptic_jel_s3 rc=0 118.7 min
+2026-12-04 19:03:38 start B1 chicago_no_gate_s0
+2026-12-04 19:07:33 done philadelphia_jel_s4 rc=0 73.9 min
+2026-12-04 19:07:34 start B1 elliptic_no_gate_s0
+2026-12-04 19:10:29 done philadelphia_no_gate_s0 rc=0 16.1 min
+2026-12-04 19:10:29 start B1 philadelphia_no_gate_s1
+2026-12-04 19:17:29 done chicago_no_gate_s0 rc=0 13.8 min
+2026-12-04 19:17:29 start B1 chicago_no_gate_s1
+2026-12-04 19:27:09 done philadelphia_no_gate_s1 rc=0 16.7 min
+2026-12-04 19:27:09 start B1 elliptic_no_gate_s1
+2026-12-04 19:30:49 done chicago_no_gate_s1 rc=0 13.3 min
+2026-12-04 19:30:49 start B1 philadelphia_no_gate_s2
+2026-12-04 19:41:49 done elliptic_no_gate_s0 rc=0 34.3 min
+2026-12-04 19:41:49 start B1 chicago_no_gate_s2
+2026-12-04 19:48:49 done philadelphia_no_gate_s2 rc=0 18.0 min
+2026-12-04 19:48:49 start B1 elliptic_no_gate_s2
+2026-12-04 19:52:45 done elliptic_jel_s4 rc=0 118.3 min
+2026-12-04 19:52:45 start B7 philadelphia_fixed_threshold_s0
+2026-12-04 19:55:35 done chicago_no_gate_s2 rc=0 13.8 min
+2026-12-04 19:55:35 start B7 chicago_fixed_threshold_s0
+2026-12-04 20:02:15 done elliptic_no_gate_s1 rc=0 35.1 min
+2026-12-04 20:02:15 start B7 philadelphia_fixed_threshold_s1
+2026-12-04 20:09:10 done chicago_fixed_threshold_s0 rc=0 13.6 min
+2026-12-04 20:09:10 start B7 chicago_fixed_threshold_s1
+2026-12-04 20:10:00 done philadelphia_fixed_threshold_s0 rc=0 17.3 min
+2026-12-04 20:10:00 start B7 philadelphia_fixed_threshold_s2
+2026-12-04 20:19:40 done philadelphia_fixed_threshold_s1 rc=0 17.4 min
+2026-12-04 20:19:40 start B7 chicago_fixed_threshold_s2
+2026-12-04 20:22:40 done chicago_fixed_threshold_s1 rc=0 13.5 min
+2026-12-04 20:22:40 start B8 philadelphia_no_rollback_s0
+2026-12-04 20:22:50 done elliptic_no_gate_s2 rc=0 34.0 min
+2026-12-04 20:22:50 start B8 chicago_no_rollback_s0
+2026-12-04 20:26:55 done philadelphia_fixed_threshold_s2 rc=0 16.9 min
+2026-12-04 20:26:56 start B8 philadelphia_no_rollback_s1
+2026-12-04 20:32:51 done chicago_fixed_threshold_s2 rc=0 13.2 min
+2026-12-04 20:32:51 start B8 chicago_no_rollback_s1
+2026-12-04 20:35:51 done chicago_no_rollback_s0 rc=0 13.0 min
+2026-12-04 20:35:51 start B8 philadelphia_no_rollback_s2
+2026-12-04 20:39:01 done philadelphia_no_rollback_s0 rc=0 16.3 min
+2026-12-04 20:39:01 start B8 chicago_no_rollback_s2
+2026-12-04 20:43:36 done philadelphia_no_rollback_s1 rc=0 16.7 min
+2026-12-04 20:43:36 start B5 philadelphia_no_feedback_s0
+2026-12-04 20:45:51 done chicago_no_rollback_s1 rc=0 13.0 min
+2026-12-04 20:45:51 start B5 chicago_no_feedback_s0
+2026-12-04 20:52:01 done philadelphia_no_rollback_s2 rc=0 16.2 min
+2026-12-04 20:52:01 done chicago_no_rollback_s2 rc=0 13.0 min
+2026-12-04 20:52:01 start B5 philadelphia_no_feedback_s1
+2026-12-04 20:52:01 start B5 chicago_no_feedback_s1
+2026-12-04 20:58:41 done chicago_no_feedback_s0 rc=0 12.8 min
+2026-12-04 20:58:41 start B5 philadelphia_no_feedback_s2
+2026-12-04 20:59:37 done philadelphia_no_feedback_s0 rc=0 16.0 min
+2026-12-04 20:59:37 start B5 chicago_no_feedback_s2
+2026-12-04 21:04:37 done chicago_no_feedback_s1 rc=0 12.6 min
+2026-12-04 21:04:37 start B5 philadelphia_fb_budget0005_s0
+2026-12-04 21:07:47 done philadelphia_no_feedback_s1 rc=0 15.8 min
+2026-12-04 21:07:47 start B5 chicago_fb_budget0005_s0
+2026-12-04 21:12:02 done chicago_no_feedback_s2 rc=0 12.4 min
+2026-12-04 21:12:02 start B5 philadelphia_fb_budget0005_s1
+2026-12-04 21:14:12 done philadelphia_no_feedback_s2 rc=0 15.5 min
+2026-12-04 21:14:12 start B5 chicago_fb_budget0005_s1
+2026-12-04 21:20:17 done chicago_fb_budget0005_s0 rc=0 12.5 min
+2026-12-04 21:20:17 start B5 philadelphia_fb_budget0005_s2
+2026-12-04 21:20:27 done philadelphia_fb_budget0005_s0 rc=0 15.8 min
+2026-12-04 21:20:27 start B5 chicago_fb_budget0005_s2
+2026-12-04 21:31:54 done chicago_fb_budget0005_s1 rc=0 17.7 min
+2026-12-04 21:31:54 start B5 philadelphia_fb_budget002_s0
+2026-12-04 21:33:29 done philadelphia_fb_budget0005_s1 rc=0 21.5 min
+2026-12-04 21:33:29 start B5 chicago_fb_budget002_s0
+2026-12-04 21:44:40 done chicago_fb_budget0005_s2 rc=0 24.2 min
+2026-12-04 21:44:40 start B5 philadelphia_fb_budget002_s1
+2026-12-04 21:50:10 done philadelphia_fb_budget0005_s2 rc=0 29.9 min
+2026-12-04 21:50:11 start B5 chicago_fb_budget002_s1
+2026-12-04 22:03:26 done chicago_fb_budget002_s0 rc=0 29.9 min
+2026-12-04 22:03:26 start B5 philadelphia_fb_budget002_s2
+2026-12-04 22:06:32 done philadelphia_fb_budget002_s0 rc=0 34.6 min
+2026-12-04 22:06:32 start B5 chicago_fb_budget002_s2
+2026-12-04 22:14:37 done chicago_fb_budget002_s1 rc=0 24.4 min
+2026-12-04 22:14:37 start B3 philadelphia_buf_diversity_s0
+2026-12-04 22:14:57 done philadelphia_fb_budget002_s1 rc=0 30.3 min
+2026-12-04 22:14:57 start B3 chicago_buf_diversity_s0
+2026-12-04 22:34:19 done chicago_fb_budget002_s2 rc=0 27.8 min
+2026-12-04 22:34:19 start B3 philadelphia_buf_diversity_s1
+2026-12-04 22:35:59 done philadelphia_fb_budget002_s2 rc=0 32.5 min
+2026-12-04 22:35:59 start B3 chicago_buf_diversity_s1
+2026-12-04 22:44:19 done chicago_buf_diversity_s0 rc=0 29.4 min
+2026-12-04 22:44:20 start B3 philadelphia_buf_diversity_s2
+2026-12-04 22:51:05 done philadelphia_buf_diversity_s0 rc=0 36.5 min
+2026-12-04 22:51:05 start B3 chicago_buf_diversity_s2
+2026-12-04 23:04:01 done chicago_buf_diversity_s1 rc=0 28.0 min
+2026-12-04 23:04:02 start B3 philadelphia_buf_high_error_s0
+2026-12-04 23:07:22 done philadelphia_buf_diversity_s1 rc=0 33.1 min
+2026-12-04 23:07:22 start B3 chicago_buf_high_error_s0
+2026-12-04 23:15:48 done philadelphia_buf_diversity_s2 rc=0 31.5 min
+2026-12-04 23:15:48 start B3 philadelphia_buf_high_error_s1
+2026-12-04 23:16:43 done chicago_buf_diversity_s2 rc=0 25.6 min
+2026-12-04 23:16:43 start B3 chicago_buf_high_error_s1
+2026-12-04 23:24:38 done chicago_buf_high_error_s0 rc=0 17.3 min
+2026-12-04 23:24:38 start B3 philadelphia_buf_high_error_s2
+2026-12-04 23:26:33 done philadelphia_buf_high_error_s0 rc=0 22.5 min
+2026-12-04 23:26:34 start B3 chicago_buf_high_error_s2
+2026-12-04 23:30:04 done chicago_buf_high_error_s1 rc=0 13.3 min
+2026-12-04 23:30:04 start B3 philadelphia_buf_filtered_s0
+2026-12-04 23:33:09 done philadelphia_buf_high_error_s1 rc=0 17.3 min
+2026-12-04 23:33:09 start B3 chicago_buf_filtered_s0
+2026-12-04 23:41:49 done chicago_buf_high_error_s2 rc=0 15.3 min
+2026-12-04 23:41:49 start B3 philadelphia_buf_filtered_s1
+2026-12-04 23:42:54 done philadelphia_buf_high_error_s2 rc=0 18.3 min
+2026-12-04 23:42:54 start B3 chicago_buf_filtered_s1
+2026-12-04 23:47:54 done chicago_buf_filtered_s0 rc=0 14.8 min
+2026-12-04 23:47:54 start B3 philadelphia_buf_filtered_s2
+2026-12-04 23:48:30 done philadelphia_buf_filtered_s0 rc=0 18.4 min
+2026-12-04 23:48:30 start B3 chicago_buf_filtered_s2
+2026-12-04 23:56:00 done chicago_buf_filtered_s1 rc=0 13.1 min
+2026-12-04 23:56:00 start B3 philadelphia_buf1000_s0
+2026-12-04 23:58:20 done philadelphia_buf_filtered_s1 rc=0 16.5 min
+2026-12-04 23:58:20 start B3 chicago_buf1000_s0
+2026-12-05 00:01:30 done chicago_buf_filtered_s2 rc=0 13.0 min
+2026-12-05 00:01:30 start B3 philadelphia_buf1000_s1
+2026-12-05 00:04:25 done philadelphia_buf_filtered_s2 rc=0 16.5 min
+2026-12-05 00:04:25 start B3 chicago_buf1000_s1
+2026-12-05 00:10:00 done chicago_buf1000_s0 rc=0 11.7 min
+2026-12-05 00:10:00 start B3 philadelphia_buf1000_s2
+2026-12-05 00:10:35 done philadelphia_buf1000_s0 rc=0 14.6 min
+2026-12-05 00:10:35 start B3 chicago_buf1000_s2
+2026-12-05 00:15:55 done chicago_buf1000_s1 rc=0 11.5 min
+2026-12-05 00:15:55 start B3 philadelphia_buf4000_s0
+2026-12-05 00:16:15 done philadelphia_buf1000_s1 rc=0 14.8 min
+2026-12-05 00:16:15 start B3 chicago_buf4000_s0
+2026-12-05 00:22:10 done chicago_buf1000_s2 rc=0 11.6 min
+2026-12-05 00:22:11 start B3 philadelphia_buf4000_s1
+2026-12-05 00:24:46 done philadelphia_buf1000_s2 rc=0 14.8 min
+2026-12-05 00:24:46 start B3 chicago_buf4000_s1
+2026-12-05 00:31:21 done chicago_buf4000_s0 rc=0 15.1 min
+2026-12-05 00:31:21 start B3 philadelphia_buf4000_s2
+2026-12-05 00:34:56 done philadelphia_buf4000_s0 rc=0 19.0 min
+2026-12-05 00:34:56 start B3 chicago_buf4000_s2
+2026-12-05 00:39:41 done chicago_buf4000_s1 rc=0 14.9 min
+2026-12-05 00:39:41 start B4 philadelphia_ewc1e3_s0
+2026-12-05 00:41:01 done philadelphia_buf4000_s1 rc=0 18.8 min
+2026-12-05 00:41:01 start B4 chicago_ewc1e3_s0
+2026-12-05 00:50:26 done chicago_buf4000_s2 rc=0 15.5 min
+2026-12-05 00:50:26 start B4 philadelphia_ewc1e3_s1
+2026-12-05 00:50:36 done philadelphia_buf4000_s2 rc=0 19.3 min
+2026-12-05 00:50:36 start B4 chicago_ewc1e3_s1
+2026-12-05 00:58:41 done chicago_ewc1e3_s0 rc=0 17.7 min
+2026-12-05 00:58:42 start B4 philadelphia_ewc1e3_s2
+2026-12-05 01:01:42 done philadelphia_ewc1e3_s0 rc=0 22.0 min
+2026-12-05 01:01:42 start B4 chicago_ewc1e3_s2
+2026-12-05 01:08:37 done chicago_ewc1e3_s1 rc=0 18.0 min
+2026-12-05 01:08:37 start B4 philadelphia_ewc1e4_s0
+2026-12-05 01:12:52 done philadelphia_ewc1e3_s1 rc=0 22.4 min
+2026-12-05 01:12:52 start B4 chicago_ewc1e4_s0
+2026-12-05 01:19:42 done chicago_ewc1e3_s2 rc=0 18.0 min
+2026-12-05 01:19:42 start B4 philadelphia_ewc1e4_s1
+2026-12-05 01:20:47 done philadelphia_ewc1e3_s2 rc=0 22.1 min
+2026-12-05 01:20:47 start B4 chicago_ewc1e4_s1
+2026-12-05 01:30:47 done chicago_ewc1e4_s0 rc=0 17.9 min
+2026-12-05 01:30:47 start B4 philadelphia_ewc1e4_s2
+2026-12-05 01:30:57 done philadelphia_ewc1e4_s0 rc=0 22.3 min
+2026-12-05 01:30:57 start B4 chicago_ewc1e4_s2
+2026-12-05 01:38:32 done chicago_ewc1e4_s1 rc=0 17.8 min
+2026-12-05 01:38:33 start B4 philadelphia_ewc1e5_s0
+2026-12-05 01:41:53 done philadelphia_ewc1e4_s1 rc=0 22.2 min
+2026-12-05 01:41:53 start B4 chicago_ewc1e5_s0
+2026-12-05 01:48:48 done chicago_ewc1e4_s2 rc=0 17.8 min
+2026-12-05 01:48:48 start B4 philadelphia_ewc1e5_s1
+2026-12-05 01:52:48 done philadelphia_ewc1e4_s2 rc=0 22.0 min
+2026-12-05 01:52:48 start B4 chicago_ewc1e5_s1
+2026-12-05 01:59:43 done chicago_ewc1e5_s0 rc=0 17.8 min
+2026-12-05 01:59:43 start B4 philadelphia_ewc1e5_s2
+2026-12-05 02:00:38 done philadelphia_ewc1e5_s0 rc=0 22.1 min
+2026-12-05 02:00:38 start B4 chicago_ewc1e5_s2
+2026-12-05 02:10:33 done chicago_ewc1e5_s1 rc=0 17.8 min
+2026-12-05 02:10:33 start B6 philadelphia_mask015_s0
+2026-12-05 02:10:58 done philadelphia_ewc1e5_s1 rc=0 22.2 min
+2026-12-05 02:10:59 start B6 chicago_mask015_s0
+2026-12-05 02:18:14 done chicago_ewc1e5_s2 rc=0 17.6 min
+2026-12-05 02:18:14 start B6 philadelphia_mask015_s1
+2026-12-05 02:21:24 done philadelphia_ewc1e5_s2 rc=0 21.7 min
+2026-12-05 02:21:24 start B6 chicago_mask015_s1
+2026-12-05 02:24:14 done chicago_mask015_s0 rc=0 13.3 min
+2026-12-05 02:24:14 start B6 philadelphia_mask015_s2
+2026-12-05 02:27:09 done philadelphia_mask015_s0 rc=0 16.6 min
+2026-12-05 02:27:09 start B6 chicago_mask015_s2
+2026-12-05 02:34:09 done chicago_mask015_s1 rc=0 12.8 min
+2026-12-05 02:34:09 start B6 philadelphia_mask05_s0
+2026-12-05 02:34:29 done philadelphia_mask015_s1 rc=0 16.3 min
+2026-12-05 02:34:29 start B6 chicago_mask05_s0
+2026-12-05 02:40:04 done chicago_mask015_s2 rc=0 12.9 min
+2026-12-05 02:40:04 start B6 philadelphia_mask05_s1
+2026-12-05 02:40:24 done philadelphia_mask015_s2 rc=0 16.2 min
+2026-12-05 02:40:24 start B6 chicago_mask05_s1
+2026-12-05 02:47:24 done chicago_mask05_s0 rc=0 12.9 min
+2026-12-05 02:47:25 start B6 philadelphia_mask05_s2
+2026-12-05 02:50:15 done philadelphia_mask05_s0 rc=0 16.1 min
+2026-12-05 02:50:15 start B6 chicago_mask05_s2
+2026-12-05 02:53:10 done chicago_mask05_s1 rc=0 12.8 min
+2026-12-05 02:53:10 start B2 philadelphia_scoring_s0
+2026-12-05 02:55:05 done philadelphia_scoring_s0 rc=0 1.9 min
+2026-12-05 02:55:05 start B2 chicago_scoring_s0
+2026-12-05 02:56:20 done philadelphia_mask05_s1 rc=0 16.3 min
+2026-12-05 02:56:20 start B2 elliptic_scoring_s0
+2026-12-05 02:56:35 done chicago_scoring_s0 rc=0 1.5 min
+2026-12-05 02:56:35 start B2 philadelphia_scoring_s1
+2026-12-05 02:58:40 done philadelphia_scoring_s1 rc=0 2.1 min
+2026-12-05 02:58:40 start B2 chicago_scoring_s1
+2026-12-05 03:00:20 done chicago_scoring_s1 rc=0 1.7 min
+2026-12-05 03:00:20 start B2 elliptic_scoring_s1
+2026-12-05 03:04:25 done chicago_mask05_s2 rc=0 14.2 min
+2026-12-05 03:04:25 start B2 philadelphia_scoring_s2
+2026-12-05 03:04:45 done philadelphia_mask05_s2 rc=0 17.3 min
+2026-12-05 03:04:45 start B2 chicago_scoring_s2
+2026-12-05 03:06:36 done chicago_scoring_s2 rc=0 1.8 min
+2026-12-05 03:06:36 start B2 elliptic_scoring_s2
+2026-12-05 03:06:41 done philadelphia_scoring_s2 rc=0 2.3 min
+2026-12-05 03:18:16 done elliptic_scoring_s0 rc=0 21.9 min
+2026-12-05 03:20:51 done elliptic_scoring_s1 rc=0 20.5 min
+2026-12-05 03:23:31 done elliptic_scoring_s2 rc=0 16.9 min
+2026-12-05 03:23:36 queue end: 0 failed []
