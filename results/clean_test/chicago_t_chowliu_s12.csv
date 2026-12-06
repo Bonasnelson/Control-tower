@@ -1,0 +1,11 @@
+dataset,variant,name,regime,seed,experience,n,n_fraud,n_trained,train_seconds,canary_decision,seconds,raw_auprc,raw_recall_at_1pct,auprc,recall_at_1pct,alert_volume,n_alerts,false_alerts_budget
+chicago,off,t_chowliu,chowliu,12,1,8940,0,0,0.0,n/a,0.0,,,,,,,
+chicago,off,t_chowliu,chowliu,12,2,9490,0,0,0.0,n/a,0.0,,,,,,95.0,95.0
+chicago,off,t_chowliu,chowliu,12,3,9170,0,0,0.0,n/a,0.1,,,,,,92.0,92.0
+chicago,off,t_chowliu,chowliu,12,4,9220,0,0,0.0,n/a,0.2,,,,,,93.0,93.0
+chicago,off,t_chowliu,chowliu,12,5,9110,20,0,0.0,n/a,0.3,0.11132225756442653,0.35,0.11132225756442653,0.35,0.19275521405049395,92.0,85.0
+chicago,off,t_chowliu,chowliu,12,6,8642,20,0,0.0,n/a,0.4,0.12416998046955385,0.4,0.12416998046955385,0.4,0.33927331636195324,87.0,79.0
+chicago,off,t_chowliu,chowliu,12,7,6151,20,0,0.0,n/a,0.6,0.15317795986965252,0.35,0.15317795986965252,0.35,0.30889286294911394,62.0,55.0
+chicago,off,t_chowliu,chowliu,12,8,5090,20,0,0.0,n/a,0.8,0.11859586352693167,0.3,0.11859586352693167,0.3,0.20785854616895874,51.0,45.0
+chicago,off,t_chowliu,chowliu,12,9,4880,20,0,0.0,n/a,1.0,0.25353333405752554,0.35,0.25353333405752554,0.35,0.06290983606557377,49.0,42.0
+chicago,off,t_chowliu,chowliu,12,10,4380,20,0,0.0,n/a,1.1,0.1635951154725881,0.3,0.1635951154725881,0.3,0.06598173515981735,44.0,38.0

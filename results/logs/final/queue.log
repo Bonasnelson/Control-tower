@@ -580,3 +580,294 @@
 2026-12-05 09:25:24 done elliptic_full_ewc_s3 rc=0 37.7 min
 2026-12-05 09:31:59 done elliptic_full_ewc_s4 rc=0 25.8 min
 2026-12-05 09:32:04 queue end: 0 failed []
+2026-12-05 14:57:54 code manifest code_manifest_20261205_145753.json
+2026-12-05 14:57:54 queue start: 144 of 144 jobs to run, 4 workers x 3 threads
+2026-12-05 14:57:54 start T philadelphia_t_periodic_s10
+2026-12-05 14:57:54 start T chicago_t_periodic_s10
+2026-12-05 14:57:54 start T philadelphia_t_ours_v2_s10
+2026-12-05 14:57:54 start T chicago_t_ours_v2_s10
+2026-12-05 15:27:36 done chicago_t_ours_v2_s10 rc=0 29.7 min
+2026-12-05 15:27:36 start T philadelphia_t_full_ewc_s10
+2026-12-05 15:33:46 done philadelphia_t_ours_v2_s10 rc=0 35.9 min
+2026-12-05 15:33:46 start T chicago_t_full_ewc_s10
+2026-12-05 15:36:21 done chicago_t_periodic_s10 rc=0 38.5 min
+2026-12-05 15:36:21 start T philadelphia_t_ewc_replay_opt_s10
+2026-12-05 15:43:06 done philadelphia_t_periodic_s10 rc=0 45.2 min
+2026-12-05 15:43:06 start T chicago_t_ewc_replay_opt_s10
+2026-12-05 15:54:59 done philadelphia_t_full_ewc_s10 rc=0 27.4 min
+2026-12-05 15:54:59 start T philadelphia_t_ewc_replay_s10
+2026-12-05 15:55:34 done chicago_t_full_ewc_s10 rc=0 21.8 min
+2026-12-05 15:55:34 start T chicago_t_ewc_replay_s10
+2026-12-05 16:06:10 done philadelphia_t_ewc_replay_opt_s10 rc=0 29.8 min
+2026-12-05 16:06:10 start T philadelphia_t_replay_opt_s10
+2026-12-05 16:12:21 done chicago_t_ewc_replay_opt_s10 rc=0 29.2 min
+2026-12-05 16:12:21 start T chicago_t_replay_opt_s10
+2026-12-05 16:24:06 done chicago_t_ewc_replay_s10 rc=0 28.5 min
+2026-12-05 16:24:06 start T philadelphia_t_replay_s10
+2026-12-05 16:32:36 done philadelphia_t_ewc_replay_s10 rc=0 37.6 min
+2026-12-05 16:32:37 start T chicago_t_replay_s10
+2026-12-05 16:36:32 done chicago_t_replay_opt_s10 rc=0 24.2 min
+2026-12-05 16:36:32 start T philadelphia_t_frozen_s10
+2026-12-05 16:37:07 done philadelphia_t_replay_opt_s10 rc=0 30.9 min
+2026-12-05 16:37:07 start T chicago_t_frozen_s10
+2026-12-05 16:40:29 done chicago_t_frozen_s10 rc=0 3.4 min
+2026-12-05 16:40:29 start T philadelphia_t_chowliu_s10
+2026-12-05 16:40:34 done philadelphia_t_frozen_s10 rc=0 4.0 min
+2026-12-05 16:40:34 start T chicago_t_chowliu_s10
+2026-12-05 16:40:59 done chicago_t_chowliu_s10 rc=0 0.4 min
+2026-12-05 16:40:59 start T philadelphia_t_periodic_s11
+2026-12-05 16:41:04 done philadelphia_t_chowliu_s10 rc=0 0.6 min
+2026-12-05 16:41:04 start T chicago_t_periodic_s11
+2026-12-05 16:53:20 done philadelphia_t_replay_s10 rc=0 29.2 min
+2026-12-05 16:53:20 start T philadelphia_t_ours_v2_s11
+2026-12-05 16:54:00 done chicago_t_replay_s10 rc=0 21.4 min
+2026-12-05 16:54:00 start T chicago_t_ours_v2_s11
+2026-12-05 17:19:25 done chicago_t_periodic_s11 rc=0 38.3 min
+2026-12-05 17:19:26 start T philadelphia_t_full_ewc_s11
+2026-12-05 17:21:01 done chicago_t_ours_v2_s11 rc=0 27.0 min
+2026-12-05 17:21:01 start T chicago_t_full_ewc_s11
+2026-12-05 17:28:31 done philadelphia_t_ours_v2_s11 rc=0 35.2 min
+2026-12-05 17:28:31 start T philadelphia_t_ewc_replay_opt_s11
+2026-12-05 17:29:16 done philadelphia_t_periodic_s11 rc=0 48.3 min
+2026-12-05 17:29:16 start T chicago_t_ewc_replay_opt_s11
+2026-12-05 17:52:53 done chicago_t_full_ewc_s11 rc=0 31.9 min
+2026-12-05 17:52:53 start T philadelphia_t_ewc_replay_s11
+2026-12-05 17:58:43 done philadelphia_t_full_ewc_s11 rc=0 39.3 min
+2026-12-05 17:58:43 start T chicago_t_ewc_replay_s11
+2026-12-05 18:00:10 done chicago_t_ewc_replay_opt_s11 rc=0 30.9 min
+2026-12-05 18:00:10 start T philadelphia_t_replay_opt_s11
+2026-12-05 18:09:50 done philadelphia_t_ewc_replay_opt_s11 rc=0 41.3 min
+2026-12-05 18:09:50 start T chicago_t_replay_opt_s11
+2026-12-05 18:29:51 done chicago_t_ewc_replay_s11 rc=0 31.1 min
+2026-12-05 18:29:51 start T philadelphia_t_replay_s11
+2026-12-05 18:32:06 done philadelphia_t_replay_opt_s11 rc=0 31.9 min
+2026-12-05 18:32:06 start T chicago_t_replay_s11
+2026-12-05 18:32:56 done philadelphia_t_ewc_replay_s11 rc=0 40.1 min
+2026-12-05 18:32:57 start T philadelphia_t_frozen_s11
+2026-12-05 18:33:22 done chicago_t_replay_opt_s11 rc=0 23.5 min
+2026-12-05 18:33:22 start T chicago_t_frozen_s11
+2026-12-05 18:35:07 done philadelphia_t_frozen_s11 rc=0 2.2 min
+2026-12-05 18:35:07 start T philadelphia_t_chowliu_s11
+2026-12-05 18:35:22 done chicago_t_frozen_s11 rc=0 2.0 min
+2026-12-05 18:35:22 start T chicago_t_chowliu_s11
+2026-12-05 18:35:42 done philadelphia_t_chowliu_s11 rc=0 0.6 min
+2026-12-05 18:35:42 start T philadelphia_t_periodic_s12
+2026-12-05 18:35:57 done chicago_t_chowliu_s11 rc=0 0.6 min
+2026-12-05 18:35:57 start T chicago_t_periodic_s12
+2026-12-05 18:47:38 done chicago_t_replay_s11 rc=0 15.5 min
+2026-12-05 18:47:39 start T philadelphia_t_ours_v2_s12
+2026-12-05 18:50:14 done philadelphia_t_replay_s11 rc=0 20.4 min
+2026-12-05 18:50:14 start T chicago_t_ours_v2_s12
+2026-12-05 19:08:04 done chicago_t_periodic_s12 rc=0 32.1 min
+2026-12-05 19:08:04 start T philadelphia_t_full_ewc_s12
+2026-12-05 19:13:34 done chicago_t_ours_v2_s12 rc=0 23.3 min
+2026-12-05 19:13:34 start T chicago_t_full_ewc_s12
+2026-12-05 19:16:01 done philadelphia_t_periodic_s12 rc=0 40.3 min
+2026-12-05 19:16:01 start T philadelphia_t_ewc_replay_opt_s12
+2026-12-05 19:17:51 done philadelphia_t_ours_v2_s12 rc=0 30.2 min
+2026-12-05 19:17:51 start T chicago_t_ewc_replay_opt_s12
+2026-12-05 19:45:28 done chicago_t_full_ewc_s12 rc=0 31.9 min
+2026-12-05 19:45:28 start T philadelphia_t_ewc_replay_s12
+2026-12-05 19:47:08 done philadelphia_t_full_ewc_s12 rc=0 39.1 min
+2026-12-05 19:47:08 done chicago_t_ewc_replay_opt_s12 rc=0 29.3 min
+2026-12-05 19:47:08 start T chicago_t_ewc_replay_s12
+2026-12-05 19:47:08 start T philadelphia_t_replay_opt_s12
+2026-12-05 19:50:13 done philadelphia_t_ewc_replay_opt_s12 rc=0 34.2 min
+2026-12-05 19:50:13 start T chicago_t_replay_opt_s12
+2026-12-05 20:01:38 done philadelphia_t_replay_opt_s12 rc=0 14.5 min
+2026-12-05 20:01:38 start T philadelphia_t_replay_s12
+2026-12-05 20:01:43 done chicago_t_ewc_replay_s12 rc=0 14.6 min
+2026-12-05 20:01:43 done chicago_t_replay_opt_s12 rc=0 11.5 min
+2026-12-05 20:01:43 start T chicago_t_replay_s12
+2026-12-05 20:01:43 start T philadelphia_t_frozen_s12
+2026-12-05 20:03:48 done philadelphia_t_frozen_s12 rc=0 2.1 min
+2026-12-05 20:03:48 start T chicago_t_frozen_s12
+2026-12-05 20:04:03 done philadelphia_t_ewc_replay_s12 rc=0 18.6 min
+2026-12-05 20:04:04 start T philadelphia_t_chowliu_s12
+2026-12-05 20:04:24 done philadelphia_t_chowliu_s12 rc=0 0.3 min
+2026-12-05 20:04:24 start T chicago_t_chowliu_s12
+2026-12-05 20:04:49 done chicago_t_chowliu_s12 rc=0 0.4 min
+2026-12-05 20:04:49 start T philadelphia_t_periodic_s13
+2026-12-05 20:05:19 done chicago_t_frozen_s12 rc=0 1.5 min
+2026-12-05 20:05:19 start T chicago_t_periodic_s13
+2026-12-05 20:11:59 done chicago_t_replay_s12 rc=0 10.3 min
+2026-12-05 20:11:59 start T philadelphia_t_ours_v2_s13
+2026-12-05 20:15:04 done philadelphia_t_replay_s12 rc=0 13.4 min
+2026-12-05 20:15:04 start T chicago_t_ours_v2_s13
+2026-12-05 20:25:44 done chicago_t_periodic_s13 rc=0 20.4 min
+2026-12-05 20:25:44 start T philadelphia_t_full_ewc_s13
+2026-12-05 20:30:09 done chicago_t_ours_v2_s13 rc=0 15.1 min
+2026-12-05 20:30:09 start T chicago_t_full_ewc_s13
+2026-12-05 20:30:54 done philadelphia_t_periodic_s13 rc=0 26.1 min
+2026-12-05 20:30:54 start T philadelphia_t_ewc_replay_opt_s13
+2026-12-05 20:31:24 done philadelphia_t_ours_v2_s13 rc=0 19.4 min
+2026-12-05 20:31:25 start T chicago_t_ewc_replay_opt_s13
+2026-12-05 20:45:25 done philadelphia_t_full_ewc_s13 rc=0 19.7 min
+2026-12-05 20:45:25 done chicago_t_full_ewc_s13 rc=0 15.3 min
+2026-12-05 20:45:25 start T philadelphia_t_ewc_replay_s13
+2026-12-05 20:45:25 start T chicago_t_ewc_replay_s13
+2026-12-05 20:45:55 done chicago_t_ewc_replay_opt_s13 rc=0 14.5 min
+2026-12-05 20:45:55 start T philadelphia_t_replay_opt_s13
+2026-12-05 20:49:45 done philadelphia_t_ewc_replay_opt_s13 rc=0 18.8 min
+2026-12-05 20:49:45 start T chicago_t_replay_opt_s13
+2026-12-05 21:00:05 done chicago_t_ewc_replay_s13 rc=0 14.7 min
+2026-12-05 21:00:05 start T philadelphia_t_replay_s13
+2026-12-05 21:00:35 done philadelphia_t_replay_opt_s13 rc=0 14.7 min
+2026-12-05 21:00:35 start T chicago_t_replay_s13
+2026-12-05 21:01:10 done chicago_t_replay_opt_s13 rc=0 11.4 min
+2026-12-05 21:01:10 start T philadelphia_t_frozen_s13
+2026-12-05 21:03:35 done philadelphia_t_frozen_s13 rc=0 2.4 min
+2026-12-05 21:03:35 start T chicago_t_frozen_s13
+2026-12-05 21:04:15 done philadelphia_t_ewc_replay_s13 rc=0 18.8 min
+2026-12-05 21:04:15 start T philadelphia_t_chowliu_s13
+2026-12-05 21:04:40 done philadelphia_t_chowliu_s13 rc=0 0.4 min
+2026-12-05 21:04:41 start T chicago_t_chowliu_s13
+2026-12-05 21:05:06 done chicago_t_chowliu_s13 rc=0 0.4 min
+2026-12-05 21:05:06 start T philadelphia_t_periodic_s14
+2026-12-05 21:05:21 done chicago_t_frozen_s13 rc=0 1.8 min
+2026-12-05 21:05:21 start T chicago_t_periodic_s14
+2026-12-05 21:12:36 done chicago_t_replay_s13 rc=0 12.0 min
+2026-12-05 21:12:36 start T philadelphia_t_ours_v2_s14
+2026-12-05 21:15:36 done philadelphia_t_replay_s13 rc=0 15.5 min
+2026-12-05 21:15:36 start T chicago_t_ours_v2_s14
+2026-12-05 21:29:46 done chicago_t_periodic_s14 rc=0 24.4 min
+2026-12-05 21:29:46 start T philadelphia_t_full_ewc_s14
+2026-12-05 21:34:16 done chicago_t_ours_v2_s14 rc=0 18.7 min
+2026-12-05 21:34:16 start T chicago_t_full_ewc_s14
+2026-12-05 21:35:56 done philadelphia_t_ours_v2_s14 rc=0 23.3 min
+2026-12-05 21:35:57 start T philadelphia_t_ewc_replay_opt_s14
+2026-12-05 21:36:42 done philadelphia_t_periodic_s14 rc=0 31.6 min
+2026-12-05 21:36:42 start T chicago_t_ewc_replay_opt_s14
+2026-12-05 21:53:32 done chicago_t_full_ewc_s14 rc=0 19.3 min
+2026-12-05 21:53:32 start T philadelphia_t_ewc_replay_s14
+2026-12-05 21:54:07 done philadelphia_t_full_ewc_s14 rc=0 24.3 min
+2026-12-05 21:54:07 start T chicago_t_ewc_replay_s14
+2026-12-05 21:55:07 done chicago_t_ewc_replay_opt_s14 rc=0 18.4 min
+2026-12-05 21:55:07 start T philadelphia_t_replay_opt_s14
+2026-12-05 21:59:02 done philadelphia_t_ewc_replay_opt_s14 rc=0 23.1 min
+2026-12-05 21:59:02 start T chicago_t_replay_opt_s14
+2026-12-05 22:12:53 done chicago_t_ewc_replay_s14 rc=0 18.8 min
+2026-12-05 22:12:53 start T philadelphia_t_replay_s14
+2026-12-05 22:13:23 done philadelphia_t_replay_opt_s14 rc=0 18.3 min
+2026-12-05 22:13:24 start T chicago_t_replay_s14
+2026-12-05 22:14:14 done chicago_t_replay_opt_s14 rc=0 15.2 min
+2026-12-05 22:14:16 start T philadelphia_t_frozen_s14
+2026-12-05 22:15:32 done philadelphia_t_ewc_replay_s14 rc=0 22.0 min
+2026-12-05 22:15:39 start T chicago_t_frozen_s14
+2026-12-05 22:17:54 done philadelphia_t_frozen_s14 rc=0 3.6 min
+2026-12-05 22:17:54 done chicago_t_frozen_s14 rc=0 2.3 min
+2026-12-05 22:17:54 start T philadelphia_t_chowliu_s14
+2026-12-05 22:17:54 start T chicago_t_chowliu_s14
+2026-12-05 22:18:14 done philadelphia_t_chowliu_s14 rc=0 0.3 min
+2026-12-05 22:18:14 done chicago_t_chowliu_s14 rc=0 0.3 min
+2026-12-05 22:18:14 start T philadelphia_t_periodic_s15
+2026-12-05 22:18:14 start T chicago_t_periodic_s15
+2026-12-05 22:27:05 done chicago_t_replay_s14 rc=0 13.7 min
+2026-12-05 22:27:05 start T philadelphia_t_ours_v2_s15
+2026-12-05 22:28:45 done philadelphia_t_replay_s14 rc=0 15.9 min
+2026-12-05 22:28:45 start T chicago_t_ours_v2_s15
+2026-12-05 22:44:47 done chicago_t_periodic_s15 rc=0 26.5 min
+2026-12-05 22:44:47 start T philadelphia_t_full_ewc_s15
+2026-12-05 22:48:22 done chicago_t_ours_v2_s15 rc=0 19.6 min
+2026-12-05 22:48:22 start T chicago_t_full_ewc_s15
+2026-12-05 22:51:02 done philadelphia_t_periodic_s15 rc=0 32.8 min
+2026-12-05 22:51:02 start T philadelphia_t_ewc_replay_opt_s15
+2026-12-05 22:53:07 done philadelphia_t_ours_v2_s15 rc=0 26.0 min
+2026-12-05 22:53:07 start T chicago_t_ewc_replay_opt_s15
+2026-12-05 23:07:07 done chicago_t_full_ewc_s15 rc=0 18.8 min
+2026-12-05 23:07:08 start T philadelphia_t_ewc_replay_s15
+2026-12-05 23:09:48 done philadelphia_t_full_ewc_s15 rc=0 25.0 min
+2026-12-05 23:09:48 start T chicago_t_ewc_replay_s15
+2026-12-05 23:11:18 done chicago_t_ewc_replay_opt_s15 rc=0 18.2 min
+2026-12-05 23:11:18 start T philadelphia_t_replay_opt_s15
+2026-12-05 23:14:08 done philadelphia_t_ewc_replay_opt_s15 rc=0 23.1 min
+2026-12-05 23:14:08 start T chicago_t_replay_opt_s15
+2026-12-05 23:27:08 done chicago_t_ewc_replay_s15 rc=0 17.3 min
+2026-12-05 23:27:08 start T philadelphia_t_replay_s15
+2026-12-05 23:27:18 done chicago_t_replay_opt_s15 rc=0 13.2 min
+2026-12-05 23:27:18 start T chicago_t_replay_s15
+2026-12-05 23:27:58 done philadelphia_t_replay_opt_s15 rc=0 16.7 min
+2026-12-05 23:27:58 start T philadelphia_t_frozen_s15
+2026-12-05 23:29:08 done philadelphia_t_ewc_replay_s15 rc=0 22.0 min
+2026-12-05 23:29:09 start T chicago_t_frozen_s15
+2026-12-05 23:30:29 done philadelphia_t_frozen_s15 rc=0 2.5 min
+2026-12-05 23:30:29 start T philadelphia_t_chowliu_s15
+2026-12-05 23:30:54 done philadelphia_t_chowliu_s15 rc=0 0.4 min
+2026-12-05 23:30:54 start T chicago_t_chowliu_s15
+2026-12-05 23:31:14 done chicago_t_frozen_s15 rc=0 2.1 min
+2026-12-05 23:31:14 start T philadelphia_t_periodic_s16
+2026-12-05 23:31:19 done chicago_t_chowliu_s15 rc=0 0.4 min
+2026-12-05 23:31:19 start T chicago_t_periodic_s16
+2026-12-05 23:40:29 done chicago_t_replay_s15 rc=0 13.2 min
+2026-12-05 23:40:29 start T philadelphia_t_ours_v2_s16
+2026-12-05 23:43:49 done philadelphia_t_replay_s15 rc=0 16.7 min
+2026-12-05 23:43:49 start T chicago_t_ours_v2_s16
+2026-12-05 23:56:09 done chicago_t_periodic_s16 rc=0 24.8 min
+2026-12-05 23:56:09 start T philadelphia_t_full_ewc_s16
+2026-12-06 00:02:05 done chicago_t_ours_v2_s16 rc=0 18.3 min
+2026-12-06 00:02:05 start T chicago_t_full_ewc_s16
+2026-12-06 00:02:50 done philadelphia_t_periodic_s16 rc=0 31.6 min
+2026-12-06 00:02:50 start T philadelphia_t_ewc_replay_opt_s16
+2026-12-06 00:03:35 done philadelphia_t_ours_v2_s16 rc=0 23.1 min
+2026-12-06 00:03:35 start T chicago_t_ewc_replay_opt_s16
+2026-12-06 00:20:10 done philadelphia_t_full_ewc_s16 rc=0 24.0 min
+2026-12-06 00:20:10 start T philadelphia_t_ewc_replay_s16
+2026-12-06 00:20:40 done chicago_t_full_ewc_s16 rc=0 18.6 min
+2026-12-06 00:20:40 start T chicago_t_ewc_replay_s16
+2026-12-06 00:21:30 done chicago_t_ewc_replay_opt_s16 rc=0 17.9 min
+2026-12-06 00:21:30 start T philadelphia_t_replay_opt_s16
+2026-12-06 00:25:20 done philadelphia_t_ewc_replay_opt_s16 rc=0 22.5 min
+2026-12-06 00:25:20 start T chicago_t_replay_opt_s16
+2026-12-06 00:36:55 done chicago_t_ewc_replay_s16 rc=0 16.3 min
+2026-12-06 00:36:56 start T philadelphia_t_replay_s16
+2026-12-06 00:37:26 done philadelphia_t_replay_opt_s16 rc=0 15.9 min
+2026-12-06 00:37:26 start T chicago_t_replay_s16
+2026-12-06 00:37:41 done chicago_t_replay_opt_s16 rc=0 12.3 min
+2026-12-06 00:37:41 start T philadelphia_t_frozen_s16
+2026-12-06 00:40:16 done philadelphia_t_frozen_s16 rc=0 2.6 min
+2026-12-06 00:40:16 start T chicago_t_frozen_s16
+2026-12-06 00:40:41 done philadelphia_t_ewc_replay_s16 rc=0 20.5 min
+2026-12-06 00:40:41 start T philadelphia_t_chowliu_s16
+2026-12-06 00:41:06 done philadelphia_t_chowliu_s16 rc=0 0.4 min
+2026-12-06 00:41:06 start T chicago_t_chowliu_s16
+2026-12-06 00:41:31 done chicago_t_chowliu_s16 rc=0 0.4 min
+2026-12-06 00:41:31 start T philadelphia_t_periodic_s17
+2026-12-06 00:41:56 done chicago_t_frozen_s16 rc=0 1.7 min
+2026-12-06 00:41:56 start T chicago_t_periodic_s17
+2026-12-06 00:50:26 done chicago_t_replay_s16 rc=0 13.0 min
+2026-12-06 00:50:26 start T philadelphia_t_ours_v2_s17
+2026-12-06 00:53:16 done philadelphia_t_replay_s16 rc=0 16.3 min
+2026-12-06 00:53:16 start T chicago_t_ours_v2_s17
+2026-12-06 01:05:46 done chicago_t_periodic_s17 rc=0 23.8 min
+2026-12-06 01:05:47 start T philadelphia_t_full_ewc_s17
+2026-12-06 01:10:22 done chicago_t_ours_v2_s17 rc=0 17.1 min
+2026-12-06 01:10:22 start T chicago_t_full_ewc_s17
+2026-12-06 01:11:22 done philadelphia_t_periodic_s17 rc=0 29.8 min
+2026-12-06 01:11:22 start T philadelphia_t_ewc_replay_opt_s17
+2026-12-06 01:11:52 done philadelphia_t_ours_v2_s17 rc=0 21.4 min
+2026-12-06 01:11:52 start T chicago_t_ewc_replay_opt_s17
+2026-12-06 01:27:22 done chicago_t_full_ewc_s17 rc=0 17.0 min
+2026-12-06 01:27:22 start T philadelphia_t_ewc_replay_s17
+2026-12-06 01:27:32 done philadelphia_t_full_ewc_s17 rc=0 21.8 min
+2026-12-06 01:27:32 start T chicago_t_ewc_replay_s17
+2026-12-06 01:28:02 done chicago_t_ewc_replay_opt_s17 rc=0 16.2 min
+2026-12-06 01:28:02 start T philadelphia_t_replay_opt_s17
+2026-12-06 01:31:42 done philadelphia_t_ewc_replay_opt_s17 rc=0 20.3 min
+2026-12-06 01:31:42 start T chicago_t_replay_opt_s17
+2026-12-06 01:43:43 done chicago_t_ewc_replay_s17 rc=0 16.2 min
+2026-12-06 01:43:43 start T philadelphia_t_replay_s17
+2026-12-06 01:43:53 done philadelphia_t_replay_opt_s17 rc=0 15.8 min
+2026-12-06 01:43:53 start T chicago_t_replay_s17
+2026-12-06 01:44:18 done chicago_t_replay_opt_s17 rc=0 12.6 min
+2026-12-06 01:44:18 start T philadelphia_t_frozen_s17
+2026-12-06 01:46:38 done philadelphia_t_frozen_s17 rc=0 2.3 min
+2026-12-06 01:46:38 start T chicago_t_frozen_s17
+2026-12-06 01:47:18 done philadelphia_t_ewc_replay_s17 rc=0 19.9 min
+2026-12-06 01:47:18 start T philadelphia_t_chowliu_s17
+2026-12-06 01:47:43 done philadelphia_t_chowliu_s17 rc=0 0.4 min
+2026-12-06 01:47:43 start T chicago_t_chowliu_s17
+2026-12-06 01:48:08 done chicago_t_chowliu_s17 rc=0 0.4 min
+2026-12-06 01:48:18 done chicago_t_frozen_s17 rc=0 1.7 min
+2026-12-06 01:51:53 done chicago_t_replay_s17 rc=0 8.0 min
+2026-12-06 01:53:13 done philadelphia_t_replay_s17 rc=0 9.5 min
+2026-12-06 01:53:18 queue end: 0 failed []

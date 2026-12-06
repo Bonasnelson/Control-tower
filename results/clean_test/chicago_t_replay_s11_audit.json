@@ -1,0 +1,358 @@
+{
+ "run": "chicago_t_replay_s11",
+ "dataset": "chicago",
+ "variant": "off",
+ "name": "t_replay",
+ "regime": "continual",
+ "seed": 11,
+ "modules": {
+  "gate": false,
+  "feedback": false,
+  "rollback": false,
+  "calibrate": true
+ },
+ "info": {
+  "scenario": "linear_spread"
+ },
+ "buffer_mb": 0.0992,
+ "canary": {
+  "good": 500,
+  "bad": 80,
+  "bad_source": "unused known-fraud records"
+ },
+ "config": {
+  "pipeline": {
+   "gate": {
+    "alpha": 0.01,
+    "beta": 0.05,
+    "q": 0.99,
+    "n_mmd": 1000,
+    "n_perm": 200,
+    "chunk": 250,
+    "delta": 0.002,
+    "ref_size": 2000,
+    "confirm_max_fraud": 0.5
+   },
+   "feedback": {
+    "budget": 0.01,
+    "gamma": 0.5,
+    "eps_q": 0.01,
+    "k": 3,
+    "max_normals": 2000,
+    "rerank": "eps_ball"
+   },
+   "canary": {
+    "n_good": 500,
+    "max_bad": 100,
+    "q": 0.99,
+    "delta": 0.05,
+    "calibrate": true,
+    "enabled": true
+   },
+   "strategy": {
+    "replay_rule": "random",
+    "ewc": false,
+    "ewc_anchor_after_canary": false
+   },
+   "evaluation": {
+    "equal_recall": 0.8,
+    "alert_budget": 0.01
+   },
+   "data": {
+    "seed_injection": true,
+    "label_free_cap": true
+   }
+  },
+  "train": {
+   "d_embed": 16,
+   "hidden": [
+    256,
+    128
+   ],
+   "latent": 32,
+   "mask_ratio": 0.3,
+   "dropout": 0.1,
+   "lr": 0.001,
+   "weight_decay": 1e-05,
+   "optimizer": "adam",
+   "batch_size": 256,
+   "epochs": 30,
+   "ewc_lambda": 10000.0,
+   "ewc_samples": 2048,
+   "buffer_size": 2000,
+   "buffer_rule": "random",
+   "buffer_candidates": 5000,
+   "buffer_filter_q": 0.05
+  }
+ },
+ "gate_reports": [],
+ "analyst_reviews": [],
+ "canary_log": [
+  {
+   "run": "chicago_t_replay_s11",
+   "version": "chicago_t_replay_s11_v1",
+   "experience": 1,
+   "timestamp": "2026-12-05T18:33:37",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.3875,
+    "canary_fpr": 0.01,
+    "threshold": 32.20174125671384,
+    "reference_recall": null,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": false,
+   "rollback_enabled": false,
+   "restored_version": null,
+   "monitoring": {
+    "gate": null
+   },
+   "canary_recall_after": 0.3875
+  },
+  {
+   "run": "chicago_t_replay_s11",
+   "version": "chicago_t_replay_s11_v2",
+   "experience": 2,
+   "timestamp": "2026-12-05T18:35:01",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.675,
+    "canary_fpr": 0.01,
+    "threshold": 25.36149126052854,
+    "reference_recall": 0.3875,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": false,
+   "rollback_enabled": false,
+   "restored_version": null,
+   "monitoring": {
+    "gate": null
+   },
+   "canary_recall_after": 0.675
+  },
+  {
+   "run": "chicago_t_replay_s11",
+   "version": "chicago_t_replay_s11_v3",
+   "experience": 3,
+   "timestamp": "2026-12-05T18:36:52",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.75,
+    "canary_fpr": 0.01,
+    "threshold": 23.089779872894287,
+    "reference_recall": 0.675,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": false,
+   "rollback_enabled": false,
+   "restored_version": null,
+   "monitoring": {
+    "gate": null
+   },
+   "canary_recall_after": 0.75
+  },
+  {
+   "run": "chicago_t_replay_s11",
+   "version": "chicago_t_replay_s11_v4",
+   "experience": 4,
+   "timestamp": "2026-12-05T18:38:46",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.6125,
+    "canary_fpr": 0.01,
+    "threshold": 28.6908106803894,
+    "reference_recall": 0.75,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": true,
+   "rollback_enabled": false,
+   "restored_version": null,
+   "monitoring": {
+    "gate": null
+   },
+   "canary_recall_after": 0.6125
+  },
+  {
+   "run": "chicago_t_replay_s11",
+   "version": "chicago_t_replay_s11_v5",
+   "experience": 5,
+   "timestamp": "2026-12-05T18:40:33",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.625,
+    "canary_fpr": 0.01,
+    "threshold": 25.63449556350708,
+    "reference_recall": 0.6125,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": false,
+   "rollback_enabled": false,
+   "restored_version": null,
+   "monitoring": {
+    "gate": null
+   },
+   "canary_recall_after": 0.625
+  },
+  {
+   "run": "chicago_t_replay_s11",
+   "version": "chicago_t_replay_s11_v6",
+   "experience": 6,
+   "timestamp": "2026-12-05T18:42:12",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.6375,
+    "canary_fpr": 0.01,
+    "threshold": 24.21614992141723,
+    "reference_recall": 0.625,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": false,
+   "rollback_enabled": false,
+   "restored_version": null,
+   "monitoring": {
+    "gate": null
+   },
+   "canary_recall_after": 0.6375
+  },
+  {
+   "run": "chicago_t_replay_s11",
+   "version": "chicago_t_replay_s11_v7",
+   "experience": 7,
+   "timestamp": "2026-12-05T18:43:29",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.55,
+    "canary_fpr": 0.01,
+    "threshold": 25.329792404174803,
+    "reference_recall": 0.6375,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": true,
+   "rollback_enabled": false,
+   "restored_version": null,
+   "monitoring": {
+    "gate": null
+   },
+   "canary_recall_after": 0.55
+  },
+  {
+   "run": "chicago_t_replay_s11",
+   "version": "chicago_t_replay_s11_v8",
+   "experience": 8,
+   "timestamp": "2026-12-05T18:44:36",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.4625,
+    "canary_fpr": 0.01,
+    "threshold": 26.901011333465565,
+    "reference_recall": 0.55,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": true,
+   "rollback_enabled": false,
+   "restored_version": null,
+   "monitoring": {
+    "gate": null
+   },
+   "canary_recall_after": 0.4625
+  },
+  {
+   "run": "chicago_t_replay_s11",
+   "version": "chicago_t_replay_s11_v9",
+   "experience": 9,
+   "timestamp": "2026-12-05T18:46:18",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.3375,
+    "canary_fpr": 0.01,
+    "threshold": 33.500856704711914,
+    "reference_recall": 0.4625,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": true,
+   "rollback_enabled": false,
+   "restored_version": null,
+   "monitoring": {
+    "gate": null
+   },
+   "canary_recall_after": 0.3375
+  },
+  {
+   "run": "chicago_t_replay_s11",
+   "version": "chicago_t_replay_s11_v10",
+   "experience": 10,
+   "timestamp": "2026-12-05T18:47:35",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.425,
+    "canary_fpr": 0.01,
+    "threshold": 30.00295902252195,
+    "reference_recall": 0.3375,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": false,
+   "rollback_enabled": false,
+   "restored_version": null,
+   "monitoring": {
+    "gate": null
+   },
+   "canary_recall_after": 0.425
+  }
+ ],
+ "commit": "552f4bc+dirty",
+ "command": "run_pipeline.py --dataset chicago --seeds 11 --threads 3 --name t_replay --out-dir D:\\SCHOOL\\Carleton university\\Machine Learning - COMP5116F\\Project Control tower\\results\\clean_test --variant off --set data.seed_injection=true --set data.label_free_cap=true",
+ "overrides": [
+  "data.seed_injection=true",
+  "data.label_free_cap=true"
+ ]
+}

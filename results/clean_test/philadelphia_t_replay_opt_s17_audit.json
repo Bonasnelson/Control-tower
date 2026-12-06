@@ -1,0 +1,359 @@
+{
+ "run": "philadelphia_t_replay_opt_s17",
+ "dataset": "philadelphia",
+ "variant": "off",
+ "name": "t_replay_opt",
+ "regime": "continual",
+ "seed": 17,
+ "modules": {
+  "gate": false,
+  "feedback": false,
+  "rollback": false,
+  "calibrate": true
+ },
+ "info": {
+  "scenario": "linear_spread"
+ },
+ "buffer_mb": 0.1144,
+ "canary": {
+  "good": 500,
+  "bad": 80,
+  "bad_source": "unused known-fraud records"
+ },
+ "config": {
+  "pipeline": {
+   "gate": {
+    "alpha": 0.01,
+    "beta": 0.05,
+    "q": 0.99,
+    "n_mmd": 1000,
+    "n_perm": 200,
+    "chunk": 250,
+    "delta": 0.002,
+    "ref_size": 2000,
+    "confirm_max_fraud": 0.5
+   },
+   "feedback": {
+    "budget": 0.01,
+    "gamma": 0.5,
+    "eps_q": 0.01,
+    "k": 3,
+    "max_normals": 2000,
+    "rerank": "eps_ball"
+   },
+   "canary": {
+    "n_good": 500,
+    "max_bad": 100,
+    "q": 0.99,
+    "delta": 0.05,
+    "calibrate": true,
+    "enabled": true
+   },
+   "strategy": {
+    "replay_rule": "random",
+    "ewc": false,
+    "ewc_anchor_after_canary": false
+   },
+   "evaluation": {
+    "equal_recall": 0.8,
+    "alert_budget": 0.01
+   },
+   "data": {
+    "seed_injection": true,
+    "label_free_cap": true
+   }
+  },
+  "train": {
+   "d_embed": 16,
+   "hidden": [
+    256,
+    128
+   ],
+   "latent": 32,
+   "mask_ratio": 0.3,
+   "dropout": 0.1,
+   "lr": 0.001,
+   "weight_decay": 1e-05,
+   "optimizer": "adamw_persistent",
+   "batch_size": 256,
+   "epochs": 30,
+   "ewc_lambda": 10000.0,
+   "ewc_samples": 2048,
+   "buffer_size": 2000,
+   "buffer_rule": "random",
+   "buffer_candidates": 5000,
+   "buffer_filter_q": 0.05
+  }
+ },
+ "gate_reports": [],
+ "analyst_reviews": [],
+ "canary_log": [
+  {
+   "run": "philadelphia_t_replay_opt_s17",
+   "version": "philadelphia_t_replay_opt_s17_v1",
+   "experience": 1,
+   "timestamp": "2026-12-06T01:29:54",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.4875,
+    "canary_fpr": 0.01,
+    "threshold": 47.35902641296385,
+    "reference_recall": null,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": false,
+   "rollback_enabled": false,
+   "restored_version": null,
+   "monitoring": {
+    "gate": null
+   },
+   "canary_recall_after": 0.4875
+  },
+  {
+   "run": "philadelphia_t_replay_opt_s17",
+   "version": "philadelphia_t_replay_opt_s17_v2",
+   "experience": 2,
+   "timestamp": "2026-12-06T01:31:41",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.875,
+    "canary_fpr": 0.01,
+    "threshold": 34.200458908080996,
+    "reference_recall": 0.4875,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": false,
+   "rollback_enabled": false,
+   "restored_version": null,
+   "monitoring": {
+    "gate": null
+   },
+   "canary_recall_after": 0.875
+  },
+  {
+   "run": "philadelphia_t_replay_opt_s17",
+   "version": "philadelphia_t_replay_opt_s17_v3",
+   "experience": 3,
+   "timestamp": "2026-12-06T01:33:30",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.825,
+    "canary_fpr": 0.01,
+    "threshold": 36.7623511123657,
+    "reference_recall": 0.875,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": false,
+   "rollback_enabled": false,
+   "restored_version": null,
+   "monitoring": {
+    "gate": null
+   },
+   "canary_recall_after": 0.825
+  },
+  {
+   "run": "philadelphia_t_replay_opt_s17",
+   "version": "philadelphia_t_replay_opt_s17_v4",
+   "experience": 4,
+   "timestamp": "2026-12-06T01:35:31",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.8625,
+    "canary_fpr": 0.01,
+    "threshold": 33.06224361419677,
+    "reference_recall": 0.825,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": false,
+   "rollback_enabled": false,
+   "restored_version": null,
+   "monitoring": {
+    "gate": null
+   },
+   "canary_recall_after": 0.8625
+  },
+  {
+   "run": "philadelphia_t_replay_opt_s17",
+   "version": "philadelphia_t_replay_opt_s17_v5",
+   "experience": 5,
+   "timestamp": "2026-12-06T01:37:24",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.9,
+    "canary_fpr": 0.01,
+    "threshold": 31.284540100097647,
+    "reference_recall": 0.8625,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": false,
+   "rollback_enabled": false,
+   "restored_version": null,
+   "monitoring": {
+    "gate": null
+   },
+   "canary_recall_after": 0.9
+  },
+  {
+   "run": "philadelphia_t_replay_opt_s17",
+   "version": "philadelphia_t_replay_opt_s17_v6",
+   "experience": 6,
+   "timestamp": "2026-12-06T01:39:05",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.8625,
+    "canary_fpr": 0.01,
+    "threshold": 30.193457031249984,
+    "reference_recall": 0.9,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": false,
+   "rollback_enabled": false,
+   "restored_version": null,
+   "monitoring": {
+    "gate": null
+   },
+   "canary_recall_after": 0.8625
+  },
+  {
+   "run": "philadelphia_t_replay_opt_s17",
+   "version": "philadelphia_t_replay_opt_s17_v7",
+   "experience": 7,
+   "timestamp": "2026-12-06T01:40:32",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.85,
+    "canary_fpr": 0.01,
+    "threshold": 31.46333992004394,
+    "reference_recall": 0.8625,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": false,
+   "rollback_enabled": false,
+   "restored_version": null,
+   "monitoring": {
+    "gate": null
+   },
+   "canary_recall_after": 0.85
+  },
+  {
+   "run": "philadelphia_t_replay_opt_s17",
+   "version": "philadelphia_t_replay_opt_s17_v8",
+   "experience": 8,
+   "timestamp": "2026-12-06T01:41:44",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.9375,
+    "canary_fpr": 0.01,
+    "threshold": 27.20725685119624,
+    "reference_recall": 0.85,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": false,
+   "rollback_enabled": false,
+   "restored_version": null,
+   "monitoring": {
+    "gate": null
+   },
+   "canary_recall_after": 0.9375
+  },
+  {
+   "run": "philadelphia_t_replay_opt_s17",
+   "version": "philadelphia_t_replay_opt_s17_v9",
+   "experience": 9,
+   "timestamp": "2026-12-06T01:42:54",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.875,
+    "canary_fpr": 0.01,
+    "threshold": 28.292145767211863,
+    "reference_recall": 0.9375,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": true,
+   "rollback_enabled": false,
+   "restored_version": null,
+   "monitoring": {
+    "gate": null
+   },
+   "canary_recall_after": 0.875
+  },
+  {
+   "run": "philadelphia_t_replay_opt_s17",
+   "version": "philadelphia_t_replay_opt_s17_v10",
+   "experience": 10,
+   "timestamp": "2026-12-06T01:43:50",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.8625,
+    "canary_fpr": 0.01,
+    "threshold": 29.541561183929417,
+    "reference_recall": 0.875,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": false,
+   "rollback_enabled": false,
+   "restored_version": null,
+   "monitoring": {
+    "gate": null
+   },
+   "canary_recall_after": 0.8625
+  }
+ ],
+ "commit": "552f4bc+dirty",
+ "command": "run_pipeline.py --dataset philadelphia --seeds 17 --threads 3 --name t_replay_opt --out-dir D:\\SCHOOL\\Carleton university\\Machine Learning - COMP5116F\\Project Control tower\\results\\clean_test --variant off --set train.optimizer=adamw_persistent --set data.seed_injection=true --set data.label_free_cap=true",
+ "overrides": [
+  "train.optimizer=adamw_persistent",
+  "data.seed_injection=true",
+  "data.label_free_cap=true"
+ ]
+}
