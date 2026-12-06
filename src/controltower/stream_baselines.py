@@ -25,8 +25,8 @@ from sklearn.ensemble import IsolationForest
 from controltower.data.payments import TabularData
 from controltower.scoring import frequency_features
 
-FRESH = ("sel", "jel", "quarterly", "window")
-MODEL_FREE = ("iforest", "xgboost")
+FRESH = ("sel", "jel", "quarterly", "window", "frozen")
+MODEL_FREE = ("iforest", "xgboost", "chowliu")
 REGIMES = ("continual",) + FRESH + MODEL_FREE
 MAX_FIT = 50_000
 
@@ -41,6 +41,8 @@ def retrain_window(regime: str, e: int) -> list[int] | None:
         return list(range(max(0, e - 2), e + 1))
     if regime == "quarterly":
         return list(range(e + 1)) if e % 3 == 0 else None
+    if regime == "frozen":  # clean test: trained on E1 only, never updated
+        return [0] if e == 0 else None
     raise ValueError(f"not a fresh-model regime: {regime!r}")
 
 
@@ -66,6 +68,55 @@ def iforest_scores(data: TabularData, fit_idx: np.ndarray, eval_idx: np.ndarray,
     forest = IsolationForest(n_estimators=200, contamination="auto", random_state=seed, n_jobs=threads)
     forest.fit(frequency_features(data, fit_idx, fit_idx))
     return -forest.score_samples(frequency_features(data, fit_idx, np.asarray(eval_idx)))
+
+
+def discrete_fields(data: TabularData, ref_idx: np.ndarray, n_bins: int = 20) -> tuple[np.ndarray, list[int]]:
+    """All fields as integer codes: the categorical codes, then each numerical field cut into ``n_bins``
+    equal-frequency bins fitted on ``ref_idx`` (E1). Returns (codes for every record, cardinalities)."""
+    cols, cards = [data.cat[:, j].astype(np.int64) for j in range(data.cat.shape[1])], list(data.cardinalities)
+    for j in range(data.num.shape[1]):
+        edges = np.unique(np.quantile(data.num[ref_idx, j], np.linspace(0, 1, n_bins + 1)[1:-1]))
+        cols.append(np.searchsorted(edges, data.num[:, j], side="right").astype(np.int64))
+        cards.append(len(edges) + 1)
+    return np.column_stack(cols), cards
+
+
+def chowliu_scores(codes: np.ndarray, cards: list[int], fit_idx: np.ndarray, eval_idx: np.ndarray,
+                   alpha: float = 1.0) -> np.ndarray:
+    """Chow-Liu tree baseline (docs/design/clean_test_prereg.md §5): ``-log p(x)`` under the maximum-mutual-
+    information spanning tree fitted on ``fit_idx``, rooted at field 0, add-``alpha`` smoothing."""
+    x, f = codes[np.asarray(fit_idx)], len(cards)
+    n = len(x)
+    marg = [np.bincount(x[:, j], minlength=cards[j]).astype(np.float64) for j in range(f)]
+
+    def joint(a: int, b: int) -> tuple[np.ndarray, np.ndarray]:  # sparse: sorted pair keys a*K_b+b, counts
+        keys, counts = np.unique(x[:, a] * cards[b] + x[:, b], return_counts=True)
+        return keys, counts.astype(np.float64)
+
+    def lookup(keys: np.ndarray, counts: np.ndarray, q: np.ndarray) -> np.ndarray:
+        pos = np.clip(np.searchsorted(keys, q), 0, len(keys) - 1)
+        return np.where(keys[pos] == q, counts[pos], 0.0)
+
+    mi = np.zeros((f, f))
+    for a in range(f):
+        for b in range(a + 1, f):
+            keys, j = joint(a, b)
+            pa, pb = marg[a][keys // cards[b]], marg[b][keys % cards[b]]
+            mi[a, b] = mi[b, a] = float((j / n * np.log(j * n / (pa * pb))).sum())
+    # maximum spanning tree (Prim from field 0): parent[child]
+    parent, in_tree = {}, {0}
+    while len(in_tree) < f:
+        best = max(((mi[a, b], a, b) for a in in_tree for b in range(f) if b not in in_tree))
+        parent[best[2]] = best[1]
+        in_tree.add(best[2])
+    y = codes[np.asarray(eval_idx)]
+    out = -np.log((marg[0][y[:, 0]] + alpha) / (n + alpha * cards[0]))
+    for child, par in parent.items():
+        keys, j = joint(par, child)
+        num = lookup(keys, j, y[:, par] * cards[child] + y[:, child]) + alpha
+        den = marg[par][y[:, par]] + alpha * cards[child]
+        out -= np.log(num / den)
+    return out
 
 
 def raw_features(data: TabularData, idx: np.ndarray) -> np.ndarray:

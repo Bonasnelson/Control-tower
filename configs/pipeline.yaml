@@ -3,6 +3,10 @@ model: masked              # configs/train.yaml section for the model and traini
 strategy:
   replay_rule: random      # M2: model v1 replay (buffer_size from train.yaml)
   ewc: false
+  ewc_anchor_after_canary: false   # clean test G1: reset the EWC anchor to the restored weights after a rollback
+data:                      # clean test (#61); false = Week 1-4 data (one injection, seed 0; label-using cap)
+  seed_injection: false    # true: anomalies injected with the run seed
+  label_free_cap: false    # true: Chicago vocabulary cap without the label-based keep rule
 city_scenario: linear_spread   # injected anomalies in E5-E10, so gate / feedback / canary have something to act on
 elliptic:
   steps_per_experience: 5      # 49 steps -> 10 experiences; the dark-market shutdown (step 43) falls in E9
@@ -22,6 +26,7 @@ feedback:                  # M4, controltower.feedback.FeedbackConfig
   eps_q: 0.01
   k: 3
   max_normals: 2000
+  rerank: eps_ball         # eps_ball (Week 3-4) | reason_code (clean test F1) | none
 canary:                    # M5, controltower.governance.CanaryConfig
   n_good: 500
   max_bad: 100

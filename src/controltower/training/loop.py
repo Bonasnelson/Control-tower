@@ -70,15 +70,27 @@ class History:
     seconds: float = 0.0
 
 
+def make_persistent_optimizer(model: torch.nn.Module, cfg: dict) -> torch.optim.Optimizer:
+    """Optimizer O1 of the clean test (docs/design/clean_test_prereg.md): AdamW with decoupled weight decay on
+    every parameter except the categorical embedding tables, created once per run and kept across experiences.
+    With L2 decay inside Adam (the Week 1-4 optimizer) an embedding row that gets no data gradient is pulled to 0."""
+    emb = [p for n, p in model.named_parameters() if n.startswith("embeddings.")]
+    rest = [p for n, p in model.named_parameters() if not n.startswith("embeddings.")]
+    return torch.optim.AdamW([{"params": emb, "weight_decay": 0.0},
+                              {"params": rest, "weight_decay": cfg["weight_decay"]}], lr=cfg["lr"])
+
+
 def train_experience(model, data: TabularData, idx: np.ndarray, cfg: dict, rng: np.random.Generator,
                      hooks: TrainHooks | None = None, device="cpu", patience: int | None = None,
-                     tol: float = 1e-5) -> list[float]:
-    """Train ``model`` on records ``idx`` for ``cfg['epochs']`` epochs with a fresh Adam.
+                     tol: float = 1e-5, opt: torch.optim.Optimizer | None = None) -> list[float]:
+    """Train ``model`` on records ``idx`` for ``cfg['epochs']`` epochs.
 
+    ``opt``: an optimizer to keep using (O1); default a fresh Adam with L2 weight decay (Week 1-4 behaviour).
     ``patience``: optional early stopping once the epoch loss stops improving by ``tol``.
     """
     hooks = hooks or TrainHooks()
-    opt = torch.optim.Adam(model.parameters(), lr=cfg["lr"], weight_decay=cfg["weight_decay"])
+    if opt is None:
+        opt = torch.optim.Adam(model.parameters(), lr=cfg["lr"], weight_decay=cfg["weight_decay"])
     bs = cfg["batch_size"]
     losses, best, stale = [], np.inf, 0
     model.train()

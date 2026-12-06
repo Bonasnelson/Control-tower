@@ -23,6 +23,7 @@ masked:
   dropout: 0.1
   lr: 1.0e-3
   weight_decay: 1.0e-5
+  optimizer: adam         # adam (Week 1-4: fresh Adam + L2 per experience) | adamw_persistent (clean test O1)
   batch_size: 256
   epochs: 30
   # continual strategies (training/strategies.py; used by the finetune regime)

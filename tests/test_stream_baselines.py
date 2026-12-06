@@ -148,7 +148,10 @@ def test_queue_jobs_are_valid():
                 section, name = val.split("=")[0].split(".")
                 assert name in (tcfg if section == "train" else pcfg[section]), (j.key, val)
         if j.script == "run_pipeline.py":
-            assert "--threads" in j.command(3) and str(q.OUT) in j.command(3)
-    assert {j.group for j in jobs} == {"A1", "A2", "A3", "B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "C1"}
+            assert "--threads" in j.command(3) and str(j.out) in j.command(3)
+    assert {j.group for j in jobs} == {"A1", "A2", "A3", "B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "C1", "T"}
     # C1 (post-freeze, #59) is ``full`` plus EWC only: nothing else differs from the frozen system
     assert all(j.args == ["--variant", "full", "--set", "strategy.ewc=true"] for j in jobs if j.group == "C1")
+    t = [j for j in jobs if j.group == "T"]  # clean test: 9 arms x 2 cities x 8 fresh seeds, own output dir
+    assert len(t) == 144 and {j.seed for j in t} == set(range(10, 18)) and all(j.out == q.CLEAN_OUT for j in t)
+    assert all("data.seed_injection=true" in j.args and "data.label_free_cap=true" in j.args for j in t)

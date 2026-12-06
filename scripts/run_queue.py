@@ -40,6 +40,7 @@ class Job:
     args: list[str]
     script: str = "run_pipeline.py"
     requires: list[Path] = field(default_factory=list)
+    out: Path = OUT
 
     @property
     def key(self) -> str:
@@ -48,15 +49,15 @@ class Job:
     @property
     def output(self) -> Path:
         if self.script == "run_scoring_ablation.py":
-            return OUT / f"scoring_{self.dataset}_full_s{self.seed}.csv"
-        return OUT / f"{self.key}.csv"
+            return self.out / f"scoring_{self.dataset}_full_s{self.seed}.csv"
+        return self.out / f"{self.key}.csv"
 
     def command(self, threads: int) -> list[str]:
         base = [sys.executable, str(ROOT / "scripts" / self.script), "--dataset", self.dataset,
                 "--seeds", str(self.seed), "--threads", str(threads)]
         if self.script == "run_scoring_ablation.py":
-            return base + ["--run-dir", str(OUT)] + self.args
-        return base + ["--name", self.name, "--out-dir", str(OUT)] + self.args
+            return base + ["--run-dir", str(self.out)] + self.args
+        return base + ["--name", self.name, "--out-dir", str(self.out)] + self.args
 
 
 # name -> run_pipeline.py arguments
@@ -91,6 +92,26 @@ ABLATION_ORDER = (1, 7, 8, 5, 3, 4, 6)
 # Approach (lambda = 1e4, the value fixed in configs/train.yaml before any run), main-comparison seeds.
 POST_FREEZE = {"full_ewc": ["--variant", "full", "--set", "strategy.ewc=true"]}
 
+# Clean confirmatory test (docs/design/clean_test_prereg.md, changelog #61): fresh seeds 10-17, each with its own
+# injected anomalies, label-free vocabulary cap; cities only; outputs in results/clean_test/. Longest arms first.
+CLEAN_OUT = ROOT / "results" / "clean_test"
+CLEAN_SEEDS = tuple(range(10, 18))
+CLEAN_DATA = ["--set", "data.seed_injection=true", "--set", "data.label_free_cap=true"]
+OPT = ["--set", "train.optimizer=adamw_persistent"]
+EWC_ON = ["--set", "strategy.ewc=true"]
+CLEAN_ARMS = {
+    "t_periodic": ["--variant", "off", "--regime", "quarterly"],
+    "t_ours_v2": ["--variant", "full"] + EWC_ON + OPT + ["--set", "feedback.rerank=reason_code",
+                                                         "--set", "strategy.ewc_anchor_after_canary=true"],
+    "t_full_ewc": ["--variant", "full"] + EWC_ON,
+    "t_ewc_replay_opt": ["--variant", "off"] + EWC_ON + OPT,
+    "t_ewc_replay": ["--variant", "off"] + EWC_ON,
+    "t_replay_opt": ["--variant", "off"] + OPT,
+    "t_replay": ["--variant", "off"],
+    "t_frozen": ["--variant", "off", "--regime", "frozen"],
+    "t_chowliu": ["--variant", "off", "--regime", "chowliu"],
+}
+
 
 def build_jobs() -> list[Job]:
     jobs = []
@@ -118,6 +139,10 @@ def build_jobs() -> list[Job]:
             stem = OUT / f"{ds}_full_s{seed}"
             jobs.append(Job("B2", ds, "scoring", seed, [], script="run_scoring_ablation.py",
                             requires=[Path(f"{stem}.csv"), Path(f"{stem}_audit.json")]))
+    for seed in CLEAN_SEEDS:
+        for name, args in CLEAN_ARMS.items():
+            for ds in CITIES:
+                jobs.append(Job("T", ds, name, seed, args + CLEAN_DATA, out=CLEAN_OUT))
     for name, args in POST_FREEZE.items():
         for seed in MAIN_SEEDS:
             for ds in ALL:
@@ -163,6 +188,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     LOGS.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
+    CLEAN_OUT.mkdir(parents=True, exist_ok=True)
     qlog = (LOGS / "queue.log").open("a", encoding="utf-8")
 
     def event(msg: str) -> None:

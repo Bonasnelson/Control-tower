@@ -42,6 +42,7 @@ class FeedbackConfig:
     k: int = 3                # reason codes per alert
     max_normals: int = 2000   # confirmed normals kept for replay / re-ranking
     n_pairs: int = 2000       # random pairs used to set eps
+    rerank: str = "eps_ball"  # eps_ball (Week 3-4) | reason_code (clean test F1) | none
 
     @classmethod
     def from_dict(cls, d: dict | None) -> "FeedbackConfig":
@@ -68,7 +69,20 @@ class AnalystFeedback:
         self.cfg = cfg if isinstance(cfg, FeedbackConfig) else FeedbackConfig.from_dict(cfg)
         self.rng = np.random.default_rng(seed)
         self.confirmed_normal = np.empty(0, dtype=np.int64)
+        self.confirmed_keys: set[frozenset] = set()  # reason-code keys of confirmed-normal alerts (F1)
         self.n_verdicts = 0
+        if self.cfg.rerank not in ("eps_ball", "reason_code", "none"):
+            raise ValueError(f"feedback.rerank must be eps_ball, reason_code or none, got {self.cfg.rerank!r}")
+
+    def _keys(self, rows: np.ndarray, per_field: np.ndarray) -> list[frozenset]:
+        """Reason-code key of each record: its ``k`` highest-surprisal fields with their exact values."""
+        n_cat = self.data.cat.shape[1]
+        top = np.argsort(-per_field, axis=1, kind="stable")[:, : self.cfg.k]
+        out = []
+        for r, fields in zip(rows, top):
+            out.append(frozenset((int(j), int(self.data.cat[r, j]) if j < n_cat
+                                  else float(self.data.num[r, j - n_cat])) for j in fields))
+        return out
 
     # ------------------------------------------------------------------ replay hook
     def replay_indices(self) -> np.ndarray:
@@ -87,8 +101,19 @@ class AnalystFeedback:
         return d[:, 0] <= eps, eps
 
     def rerank(self, model: torch.nn.Module, idx: np.ndarray, scores: np.ndarray) -> tuple[np.ndarray, dict]:
-        """Discounted scores ``s'`` for the records ``idx`` and statistics on the discount."""
-        near, eps = self._near_confirmed(model, np.asarray(idx))
+        """Discounted scores ``s'`` for the records ``idx`` and statistics on the discount.
+
+        ``eps_ball``: discount within ``eps`` of a confirmed normal in latent space (Week 3-4).
+        ``reason_code``: discount only an exact match of the top-``k`` reason-code fields and values of a
+        confirmed-normal alert, so a value never confirmed as normal is never discounted. ``none``: no discount."""
+        idx = np.asarray(idx)
+        if self.cfg.rerank == "eps_ball":
+            near, eps = self._near_confirmed(model, idx)
+        elif self.cfg.rerank == "reason_code" and self.confirmed_keys:
+            pf = score_records(model, self.data, idx, device=self.device, per_field=True)
+            near, eps = np.array([key in self.confirmed_keys for key in self._keys(idx, pf)]), float("nan")
+        else:
+            near, eps = np.zeros(len(idx), dtype=bool), float("nan")
         s = np.asarray(scores, dtype=np.float64)
         out = np.where(near, s * (1.0 - self.cfg.gamma), s)
         return out, {"eps": eps, "n_near_confirmed": int(near.sum()), "_near": near}
@@ -106,6 +131,8 @@ class AnalystFeedback:
         per_field = score_records(model, self.data, alerts, device=self.device, per_field=True)
         reasons = reason_codes(per_field, field_names(self.data), self.cfg.k)
         normal = alerts[verdict == 0]
+        if self.cfg.rerank == "reason_code":
+            self.confirmed_keys.update(k for k, v in zip(self._keys(alerts, per_field), verdict) if v == 0)
         self.confirmed_normal = np.concatenate([self.confirmed_normal, normal[~np.isin(normal, self.confirmed_normal)]])
         self.n_verdicts += int((verdict >= 0).sum())
         out = {"n_alerts": int(len(alerts)), "n_alert_fraud": int((verdict == 1).sum()),

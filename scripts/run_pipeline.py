@@ -50,8 +50,9 @@ from controltower.data.payments import build_experiences, load_or_prepare, load_
 from controltower.drift import DriftGate
 from controltower.feedback import AnalystFeedback
 from controltower.governance import CanaryGovernor, build_canary
-from controltower.training.loop import build_model, score_records, set_seed, train_experience
-from controltower.stream_baselines import FRESH, MODEL_FREE, REGIMES, alert_volume, iforest_scores, retrain_window, xgboost_scores
+from controltower.training.loop import build_model, make_persistent_optimizer, score_records, set_seed, train_experience
+from controltower.stream_baselines import (FRESH, MODEL_FREE, REGIMES, alert_volume, chowliu_scores, discrete_fields,
+                                          iforest_scores, retrain_window, xgboost_scores)
 from controltower.training.strategies import EWC, ReplayBuffer, combine_hooks
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -71,7 +72,9 @@ def load_dataset(name: str, pcfg: dict, seed: int, root: Path = ROOT, elliptic_r
         info = {"steps": [f"{int(d.time_step[e].min())}-{int(d.time_step[e].max())}" for e in exps],
                 "shutdown_step": SHUTDOWN_STEP}
         return data, exps, np.asarray(d.y, dtype=np.int64), info
-    data = load_or_prepare(name, root, seed=0)
+    dcfg = pcfg.get("data", {})  # clean test (#61): injection seeded per run, label-free vocabulary cap
+    data = load_or_prepare(name, root, seed=seed if dcfg.get("seed_injection") else 0,
+                           label_free=bool(dcfg.get("label_free_cap")))
     scen = load_yaml(root / "configs" / "scenarios" / f"{pcfg['city_scenario']}.yaml")
     exps = build_experiences(data, scen, np.random.default_rng(seed))
     return data, exps, (data.group >= 1000).astype(np.int64), {"scenario": pcfg["city_scenario"]}
@@ -115,8 +118,10 @@ def run_seed(dataset: str, variant: str, seed: int, pcfg: dict, tcfg: dict, out_
                            max_candidates=tcfg.get("buffer_candidates", 5000),
                            filter_q=tcfg.get("buffer_filter_q", 0.05))
         parts.append(buf)
+    ewc = None
     if regime == "continual" and pcfg["strategy"].get("ewc"):
-        parts.append(EWC(data, tcfg["ewc_lambda"], n_samples=tcfg.get("ewc_samples", 2048), seed=seed))
+        ewc = EWC(data, tcfg["ewc_lambda"], n_samples=tcfg.get("ewc_samples", 2048), seed=seed)
+        parts.append(ewc)
     fb = AnalystFeedback(data, labels, pcfg["feedback"], seed=seed) if v["feedback"] else None
     if fb is not None:
         parts.append(fb)  # confirmed normals join the replayed data
@@ -125,6 +130,17 @@ def run_seed(dataset: str, variant: str, seed: int, pcfg: dict, tcfg: dict, out_
             if v["gate"] else None)
     run_id = f"{dataset}_{run_name or variant}{tag}_s{seed}"
     gov = CanaryGovernor(data, good, bad, ccfg, version_dir=out_dir / "versions", run_id=run_id) if neural else None
+    opt = None  # O1 (clean test): one AdamW per run, kept across experiences and rolled back with the weights
+    if regime == "continual" and tcfg.get("optimizer", "adam") == "adamw_persistent":
+        opt = make_persistent_optimizer(model, tcfg)
+        if gov is not None:
+            gov.optimizer = opt
+    elif tcfg.get("optimizer", "adam") not in ("adam", "adamw_persistent"):
+        raise ValueError(f"train.optimizer must be adam or adamw_persistent, got {tcfg['optimizer']!r}")
+    anchor_after_canary = bool(pcfg["strategy"].get("ewc_anchor_after_canary"))  # G1
+    codes = cards = None
+    if regime == "chowliu":
+        codes, cards = discrete_fields(data, exps[0])
     budget = pcfg.get("evaluation", {}).get("alert_budget", 0.01)  # metric budget; M4 uses feedback.budget
     recall_target = pcfg.get("evaluation", {}).get("equal_recall", 0.8)
     rows, reviews, saved, t0 = [], [], {}, time.perf_counter()
@@ -142,6 +158,8 @@ def run_seed(dataset: str, variant: str, seed: int, pcfg: dict, tcfg: dict, out_
                 s = iforest_scores(data, past, idx, seed=seed, threads=threads)
             elif regime == "xgboost":
                 s, row["xgb_labelled"] = xgboost_scores(data, labels, past, idx, seed=seed, threads=threads)
+            elif regime == "chowliu":
+                s = chowliu_scores(codes, cards, past, idx)
             else:
                 s = score_records(model, data, idx)
             row.update({f"raw_{k}": val for k, val in evaluate_labelled(s, labels[idx], budget).items()
@@ -170,7 +188,7 @@ def run_seed(dataset: str, variant: str, seed: int, pcfg: dict, tcfg: dict, out_
         row["n_trained"] = int(len(keep))
         t_train = time.perf_counter()
         if regime == "continual":
-            row["final_train_loss"] = train_experience(model, data, keep, tcfg, rng, hooks)[-1]
+            row["final_train_loss"] = train_experience(model, data, keep, tcfg, rng, hooks, opt=opt)[-1]
         elif regime in FRESH and (win := retrain_window(regime, e)) is not None:
             torch.manual_seed(seed * 1000 + e)
             model = build_model(pcfg["model"], data, tcfg)
@@ -186,6 +204,8 @@ def run_seed(dataset: str, variant: str, seed: int, pcfg: dict, tcfg: dict, out_
                        canary_threshold=entry["validation"]["threshold"], canary_decision=entry["decision"],
                        canary_recall_after=entry["canary_recall_after"])
             dec = entry["decision"]
+            if dec == "rolled_back" and ewc is not None and anchor_after_canary and ewc.anchor is not None:
+                ewc.anchor = {n: p.detach().clone() for n, p in model.named_parameters() if n in ewc.anchor}
         else:
             row.update(canary_decision="n/a")
             dec = "n/a"
@@ -204,7 +224,8 @@ def run_seed(dataset: str, variant: str, seed: int, pcfg: dict, tcfg: dict, out_
     audit = {"run": run_id, "dataset": dataset, "variant": variant, "name": run_name or variant, "regime": regime,
              "seed": seed, "modules": v, "info": info, "buffer_mb": mem,
              "canary": {"good": int(len(good)), "bad": int(len(bad)), "bad_source": canary_source},
-             "config": {"pipeline": {k: pcfg.get(k) for k in ("gate", "feedback", "canary", "strategy", "evaluation")},
+             "config": {"pipeline": {k: pcfg.get(k) for k in ("gate", "feedback", "canary", "strategy", "evaluation",
+                                                              "data")},
                         "train": tcfg},
              "gate_reports": gate.report_rows() if gate else [], "analyst_reviews": reviews,
              "canary_log": gov.log if gov else []}

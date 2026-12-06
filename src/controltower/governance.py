@@ -90,6 +90,8 @@ class CanaryGovernor:
         self.accepted_state: dict | None = None
         self.accepted_recall: float | None = None
         self.accepted_version: str | None = None
+        self.optimizer: torch.optim.Optimizer | None = None  # O1: restored with the weights on a rollback
+        self.accepted_opt_state: dict | None = None
         self.log: list[dict] = []
 
     def evaluate(self, model: torch.nn.Module) -> dict:
@@ -110,11 +112,15 @@ class CanaryGovernor:
         degraded = prev is not None and m["canary_recall"] < prev - self.cfg.delta
         if degraded and self.cfg.enabled:
             model.load_state_dict(self.accepted_state)
+            if self.optimizer is not None and self.accepted_opt_state is not None:
+                self.optimizer.load_state_dict(self.accepted_opt_state)
             decision, restored = "rolled_back", self.accepted_version
             after = self.evaluate(model)
         else:
             decision, restored, after = "accepted", None, m
             self.accepted_state = copy.deepcopy(model.state_dict())
+            if self.optimizer is not None:
+                self.accepted_opt_state = copy.deepcopy(self.optimizer.state_dict())
             self.accepted_recall, self.accepted_version = m["canary_recall"], version
             if self.version_dir is not None:
                 self.version_dir.mkdir(parents=True, exist_ok=True)

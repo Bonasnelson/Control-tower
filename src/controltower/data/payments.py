@@ -159,7 +159,10 @@ def inject_anomalies(df: pd.DataFrame, cfg: dict, rng: np.random.Generator) -> p
 
 
 # --------------------------------------------------------------------------- encoding
-def encode(df: pd.DataFrame, cfg: dict, dept_names: list[str]) -> TabularData:
+def encode(df: pd.DataFrame, cfg: dict, dept_names: list[str], label_free: bool = False) -> TabularData:
+    """``label_free=False`` (Week 1-4 behaviour): with a vocabulary cap, values of injected-anomaly rows are always
+    kept as their own code. That uses the labels (audit: changelog #61). ``label_free=True``: the cap keeps the
+    ``max_vocab - 1`` most frequent values only; every other value, whatever its label, becomes ``__OTHER__``."""
     cats, nums = cfg["categorical"], cfg["numerical"]
     max_vocab = cfg.get("max_vocab")
     cat_codes, cards, vocab = [], [], {}
@@ -168,8 +171,9 @@ def encode(df: pd.DataFrame, cfg: dict, dept_names: list[str]) -> TabularData:
         counts = col.value_counts()
         if max_vocab and len(counts) > max_vocab:
             keep = set(counts.index[: max_vocab - 1])
-            # anomaly-specific values are always kept so they stay "rare", not merged
-            keep |= set(col[df["group_key"].isin([GLOBAL_ANOMALY, LOCAL_ANOMALY])])
+            if not label_free:
+                # Week 1-4: anomaly-specific values were always kept so they stay "rare" (label leak, #61)
+                keep |= set(col[df["group_key"].isin([GLOBAL_ANOMALY, LOCAL_ANOMALY])])
             col = col.where(col.isin(keep), OTHER)
         values = sorted(col.unique())
         index = {v: i for i, v in enumerate(values)}
@@ -191,22 +195,24 @@ def encode(df: pd.DataFrame, cfg: dict, dept_names: list[str]) -> TabularData:
     )
 
 
-def prepare_city(cfg: dict, root: str | Path = ".", seed: int = 0) -> TabularData:
-    """Raw CSV -> top departments -> anomalies -> encoded ``TabularData``."""
+def prepare_city(cfg: dict, root: str | Path = ".", seed: int = 0, label_free: bool = False) -> TabularData:
+    """Raw CSV -> top departments -> anomalies (drawn with ``seed``) -> encoded ``TabularData``."""
     rng = np.random.default_rng(seed)
     df = load_raw(cfg, root)
     df, dept_names = select_top_departments(df, cfg["n_departments"])
     df = inject_anomalies(df, cfg, rng)
-    return encode(df, cfg, dept_names)
+    return encode(df, cfg, dept_names, label_free=label_free)
 
 
-def load_or_prepare(city: str, root: str | Path = ".", seed: int = 0) -> TabularData:
+def load_or_prepare(city: str, root: str | Path = ".", seed: int = 0, label_free: bool = False) -> TabularData:
+    """Cached per (city, injection seed, encoding): ``<city>_seed<seed>.npz`` (Week 1-4) or ``..._lf.npz``."""
     root = Path(root)
-    cache = root / "data" / "processed" / f"{city}_seed{seed}.npz"
+    cache = root / "data" / "processed" / f"{city}_seed{seed}{'_lf' if label_free else ''}.npz"
     if cache.exists():
         return TabularData.load(cache)
     cfg = load_yaml(root / "configs" / f"{city}.yaml")
-    data = prepare_city(cfg, root, seed)
+    data = prepare_city(cfg, root, seed, label_free=label_free)
+    cache.parent.mkdir(parents=True, exist_ok=True)
     data.save(cache)
     return data
 
