@@ -1,0 +1,2229 @@
+{
+ "run": "philadelphia_t_full_ewc_s11",
+ "dataset": "philadelphia",
+ "variant": "full",
+ "name": "t_full_ewc",
+ "regime": "continual",
+ "seed": 11,
+ "modules": {
+  "gate": true,
+  "feedback": true,
+  "rollback": true,
+  "calibrate": true
+ },
+ "info": {
+  "scenario": "linear_spread"
+ },
+ "buffer_mb": 0.1144,
+ "canary": {
+  "good": 500,
+  "bad": 80,
+  "bad_source": "unused known-fraud records"
+ },
+ "config": {
+  "pipeline": {
+   "gate": {
+    "alpha": 0.01,
+    "beta": 0.05,
+    "q": 0.99,
+    "n_mmd": 1000,
+    "n_perm": 200,
+    "chunk": 250,
+    "delta": 0.002,
+    "ref_size": 2000,
+    "confirm_max_fraud": 0.5
+   },
+   "feedback": {
+    "budget": 0.01,
+    "gamma": 0.5,
+    "eps_q": 0.01,
+    "k": 3,
+    "max_normals": 2000,
+    "rerank": "eps_ball"
+   },
+   "canary": {
+    "n_good": 500,
+    "max_bad": 100,
+    "q": 0.99,
+    "delta": 0.05,
+    "calibrate": true,
+    "enabled": true
+   },
+   "strategy": {
+    "replay_rule": "random",
+    "ewc": true,
+    "ewc_anchor_after_canary": false
+   },
+   "evaluation": {
+    "equal_recall": 0.8,
+    "alert_budget": 0.01
+   },
+   "data": {
+    "seed_injection": true,
+    "label_free_cap": true
+   }
+  },
+  "train": {
+   "d_embed": 16,
+   "hidden": [
+    256,
+    128
+   ],
+   "latent": 32,
+   "mask_ratio": 0.3,
+   "dropout": 0.1,
+   "lr": 0.001,
+   "weight_decay": 1e-05,
+   "optimizer": "adam",
+   "batch_size": 256,
+   "epochs": 30,
+   "ewc_lambda": 10000.0,
+   "ewc_samples": 2048,
+   "buffer_size": 2000,
+   "buffer_rule": "random",
+   "buffer_candidates": 5000,
+   "buffer_filter_q": 0.05
+  }
+ },
+ "gate_reports": [
+  {
+   "experience": 1,
+   "decision": "first",
+   "confirmed": null,
+   "mmd2": NaN,
+   "p_value": NaN,
+   "adwin_cut": false,
+   "breadth": NaN,
+   "tau": NaN,
+   "n_new": 9130,
+   "n_excluded": 0,
+   "n_excluded_injected": 0,
+   "seconds": 0.0
+  },
+  {
+   "experience": 2,
+   "decision": "stable",
+   "confirmed": null,
+   "mmd2": -0.00021369694063300138,
+   "p_value": 0.6019900497512438,
+   "adwin_cut": false,
+   "breadth": 0.06569948186528497,
+   "tau": 22.519791450500488,
+   "n_new": 9650,
+   "n_excluded": 0,
+   "n_excluded_injected": 0,
+   "seconds": 2.13
+  },
+  {
+   "experience": 3,
+   "decision": "stable",
+   "confirmed": null,
+   "mmd2": -0.00020824319178014417,
+   "p_value": 0.6318407960199005,
+   "adwin_cut": false,
+   "breadth": 0.0635875402792696,
+   "tau": 19.737374744415284,
+   "n_new": 9310,
+   "n_excluded": 0,
+   "n_excluded_injected": 0,
+   "seconds": 1.67
+  },
+  {
+   "experience": 4,
+   "decision": "stable",
+   "confirmed": null,
+   "mmd2": -0.00018562620379380945,
+   "p_value": 0.5572139303482587,
+   "adwin_cut": false,
+   "breadth": 0.0581270182992465,
+   "tau": 19.297060947418213,
+   "n_new": 9290,
+   "n_excluded": 0,
+   "n_excluded_injected": 0,
+   "seconds": 1.54
+  },
+  {
+   "experience": 5,
+   "decision": "stable",
+   "confirmed": null,
+   "mmd2": 0.0008489693045682367,
+   "p_value": 0.08955223880597014,
+   "adwin_cut": false,
+   "breadth": 0.06083608360836083,
+   "tau": 18.47197950363159,
+   "n_new": 9090,
+   "n_excluded": 0,
+   "n_excluded_injected": 0,
+   "seconds": 2.11
+  },
+  {
+   "experience": 6,
+   "decision": "stable",
+   "confirmed": null,
+   "mmd2": 0.0009044722944354655,
+   "p_value": 0.07462686567164178,
+   "adwin_cut": false,
+   "breadth": 0.06491031390134529,
+   "tau": 17.46317251205444,
+   "n_new": 8920,
+   "n_excluded": 0,
+   "n_excluded_injected": 0,
+   "seconds": 2.05
+  },
+  {
+   "experience": 7,
+   "decision": "regime_change",
+   "confirmed": true,
+   "mmd2": 0.0020057798090089562,
+   "p_value": 0.009950248756218905,
+   "adwin_cut": false,
+   "breadth": 0.060915032679738565,
+   "tau": 17.257658805847168,
+   "n_new": 7650,
+   "n_excluded": 0,
+   "n_excluded_injected": 0,
+   "seconds": 1.79
+  },
+  {
+   "experience": 8,
+   "decision": "anomaly",
+   "confirmed": null,
+   "mmd2": 0.0034080401553777673,
+   "p_value": 0.004975124378109453,
+   "adwin_cut": false,
+   "breadth": 0.04957841483979764,
+   "tau": 17.347330150604247,
+   "n_new": 5930,
+   "n_excluded": 294,
+   "n_excluded_injected": 20,
+   "seconds": 1.95
+  },
+  {
+   "experience": 9,
+   "decision": "regime_change",
+   "confirmed": true,
+   "mmd2": 0.002327122046343111,
+   "p_value": 0.009950248756218905,
+   "adwin_cut": false,
+   "breadth": 0.07081174438687392,
+   "tau": 16.595274105072022,
+   "n_new": 5790,
+   "n_excluded": 0,
+   "n_excluded_injected": 0,
+   "seconds": 2.62
+  },
+  {
+   "experience": 10,
+   "decision": "regime_change",
+   "confirmed": true,
+   "mmd2": 0.010721453973031259,
+   "p_value": 0.004975124378109453,
+   "adwin_cut": false,
+   "breadth": 0.06046931407942238,
+   "tau": 16.077535247802732,
+   "n_new": 4432,
+   "n_excluded": 0,
+   "n_excluded_injected": 0,
+   "seconds": 1.84
+  }
+ ],
+ "analyst_reviews": [
+  {
+   "experience": 2,
+   "n_alerts": 97,
+   "n_alert_fraud": 0,
+   "n_false_alerts": 97,
+   "n_alert_unknown": 0,
+   "labels_used_total": 97,
+   "n_confirmed_normal": 97,
+   "n_repeat_false_alerts": 0,
+   "alerts": [
+    {
+     "row": 56119,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 169255,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "sub_obj",
+      "doc_ref_no_prefix"
+     ]
+    },
+    {
+     "row": 126093,
+     "verdict": 0,
+     "reasons": [
+      "contract_number",
+      "vendor_name",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 157115,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 101670,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "sub_obj",
+      "contract_number"
+     ]
+    },
+    {
+     "row": 156905,
+     "verdict": 0,
+     "reasons": [
+      "contract_number",
+      "vendor_name",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 153998,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 180498,
+     "verdict": 0,
+     "reasons": [
+      "doc_ref_no_prefix",
+      "sub_obj",
+      "vendor_name"
+     ]
+    },
+    {
+     "row": 128535,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 128536,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 128541,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 172923,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 178902,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 77050,
+     "verdict": 0,
+     "reasons": [
+      "contract_number",
+      "vendor_name",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 79638,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "fm"
+     ]
+    },
+    {
+     "row": 116336,
+     "verdict": 0,
+     "reasons": [
+      "contract_number",
+      "vendor_name",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 39590,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 130646,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 172946,
+     "verdict": 0,
+     "reasons": [
+      "contract_number",
+      "vendor_name",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 26907,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "sub_obj"
+     ]
+    }
+   ]
+  },
+  {
+   "experience": 3,
+   "n_alerts": 94,
+   "n_alert_fraud": 0,
+   "n_false_alerts": 94,
+   "n_alert_unknown": 0,
+   "labels_used_total": 191,
+   "n_confirmed_normal": 191,
+   "n_repeat_false_alerts": 0,
+   "alerts": [
+    {
+     "row": 147859,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "sub_obj",
+      "contract_number"
+     ]
+    },
+    {
+     "row": 59224,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 62321,
+     "verdict": 0,
+     "reasons": [
+      "sub_obj",
+      "vendor_name",
+      "contract_number"
+     ]
+    },
+    {
+     "row": 79632,
+     "verdict": 0,
+     "reasons": [
+      "sub_obj",
+      "vendor_name",
+      "contract_number"
+     ]
+    },
+    {
+     "row": 98516,
+     "verdict": 0,
+     "reasons": [
+      "sub_obj",
+      "vendor_name",
+      "contract_number"
+     ]
+    },
+    {
+     "row": 99015,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "dept"
+     ]
+    },
+    {
+     "row": 49368,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "dept"
+     ]
+    },
+    {
+     "row": 49369,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "dept"
+     ]
+    },
+    {
+     "row": 141672,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 14278,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "fm"
+     ]
+    },
+    {
+     "row": 169636,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 172297,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 179484,
+     "verdict": 0,
+     "reasons": [
+      "contract_number",
+      "vendor_name",
+      "char_"
+     ]
+    },
+    {
+     "row": 116496,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 16418,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 53895,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "sub_obj",
+      "contract_number"
+     ]
+    },
+    {
+     "row": 158149,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "fm"
+     ]
+    },
+    {
+     "row": 161032,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 65352,
+     "verdict": 0,
+     "reasons": [
+      "contract_number",
+      "vendor_name",
+      "dept"
+     ]
+    },
+    {
+     "row": 155358,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "dept",
+      "fm"
+     ]
+    }
+   ]
+  },
+  {
+   "experience": 4,
+   "n_alerts": 93,
+   "n_alert_fraud": 0,
+   "n_false_alerts": 93,
+   "n_alert_unknown": 0,
+   "labels_used_total": 284,
+   "n_confirmed_normal": 284,
+   "n_repeat_false_alerts": 0,
+   "alerts": [
+    {
+     "row": 150073,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 150947,
+     "verdict": 0,
+     "reasons": [
+      "contract_number",
+      "vendor_name",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 129902,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 140360,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 155149,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 150126,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "sub_obj",
+      "char_"
+     ]
+    },
+    {
+     "row": 150125,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "sub_obj",
+      "char_"
+     ]
+    },
+    {
+     "row": 38399,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 125691,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "doc_ref_no_prefix"
+     ]
+    },
+    {
+     "row": 180608,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 72845,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "dept"
+     ]
+    },
+    {
+     "row": 99114,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 161793,
+     "verdict": 0,
+     "reasons": [
+      "contract_number",
+      "vendor_name",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 126359,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 165908,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "doc_ref_no_prefix"
+     ]
+    },
+    {
+     "row": 156844,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "dept",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 56390,
+     "verdict": 0,
+     "reasons": [
+      "contract_number",
+      "vendor_name",
+      "fm"
+     ]
+    },
+    {
+     "row": 6727,
+     "verdict": 0,
+     "reasons": [
+      "contract_number",
+      "vendor_name",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 3498,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "fm"
+     ]
+    },
+    {
+     "row": 147806,
+     "verdict": 0,
+     "reasons": [
+      "contract_number",
+      "vendor_name",
+      "sub_obj"
+     ]
+    }
+   ]
+  },
+  {
+   "experience": 5,
+   "n_alerts": 91,
+   "n_alert_fraud": 15,
+   "n_false_alerts": 76,
+   "n_alert_unknown": 0,
+   "labels_used_total": 375,
+   "n_confirmed_normal": 360,
+   "n_repeat_false_alerts": 0,
+   "alerts": [
+    {
+     "row": 180864,
+     "verdict": 1,
+     "reasons": [
+      "contract_number",
+      "vendor_name",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 180866,
+     "verdict": 1,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "dept"
+     ]
+    },
+    {
+     "row": 180849,
+     "verdict": 1,
+     "reasons": [
+      "contract_number",
+      "vendor_name",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 180757,
+     "verdict": 1,
+     "reasons": [
+      "char_",
+      "vendor_name",
+      "fm"
+     ]
+    },
+    {
+     "row": 180700,
+     "verdict": 1,
+     "reasons": [
+      "char_",
+      "vendor_name",
+      "fm"
+     ]
+    },
+    {
+     "row": 180729,
+     "verdict": 1,
+     "reasons": [
+      "sub_obj",
+      "vendor_name",
+      "fm"
+     ]
+    },
+    {
+     "row": 180744,
+     "verdict": 1,
+     "reasons": [
+      "vendor_name",
+      "sub_obj",
+      "contract_number"
+     ]
+    },
+    {
+     "row": 140632,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "char_"
+     ]
+    },
+    {
+     "row": 180714,
+     "verdict": 1,
+     "reasons": [
+      "contract_number",
+      "vendor_name",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 180829,
+     "verdict": 1,
+     "reasons": [
+      "sub_obj",
+      "dept",
+      "doc_ref_no_prefix"
+     ]
+    },
+    {
+     "row": 180794,
+     "verdict": 1,
+     "reasons": [
+      "vendor_name",
+      "sub_obj",
+      "char_"
+     ]
+    },
+    {
+     "row": 1119,
+     "verdict": 0,
+     "reasons": [
+      "contract_number",
+      "vendor_name",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 180793,
+     "verdict": 1,
+     "reasons": [
+      "vendor_name",
+      "dept",
+      "doc_ref_no_prefix"
+     ]
+    },
+    {
+     "row": 119333,
+     "verdict": 0,
+     "reasons": [
+      "sub_obj",
+      "char_",
+      "vendor_name"
+     ]
+    },
+    {
+     "row": 24263,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 143618,
+     "verdict": 0,
+     "reasons": [
+      "contract_number",
+      "vendor_name",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 88851,
+     "verdict": 0,
+     "reasons": [
+      "contract_number",
+      "vendor_name",
+      "fm"
+     ]
+    },
+    {
+     "row": 174863,
+     "verdict": 0,
+     "reasons": [
+      "sub_obj",
+      "contract_number",
+      "dept"
+     ]
+    },
+    {
+     "row": 47734,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "fm"
+     ]
+    },
+    {
+     "row": 239,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "sub_obj",
+      "char_"
+     ]
+    }
+   ]
+  },
+  {
+   "experience": 6,
+   "n_alerts": 90,
+   "n_alert_fraud": 15,
+   "n_false_alerts": 75,
+   "n_alert_unknown": 0,
+   "labels_used_total": 465,
+   "n_confirmed_normal": 435,
+   "n_repeat_false_alerts": 8,
+   "alerts": [
+    {
+     "row": 180818,
+     "verdict": 1,
+     "reasons": [
+      "contract_number",
+      "vendor_name",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 180855,
+     "verdict": 1,
+     "reasons": [
+      "contract_number",
+      "sub_obj",
+      "vendor_name"
+     ]
+    },
+    {
+     "row": 180882,
+     "verdict": 1,
+     "reasons": [
+      "sub_obj",
+      "vendor_name",
+      "doc_ref_no_prefix"
+     ]
+    },
+    {
+     "row": 180740,
+     "verdict": 1,
+     "reasons": [
+      "doc_ref_no_prefix",
+      "vendor_name",
+      "contract_number"
+     ]
+    },
+    {
+     "row": 180750,
+     "verdict": 1,
+     "reasons": [
+      "char_",
+      "vendor_name",
+      "doc_ref_no_prefix"
+     ]
+    },
+    {
+     "row": 180783,
+     "verdict": 1,
+     "reasons": [
+      "contract_number",
+      "vendor_name",
+      "fm"
+     ]
+    },
+    {
+     "row": 180857,
+     "verdict": 1,
+     "reasons": [
+      "contract_number",
+      "vendor_name",
+      "dept"
+     ]
+    },
+    {
+     "row": 180737,
+     "verdict": 1,
+     "reasons": [
+      "char_",
+      "vendor_name",
+      "fm"
+     ]
+    },
+    {
+     "row": 374,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "sub_obj",
+      "char_"
+     ]
+    },
+    {
+     "row": 180823,
+     "verdict": 1,
+     "reasons": [
+      "contract_number",
+      "vendor_name",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 150283,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "fm"
+     ]
+    },
+    {
+     "row": 26999,
+     "verdict": 0,
+     "reasons": [
+      "sub_obj",
+      "vendor_name",
+      "doc_ref_no_prefix"
+     ]
+    },
+    {
+     "row": 117948,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "sub_obj",
+      "dept"
+     ]
+    },
+    {
+     "row": 45233,
+     "verdict": 0,
+     "reasons": [
+      "contract_number",
+      "vendor_name",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 180501,
+     "verdict": 0,
+     "reasons": [
+      "doc_ref_no_prefix",
+      "dept",
+      "vendor_name"
+     ]
+    },
+    {
+     "row": 9627,
+     "verdict": 0,
+     "reasons": [
+      "sub_obj",
+      "vendor_name",
+      "contract_number"
+     ]
+    },
+    {
+     "row": 35445,
+     "verdict": 0,
+     "reasons": [
+      "sub_obj",
+      "vendor_name",
+      "contract_number"
+     ]
+    },
+    {
+     "row": 155210,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "sub_obj",
+      "doc_ref_no_prefix"
+     ]
+    },
+    {
+     "row": 180872,
+     "verdict": 1,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 167884,
+     "verdict": 0,
+     "reasons": [
+      "contract_number",
+      "vendor_name",
+      "sub_obj"
+     ]
+    }
+   ]
+  },
+  {
+   "experience": 7,
+   "n_alerts": 77,
+   "n_alert_fraud": 16,
+   "n_false_alerts": 61,
+   "n_alert_unknown": 0,
+   "labels_used_total": 542,
+   "n_confirmed_normal": 496,
+   "n_repeat_false_alerts": 4,
+   "alerts": [
+    {
+     "row": 180867,
+     "verdict": 1,
+     "reasons": [
+      "vendor_name",
+      "sub_obj",
+      "contract_number"
+     ]
+    },
+    {
+     "row": 180809,
+     "verdict": 1,
+     "reasons": [
+      "contract_number",
+      "sub_obj",
+      "char_"
+     ]
+    },
+    {
+     "row": 180826,
+     "verdict": 1,
+     "reasons": [
+      "contract_number",
+      "vendor_name",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 180846,
+     "verdict": 1,
+     "reasons": [
+      "sub_obj",
+      "vendor_name",
+      "char_"
+     ]
+    },
+    {
+     "row": 180746,
+     "verdict": 1,
+     "reasons": [
+      "char_",
+      "vendor_name",
+      "fm"
+     ]
+    },
+    {
+     "row": 180706,
+     "verdict": 1,
+     "reasons": [
+      "sub_obj",
+      "vendor_name",
+      "contract_number"
+     ]
+    },
+    {
+     "row": 180848,
+     "verdict": 1,
+     "reasons": [
+      "contract_number",
+      "vendor_name",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 180772,
+     "verdict": 1,
+     "reasons": [
+      "vendor_name",
+      "fm",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 180743,
+     "verdict": 1,
+     "reasons": [
+      "vendor_name",
+      "fm",
+      "transaction_amount"
+     ]
+    },
+    {
+     "row": 180874,
+     "verdict": 1,
+     "reasons": [
+      "contract_number",
+      "sub_obj",
+      "char_"
+     ]
+    },
+    {
+     "row": 24771,
+     "verdict": 0,
+     "reasons": [
+      "contract_number",
+      "fm",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 180811,
+     "verdict": 1,
+     "reasons": [
+      "sub_obj",
+      "vendor_name",
+      "char_"
+     ]
+    },
+    {
+     "row": 136674,
+     "verdict": 0,
+     "reasons": [
+      "contract_number",
+      "fm",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 180698,
+     "verdict": 1,
+     "reasons": [
+      "sub_obj",
+      "vendor_name",
+      "fm"
+     ]
+    },
+    {
+     "row": 180813,
+     "verdict": 1,
+     "reasons": [
+      "vendor_name",
+      "char_",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 132023,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "dept",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 23735,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "dept",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 103531,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "sub_obj",
+      "dept"
+     ]
+    },
+    {
+     "row": 70987,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "fm"
+     ]
+    },
+    {
+     "row": 156892,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "sub_obj",
+      "fm"
+     ]
+    }
+   ]
+  },
+  {
+   "experience": 8,
+   "n_alerts": 60,
+   "n_alert_fraud": 19,
+   "n_false_alerts": 41,
+   "n_alert_unknown": 0,
+   "labels_used_total": 602,
+   "n_confirmed_normal": 537,
+   "n_repeat_false_alerts": 0,
+   "alerts": [
+    {
+     "row": 180789,
+     "verdict": 1,
+     "reasons": [
+      "vendor_name",
+      "doc_ref_no_prefix",
+      "char_"
+     ]
+    },
+    {
+     "row": 180752,
+     "verdict": 1,
+     "reasons": [
+      "vendor_name",
+      "char_",
+      "fm"
+     ]
+    },
+    {
+     "row": 180873,
+     "verdict": 1,
+     "reasons": [
+      "contract_number",
+      "vendor_name",
+      "doc_ref_no_prefix"
+     ]
+    },
+    {
+     "row": 180718,
+     "verdict": 1,
+     "reasons": [
+      "vendor_name",
+      "doc_ref_no_prefix",
+      "contract_number"
+     ]
+    },
+    {
+     "row": 180868,
+     "verdict": 1,
+     "reasons": [
+      "contract_number",
+      "dept",
+      "vendor_name"
+     ]
+    },
+    {
+     "row": 180685,
+     "verdict": 1,
+     "reasons": [
+      "vendor_name",
+      "sub_obj",
+      "contract_number"
+     ]
+    },
+    {
+     "row": 180739,
+     "verdict": 1,
+     "reasons": [
+      "vendor_name",
+      "fm",
+      "dept"
+     ]
+    },
+    {
+     "row": 180705,
+     "verdict": 1,
+     "reasons": [
+      "vendor_name",
+      "char_",
+      "contract_number"
+     ]
+    },
+    {
+     "row": 180819,
+     "verdict": 1,
+     "reasons": [
+      "sub_obj",
+      "vendor_name",
+      "doc_ref_no_prefix"
+     ]
+    },
+    {
+     "row": 180883,
+     "verdict": 1,
+     "reasons": [
+      "vendor_name",
+      "sub_obj",
+      "char_"
+     ]
+    },
+    {
+     "row": 180702,
+     "verdict": 1,
+     "reasons": [
+      "char_",
+      "vendor_name",
+      "contract_number"
+     ]
+    },
+    {
+     "row": 180761,
+     "verdict": 1,
+     "reasons": [
+      "doc_ref_no_prefix",
+      "vendor_name",
+      "contract_number"
+     ]
+    },
+    {
+     "row": 2527,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 180734,
+     "verdict": 1,
+     "reasons": [
+      "vendor_name",
+      "sub_obj",
+      "doc_ref_no_prefix"
+     ]
+    },
+    {
+     "row": 180865,
+     "verdict": 1,
+     "reasons": [
+      "vendor_name",
+      "sub_obj",
+      "doc_ref_no_prefix"
+     ]
+    },
+    {
+     "row": 87606,
+     "verdict": 0,
+     "reasons": [
+      "contract_number",
+      "vendor_name",
+      "char_"
+     ]
+    },
+    {
+     "row": 25916,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 67554,
+     "verdict": 0,
+     "reasons": [
+      "contract_number",
+      "vendor_name",
+      "fm"
+     ]
+    },
+    {
+     "row": 79635,
+     "verdict": 0,
+     "reasons": [
+      "contract_number",
+      "vendor_name",
+      "fm"
+     ]
+    },
+    {
+     "row": 180724,
+     "verdict": 1,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "doc_ref_no_prefix"
+     ]
+    }
+   ]
+  },
+  {
+   "experience": 9,
+   "n_alerts": 58,
+   "n_alert_fraud": 19,
+   "n_false_alerts": 39,
+   "n_alert_unknown": 0,
+   "labels_used_total": 660,
+   "n_confirmed_normal": 576,
+   "n_repeat_false_alerts": 0,
+   "alerts": [
+    {
+     "row": 180736,
+     "verdict": 1,
+     "reasons": [
+      "char_",
+      "vendor_name",
+      "dept"
+     ]
+    },
+    {
+     "row": 180807,
+     "verdict": 1,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 180722,
+     "verdict": 1,
+     "reasons": [
+      "vendor_name",
+      "doc_ref_no_prefix",
+      "fm"
+     ]
+    },
+    {
+     "row": 180844,
+     "verdict": 1,
+     "reasons": [
+      "sub_obj",
+      "contract_number",
+      "vendor_name"
+     ]
+    },
+    {
+     "row": 180800,
+     "verdict": 1,
+     "reasons": [
+      "vendor_name",
+      "doc_ref_no_prefix",
+      "char_"
+     ]
+    },
+    {
+     "row": 180691,
+     "verdict": 1,
+     "reasons": [
+      "vendor_name",
+      "fm",
+      "contract_number"
+     ]
+    },
+    {
+     "row": 86745,
+     "verdict": 0,
+     "reasons": [
+      "contract_number",
+      "sub_obj",
+      "vendor_name"
+     ]
+    },
+    {
+     "row": 180703,
+     "verdict": 1,
+     "reasons": [
+      "contract_number",
+      "vendor_name",
+      "fm"
+     ]
+    },
+    {
+     "row": 19410,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "doc_ref_no_prefix",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 180777,
+     "verdict": 1,
+     "reasons": [
+      "doc_ref_no_prefix",
+      "vendor_name",
+      "contract_number"
+     ]
+    },
+    {
+     "row": 180782,
+     "verdict": 1,
+     "reasons": [
+      "sub_obj",
+      "vendor_name",
+      "fm"
+     ]
+    },
+    {
+     "row": 180735,
+     "verdict": 1,
+     "reasons": [
+      "doc_ref_no_prefix",
+      "vendor_name",
+      "fm"
+     ]
+    },
+    {
+     "row": 180812,
+     "verdict": 1,
+     "reasons": [
+      "vendor_name",
+      "doc_ref_no_prefix",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 180843,
+     "verdict": 1,
+     "reasons": [
+      "sub_obj",
+      "vendor_name",
+      "doc_ref_no_prefix"
+     ]
+    },
+    {
+     "row": 180810,
+     "verdict": 1,
+     "reasons": [
+      "vendor_name",
+      "sub_obj",
+      "contract_number"
+     ]
+    },
+    {
+     "row": 79779,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "doc_ref_no_prefix",
+      "contract_number"
+     ]
+    },
+    {
+     "row": 3643,
+     "verdict": 0,
+     "reasons": [
+      "contract_number",
+      "char_",
+      "vendor_name"
+     ]
+    },
+    {
+     "row": 180717,
+     "verdict": 1,
+     "reasons": [
+      "vendor_name",
+      "fm",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 180747,
+     "verdict": 1,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "dept"
+     ]
+    },
+    {
+     "row": 180834,
+     "verdict": 1,
+     "reasons": [
+      "vendor_name",
+      "sub_obj",
+      "char_"
+     ]
+    }
+   ]
+  },
+  {
+   "experience": 10,
+   "n_alerts": 45,
+   "n_alert_fraud": 19,
+   "n_false_alerts": 26,
+   "n_alert_unknown": 0,
+   "labels_used_total": 705,
+   "n_confirmed_normal": 602,
+   "n_repeat_false_alerts": 0,
+   "alerts": [
+    {
+     "row": 180820,
+     "verdict": 1,
+     "reasons": [
+      "sub_obj",
+      "contract_number",
+      "vendor_name"
+     ]
+    },
+    {
+     "row": 180786,
+     "verdict": 1,
+     "reasons": [
+      "vendor_name",
+      "sub_obj",
+      "contract_number"
+     ]
+    },
+    {
+     "row": 180815,
+     "verdict": 1,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 180879,
+     "verdict": 1,
+     "reasons": [
+      "contract_number",
+      "doc_ref_no_prefix",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 180804,
+     "verdict": 1,
+     "reasons": [
+      "sub_obj",
+      "contract_number",
+      "vendor_name"
+     ]
+    },
+    {
+     "row": 180781,
+     "verdict": 1,
+     "reasons": [
+      "doc_ref_no_prefix",
+      "vendor_name",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 180726,
+     "verdict": 1,
+     "reasons": [
+      "doc_ref_no_prefix",
+      "vendor_name",
+      "contract_number"
+     ]
+    },
+    {
+     "row": 175507,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 180756,
+     "verdict": 1,
+     "reasons": [
+      "char_",
+      "vendor_name",
+      "fm"
+     ]
+    },
+    {
+     "row": 180697,
+     "verdict": 1,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 180765,
+     "verdict": 1,
+     "reasons": [
+      "sub_obj",
+      "vendor_name",
+      "fm"
+     ]
+    },
+    {
+     "row": 180778,
+     "verdict": 1,
+     "reasons": [
+      "char_",
+      "vendor_name",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 180745,
+     "verdict": 1,
+     "reasons": [
+      "fm",
+      "vendor_name",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 17110,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "doc_ref_no_prefix",
+      "dept"
+     ]
+    },
+    {
+     "row": 180748,
+     "verdict": 1,
+     "reasons": [
+      "contract_number",
+      "vendor_name",
+      "fm"
+     ]
+    },
+    {
+     "row": 84552,
+     "verdict": 0,
+     "reasons": [
+      "contract_number",
+      "vendor_name",
+      "dept"
+     ]
+    },
+    {
+     "row": 84825,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 84824,
+     "verdict": 0,
+     "reasons": [
+      "vendor_name",
+      "contract_number",
+      "sub_obj"
+     ]
+    },
+    {
+     "row": 180877,
+     "verdict": 1,
+     "reasons": [
+      "sub_obj",
+      "vendor_name",
+      "dept"
+     ]
+    },
+    {
+     "row": 180731,
+     "verdict": 1,
+     "reasons": [
+      "char_",
+      "vendor_name",
+      "sub_obj"
+     ]
+    }
+   ]
+  }
+ ],
+ "canary_log": [
+  {
+   "run": "philadelphia_t_full_ewc_s11",
+   "version": "philadelphia_t_full_ewc_s11_v1",
+   "experience": 1,
+   "timestamp": "2026-12-05T17:22:22",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.6375,
+    "canary_fpr": 0.01,
+    "threshold": 35.41761436462402,
+    "reference_recall": null,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": false,
+   "rollback_enabled": true,
+   "restored_version": null,
+   "monitoring": {
+    "gate": "first"
+   },
+   "canary_recall_after": 0.6375
+  },
+  {
+   "run": "philadelphia_t_full_ewc_s11",
+   "version": "philadelphia_t_full_ewc_s11_v2",
+   "experience": 2,
+   "timestamp": "2026-12-05T17:26:37",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.7625,
+    "canary_fpr": 0.01,
+    "threshold": 31.216595573425288,
+    "reference_recall": 0.6375,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": false,
+   "rollback_enabled": true,
+   "restored_version": null,
+   "monitoring": {
+    "gate": "stable"
+   },
+   "canary_recall_after": 0.7625
+  },
+  {
+   "run": "philadelphia_t_full_ewc_s11",
+   "version": "philadelphia_t_full_ewc_s11_v3",
+   "experience": 3,
+   "timestamp": "2026-12-05T17:30:28",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.9375,
+    "canary_fpr": 0.01,
+    "threshold": 27.669181499481198,
+    "reference_recall": 0.7625,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": false,
+   "rollback_enabled": true,
+   "restored_version": null,
+   "monitoring": {
+    "gate": "stable"
+   },
+   "canary_recall_after": 0.9375
+  },
+  {
+   "run": "philadelphia_t_full_ewc_s11",
+   "version": "philadelphia_t_full_ewc_s11_v4",
+   "experience": 4,
+   "timestamp": "2026-12-05T17:35:25",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.9625,
+    "canary_fpr": 0.01,
+    "threshold": 27.329902133941648,
+    "reference_recall": 0.9375,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": false,
+   "rollback_enabled": true,
+   "restored_version": null,
+   "monitoring": {
+    "gate": "stable"
+   },
+   "canary_recall_after": 0.9625
+  },
+  {
+   "run": "philadelphia_t_full_ewc_s11",
+   "version": "philadelphia_t_full_ewc_s11_v5",
+   "experience": 5,
+   "timestamp": "2026-12-05T17:40:19",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.975,
+    "canary_fpr": 0.01,
+    "threshold": 23.3753656387329,
+    "reference_recall": 0.9625,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": false,
+   "rollback_enabled": true,
+   "restored_version": null,
+   "monitoring": {
+    "gate": "stable"
+   },
+   "canary_recall_after": 0.975
+  },
+  {
+   "run": "philadelphia_t_full_ewc_s11",
+   "version": "philadelphia_t_full_ewc_s11_v6",
+   "experience": 6,
+   "timestamp": "2026-12-05T17:44:45",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.975,
+    "canary_fpr": 0.01,
+    "threshold": 22.377472763061487,
+    "reference_recall": 0.975,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": false,
+   "rollback_enabled": true,
+   "restored_version": null,
+   "monitoring": {
+    "gate": "stable"
+   },
+   "canary_recall_after": 0.975
+  },
+  {
+   "run": "philadelphia_t_full_ewc_s11",
+   "version": "philadelphia_t_full_ewc_s11_v7",
+   "experience": 7,
+   "timestamp": "2026-12-05T17:48:37",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.9625,
+    "canary_fpr": 0.01,
+    "threshold": 23.603514976501415,
+    "reference_recall": 0.975,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": false,
+   "rollback_enabled": true,
+   "restored_version": null,
+   "monitoring": {
+    "gate": "regime_change"
+   },
+   "canary_recall_after": 0.9625
+  },
+  {
+   "run": "philadelphia_t_full_ewc_s11",
+   "version": "philadelphia_t_full_ewc_s11_v8",
+   "experience": 8,
+   "timestamp": "2026-12-05T17:52:04",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.9625,
+    "canary_fpr": 0.01,
+    "threshold": 24.8236905097961,
+    "reference_recall": 0.9625,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": false,
+   "rollback_enabled": true,
+   "restored_version": null,
+   "monitoring": {
+    "gate": "anomaly"
+   },
+   "canary_recall_after": 0.9625
+  },
+  {
+   "run": "philadelphia_t_full_ewc_s11",
+   "version": "philadelphia_t_full_ewc_s11_v9",
+   "experience": 9,
+   "timestamp": "2026-12-05T17:55:33",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.9625,
+    "canary_fpr": 0.01,
+    "threshold": 24.392239513397207,
+    "reference_recall": 0.9625,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": false,
+   "rollback_enabled": true,
+   "restored_version": null,
+   "monitoring": {
+    "gate": "regime_change"
+   },
+   "canary_recall_after": 0.9625
+  },
+  {
+   "run": "philadelphia_t_full_ewc_s11",
+   "version": "philadelphia_t_full_ewc_s11_v10",
+   "experience": 10,
+   "timestamp": "2026-12-05T17:58:38",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.9625,
+    "canary_fpr": 0.01,
+    "threshold": 23.71045068740844,
+    "reference_recall": 0.9625,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": false,
+   "rollback_enabled": true,
+   "restored_version": null,
+   "monitoring": {
+    "gate": "regime_change"
+   },
+   "canary_recall_after": 0.9625
+  }
+ ],
+ "commit": "552f4bc+dirty",
+ "command": "run_pipeline.py --dataset philadelphia --seeds 11 --threads 3 --name t_full_ewc --out-dir D:\\SCHOOL\\Carleton university\\Machine Learning - COMP5116F\\Project Control tower\\results\\clean_test --variant full --set strategy.ewc=true --set data.seed_injection=true --set data.label_free_cap=true",
+ "overrides": [
+  "strategy.ewc=true",
+  "data.seed_injection=true",
+  "data.label_free_cap=true"
+ ]
+}

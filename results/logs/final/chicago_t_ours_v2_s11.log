@@ -1,0 +1,12 @@
+[chicago_t_ours_v2_s11] 134,763 records, 10 experiences, canary 500 good / 80 bad (unused known-fraud records), regime continual, replay random, ewc True, modules {'gate': True, 'feedback': True, 'rollback': True, 'calibrate': True}
+[chicago_t_ours_v2_s11] E1: n=8860 fraud=0 AUPRC=nan R@1%=nan gate=first trained=8860 canary=0.28 accepted (109s)
+[chicago_t_ours_v2_s11] E2: n=9390 fraud=0 AUPRC=nan R@1%=nan gate=stable trained=9390 canary=0.47 accepted (297s)
+[chicago_t_ours_v2_s11] E3: n=9350 fraud=0 AUPRC=nan R@1%=nan gate=stable trained=9350 canary=0.69 accepted (493s)
+[chicago_t_ours_v2_s11] E4: n=9260 fraud=0 AUPRC=nan R@1%=nan gate=stable trained=9260 canary=0.70 accepted (691s)
+[chicago_t_ours_v2_s11] E5: n=9040 fraud=20 AUPRC=0.142 R@1%=0.50 gate=stable trained=9040 canary=0.72 accepted (884s)
+[chicago_t_ours_v2_s11] E6: n=8452 fraud=20 AUPRC=0.337 R@1%=0.60 gate=stable trained=8452 canary=0.80 accepted (1069s)
+[chicago_t_ours_v2_s11] E7: n=6168 fraud=20 AUPRC=0.266 R@1%=0.60 gate=regime_change trained=6168 canary=0.81 accepted (1215s)
+[chicago_t_ours_v2_s11] E8: n=5034 fraud=20 AUPRC=0.612 R@1%=0.80 gate=regime_change trained=5034 canary=0.82 accepted (1337s)
+[chicago_t_ours_v2_s11] E9: n=4980 fraud=20 AUPRC=0.640 R@1%=0.75 gate=regime_change trained=4980 canary=0.82 accepted (1463s)
+[chicago_t_ours_v2_s11] E10: n=4361 fraud=20 AUPRC=0.610 R@1%=0.80 gate=regime_change trained=4361 canary=0.82 accepted (1578s)
+wrote D:\SCHOOL\Carleton university\Machine Learning - COMP5116F\Project Control tower\results\clean_test\chicago_t_ours_v2_s11.csv

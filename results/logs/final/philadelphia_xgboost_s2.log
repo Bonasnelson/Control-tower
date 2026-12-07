@@ -1,0 +1,12 @@
+[philadelphia_xgboost_s2] 180,884 records, 10 experiences, canary 500 good / 80 bad (unused known-fraud records), regime xgboost, replay random, ewc False, modules {'gate': False, 'feedback': False, 'rollback': False, 'calibrate': True}
+[philadelphia_xgboost_s2] E1: n=9150 fraud=0 AUPRC=nan R@1%=nan gate=- trained=0 canary=nan n/a (0s)
+[philadelphia_xgboost_s2] E2: n=9300 fraud=0 AUPRC=nan R@1%=nan gate=- trained=0 canary=nan n/a (0s)
+[philadelphia_xgboost_s2] E3: n=9260 fraud=0 AUPRC=nan R@1%=nan gate=- trained=0 canary=nan n/a (0s)
+[philadelphia_xgboost_s2] E4: n=9100 fraud=0 AUPRC=nan R@1%=nan gate=- trained=0 canary=nan n/a (0s)
+[philadelphia_xgboost_s2] E5: n=9070 fraud=20 AUPRC=0.002 R@1%=0.00 gate=- trained=0 canary=nan n/a (0s)
+[philadelphia_xgboost_s2] E6: n=8990 fraud=20 AUPRC=0.561 R@1%=0.60 gate=- trained=0 canary=nan n/a (1s)
+[philadelphia_xgboost_s2] E7: n=7617 fraud=20 AUPRC=0.744 R@1%=0.80 gate=- trained=0 canary=nan n/a (2s)
+[philadelphia_xgboost_s2] E8: n=6000 fraud=20 AUPRC=0.621 R@1%=0.65 gate=- trained=0 canary=nan n/a (4s)
+[philadelphia_xgboost_s2] E9: n=5870 fraud=20 AUPRC=0.723 R@1%=0.75 gate=- trained=0 canary=nan n/a (5s)
+[philadelphia_xgboost_s2] E10: n=4422 fraud=20 AUPRC=0.815 R@1%=0.80 gate=- trained=0 canary=nan n/a (7s)
+wrote D:\SCHOOL\Carleton university\Machine Learning - COMP5116F\Project Control tower\results\final\philadelphia_xgboost_s2.csv

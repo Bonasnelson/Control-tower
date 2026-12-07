@@ -1,0 +1,12 @@
+[philadelphia_t_chowliu_s13] 180,884 records, 10 experiences, canary 500 good / 80 bad (unused known-fraud records), regime chowliu, replay random, ewc False, modules {'gate': False, 'feedback': False, 'rollback': False, 'calibrate': True}
+[philadelphia_t_chowliu_s13] E1: n=9180 fraud=0 AUPRC=nan R@1%=nan gate=- trained=0 canary=nan n/a (0s)
+[philadelphia_t_chowliu_s13] E2: n=9580 fraud=0 AUPRC=nan R@1%=nan gate=- trained=0 canary=nan n/a (0s)
+[philadelphia_t_chowliu_s13] E3: n=9350 fraud=0 AUPRC=nan R@1%=nan gate=- trained=0 canary=nan n/a (0s)
+[philadelphia_t_chowliu_s13] E4: n=9290 fraud=0 AUPRC=nan R@1%=nan gate=- trained=0 canary=nan n/a (0s)
+[philadelphia_t_chowliu_s13] E5: n=9060 fraud=20 AUPRC=0.805 R@1%=0.85 gate=- trained=0 canary=nan n/a (0s)
+[philadelphia_t_chowliu_s13] E6: n=9000 fraud=20 AUPRC=0.608 R@1%=0.70 gate=- trained=0 canary=nan n/a (1s)
+[philadelphia_t_chowliu_s13] E7: n=7513 fraud=20 AUPRC=0.654 R@1%=0.75 gate=- trained=0 canary=nan n/a (1s)
+[philadelphia_t_chowliu_s13] E8: n=5990 fraud=20 AUPRC=0.810 R@1%=0.85 gate=- trained=0 canary=nan n/a (1s)
+[philadelphia_t_chowliu_s13] E9: n=5860 fraud=20 AUPRC=0.829 R@1%=0.80 gate=- trained=0 canary=nan n/a (1s)
+[philadelphia_t_chowliu_s13] E10: n=4457 fraud=20 AUPRC=0.775 R@1%=0.80 gate=- trained=0 canary=nan n/a (2s)
+wrote D:\SCHOOL\Carleton university\Machine Learning - COMP5116F\Project Control tower\results\clean_test\philadelphia_t_chowliu_s13.csv

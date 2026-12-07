@@ -1,0 +1,26 @@
+C:\Users\Alfre\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\joblib\externals\loky\backend\context.py:136: UserWarning: Could not find the number of physical cores for the following reason:
+[WinError 2] The system cannot find the file specified
+Returning the number of logical cores instead. You can silence this warning by setting LOKY_MAX_CPU_COUNT to the number of cores you want to use.
+  warnings.warn(
+  File "C:\Users\Alfre\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\joblib\externals\loky\backend\context.py", line 257, in _count_physical_cores
+    cpu_info = subprocess.run(
+               ^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 1538, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[philadelphia_full_s1] E2 (philadelphia_full_s1_v1): recon_error=nan field_surprisal=nan latent_distance=nan fused=nan isolation_forest=nan (10s)
+[philadelphia_full_s1] E3 (philadelphia_full_s1_v2): recon_error=nan field_surprisal=nan latent_distance=nan fused=nan isolation_forest=nan (12s)
+[philadelphia_full_s1] E4 (philadelphia_full_s1_v3): recon_error=nan field_surprisal=nan latent_distance=nan fused=nan isolation_forest=nan (12s)
+[philadelphia_full_s1] E5 (philadelphia_full_s1_v4): recon_error=0.313 field_surprisal=0.653 latent_distance=0.095 fused=0.554 isolation_forest=0.149 (12s)
+[philadelphia_full_s1] E6 (philadelphia_full_s1_v5): recon_error=0.460 field_surprisal=0.728 latent_distance=0.057 fused=0.474 isolation_forest=0.116 (13s)
+[philadelphia_full_s1] E7 (philadelphia_full_s1_v5): recon_error=0.370 field_surprisal=0.593 latent_distance=0.088 fused=0.481 isolation_forest=0.186 (11s)
+[philadelphia_full_s1] E8 (philadelphia_full_s1_v7): recon_error=0.161 field_surprisal=0.383 latent_distance=0.028 fused=0.320 isolation_forest=0.337 (10s)
+[philadelphia_full_s1] E9 (philadelphia_full_s1_v7): recon_error=0.348 field_surprisal=0.663 latent_distance=0.145 fused=0.445 isolation_forest=0.311 (11s)
+[philadelphia_full_s1] E10 (philadelphia_full_s1_v7): recon_error=0.310 field_surprisal=0.629 latent_distance=0.117 fused=0.496 isolation_forest=0.358 (10s)
+check: max |field_surprisal AUPRC - run raw_auprc| = 1.11e-16
+wrote D:\SCHOOL\Carleton university\Machine Learning - COMP5116F\Project Control tower\results\final\scoring_philadelphia_full_s1.csv

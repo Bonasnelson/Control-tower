@@ -1,0 +1,13 @@
+# Exact versions used for every run of the report (Python 3.12, CPU). Install with
+#   python -m pip install -r requirements-lock.txt
+# to reproduce the statistics of the tests digit for digit. requirements.txt gives the minimum versions.
+torch==2.6.0
+numpy==1.26.4
+pandas==2.2.2
+scikit-learn==1.4.2
+scipy==1.13.0
+xgboost==3.4.1
+matplotlib==3.8.4
+PyYAML==6.0.1
+requests==2.31.0
+pytest==9.2.0

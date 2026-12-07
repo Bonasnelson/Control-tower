@@ -1,0 +1,12 @@
+[elliptic_window_s4] 203,769 records, 10 experiences, canary 500 good / 84 bad (known-fraud records of E1 (held out)), regime window, replay random, ewc False, modules {'gate': False, 'feedback': False, 'rollback': False, 'calibrate': True}
+[elliptic_window_s4] E1: n=30957 fraud=0 AUPRC=nan R@1%=nan gate=- trained=30957 canary=0.02 accepted (179s)
+[elliptic_window_s4] E2: n=26556 fraud=440 AUPRC=0.055 R@1%=0.00 gate=- trained=57513 canary=0.01 accepted (616s)
+[elliptic_window_s4] E3: n=16532 fraud=628 AUPRC=0.126 R@1%=0.00 gate=- trained=74045 canary=0.00 accepted (1102s)
+[elliptic_window_s4] E4: n=16133 fraud=619 AUPRC=0.106 R@1%=0.00 gate=- trained=59221 canary=0.00 accepted (1505s)
+[elliptic_window_s4] E5: n=20502 fraud=566 AUPRC=0.059 R@1%=0.00 gate=- trained=53167 canary=0.00 accepted (1894s)
+[elliptic_window_s4] E6: n=12023 fraud=617 AUPRC=0.134 R@1%=0.00 gate=- trained=48658 canary=0.00 accepted (2193s)
+[elliptic_window_s4] E7: n=18485 fraud=690 AUPRC=0.092 R@1%=0.00 gate=- trained=51010 canary=0.00 accepted (2575s)
+[elliptic_window_s4] E8: n=19831 fraud=377 AUPRC=0.043 R@1%=0.00 gate=- trained=50339 canary=0.00 accepted (2954s)
+[elliptic_window_s4] E9: n=28118 fraud=408 AUPRC=0.033 R@1%=0.00 gate=- trained=66434 canary=0.00 accepted (3506s)
+[elliptic_window_s4] E10: n=14048 fraud=116 AUPRC=0.047 R@1%=0.00 gate=- trained=61997 canary=0.00 accepted (3944s)
+wrote D:\SCHOOL\Carleton university\Machine Learning - COMP5116F\Project Control tower\results\final\elliptic_window_s4.csv

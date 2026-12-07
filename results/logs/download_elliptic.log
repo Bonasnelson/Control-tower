@@ -1,0 +1,4 @@
+[get ] https://data.pyg.org/datasets/elliptic/elliptic_txs_features.csv.zip
+[get ] https://data.pyg.org/datasets/elliptic/elliptic_txs_classes.csv.zip
+[get ] https://data.pyg.org/datasets/elliptic/elliptic_txs_edgelist.csv.zip
+[done] 203,769 transactions, 49 time steps

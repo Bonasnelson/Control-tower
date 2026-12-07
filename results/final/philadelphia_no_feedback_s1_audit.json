@@ -1,0 +1,489 @@
+{
+ "run": "philadelphia_no_feedback_s1",
+ "dataset": "philadelphia",
+ "variant": "no_feedback",
+ "name": "no_feedback",
+ "regime": "continual",
+ "seed": 1,
+ "modules": {
+  "gate": true,
+  "feedback": false,
+  "rollback": true,
+  "calibrate": true
+ },
+ "info": {
+  "scenario": "linear_spread"
+ },
+ "buffer_mb": 0.1144,
+ "canary": {
+  "good": 500,
+  "bad": 80,
+  "bad_source": "unused known-fraud records"
+ },
+ "config": {
+  "pipeline": {
+   "gate": {
+    "alpha": 0.01,
+    "beta": 0.05,
+    "q": 0.99,
+    "n_mmd": 1000,
+    "n_perm": 200,
+    "chunk": 250,
+    "delta": 0.002,
+    "ref_size": 2000,
+    "confirm_max_fraud": 0.5
+   },
+   "feedback": {
+    "budget": 0.01,
+    "gamma": 0.5,
+    "eps_q": 0.01,
+    "k": 3,
+    "max_normals": 2000
+   },
+   "canary": {
+    "n_good": 500,
+    "max_bad": 100,
+    "q": 0.99,
+    "delta": 0.05,
+    "calibrate": true,
+    "enabled": true
+   },
+   "strategy": {
+    "replay_rule": "random",
+    "ewc": false
+   },
+   "evaluation": {
+    "equal_recall": 0.8,
+    "alert_budget": 0.01
+   }
+  },
+  "train": {
+   "d_embed": 16,
+   "hidden": [
+    256,
+    128
+   ],
+   "latent": 32,
+   "mask_ratio": 0.3,
+   "dropout": 0.1,
+   "lr": 0.001,
+   "weight_decay": 1e-05,
+   "batch_size": 256,
+   "epochs": 30,
+   "ewc_lambda": 10000.0,
+   "ewc_samples": 2048,
+   "buffer_size": 2000,
+   "buffer_rule": "random",
+   "buffer_candidates": 5000,
+   "buffer_filter_q": 0.05
+  }
+ },
+ "gate_reports": [
+  {
+   "experience": 1,
+   "decision": "first",
+   "confirmed": null,
+   "mmd2": NaN,
+   "p_value": NaN,
+   "adwin_cut": false,
+   "breadth": NaN,
+   "tau": NaN,
+   "n_new": 9110,
+   "n_excluded": 0,
+   "n_excluded_injected": 0,
+   "seconds": 0.0
+  },
+  {
+   "experience": 2,
+   "decision": "stable",
+   "confirmed": null,
+   "mmd2": 0.0001833474635680732,
+   "p_value": 0.3482587064676617,
+   "adwin_cut": false,
+   "breadth": 0.09046610169491526,
+   "tau": 20.643572673797607,
+   "n_new": 9440,
+   "n_excluded": 0,
+   "n_excluded_injected": 0,
+   "seconds": 1.36
+  },
+  {
+   "experience": 3,
+   "decision": "stable",
+   "confirmed": null,
+   "mmd2": 0.00013141611289246846,
+   "p_value": 0.3681592039800995,
+   "adwin_cut": false,
+   "breadth": 0.09617021276595744,
+   "tau": 16.779745655059813,
+   "n_new": 9400,
+   "n_excluded": 0,
+   "n_excluded_injected": 0,
+   "seconds": 1.28
+  },
+  {
+   "experience": 4,
+   "decision": "stable",
+   "confirmed": null,
+   "mmd2": 0.00023239154057019817,
+   "p_value": 0.23880597014925373,
+   "adwin_cut": false,
+   "breadth": 0.09244249726177436,
+   "tau": 14.367813053131103,
+   "n_new": 9130,
+   "n_excluded": 0,
+   "n_excluded_injected": 0,
+   "seconds": 1.2
+  },
+  {
+   "experience": 5,
+   "decision": "stable",
+   "confirmed": null,
+   "mmd2": 0.0007559270394497108,
+   "p_value": 0.04477611940298507,
+   "adwin_cut": false,
+   "breadth": 0.11298701298701298,
+   "tau": 12.789308900833129,
+   "n_new": 9240,
+   "n_excluded": 0,
+   "n_excluded_injected": 0,
+   "seconds": 1.16
+  },
+  {
+   "experience": 6,
+   "decision": "stable",
+   "confirmed": null,
+   "mmd2": -0.00010686012304528258,
+   "p_value": 0.5323383084577115,
+   "adwin_cut": false,
+   "breadth": 0.04466666666666667,
+   "tau": 20.03921127319336,
+   "n_new": 9000,
+   "n_excluded": 0,
+   "n_excluded_injected": 0,
+   "seconds": 1.22
+  },
+  {
+   "experience": 7,
+   "decision": "stable",
+   "confirmed": null,
+   "mmd2": 0.0004910992262986413,
+   "p_value": 0.14925373134328357,
+   "adwin_cut": false,
+   "breadth": 0.013601036269430052,
+   "tau": 28.071017894744873,
+   "n_new": 7720,
+   "n_excluded": 0,
+   "n_excluded_injected": 0,
+   "seconds": 1.25
+  },
+  {
+   "experience": 8,
+   "decision": "anomaly",
+   "confirmed": null,
+   "mmd2": 0.005809568705387735,
+   "p_value": 0.004975124378109453,
+   "adwin_cut": false,
+   "breadth": 0.0151414309484193,
+   "tau": 28.087005023956298,
+   "n_new": 6010,
+   "n_excluded": 91,
+   "n_excluded_injected": 17,
+   "seconds": 1.27
+  },
+  {
+   "experience": 9,
+   "decision": "anomaly",
+   "confirmed": null,
+   "mmd2": 0.004214962065279049,
+   "p_value": 0.004975124378109453,
+   "adwin_cut": false,
+   "breadth": 0.012897526501766784,
+   "tau": 28.071017894744873,
+   "n_new": 5660,
+   "n_excluded": 73,
+   "n_excluded_injected": 17,
+   "seconds": 1.34
+  },
+  {
+   "experience": 10,
+   "decision": "anomaly",
+   "confirmed": null,
+   "mmd2": 0.009479648898150006,
+   "p_value": 0.004975124378109453,
+   "adwin_cut": false,
+   "breadth": 0.01989505902929602,
+   "tau": 27.624001998901363,
+   "n_new": 4574,
+   "n_excluded": 91,
+   "n_excluded_injected": 17,
+   "seconds": 1.27
+  }
+ ],
+ "analyst_reviews": [],
+ "canary_log": [
+  {
+   "run": "philadelphia_no_feedback_s1",
+   "version": "philadelphia_no_feedback_s1_v1",
+   "experience": 1,
+   "timestamp": "2026-12-04T20:53:49",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.5625,
+    "canary_fpr": 0.01,
+    "threshold": 37.006923446655264,
+    "reference_recall": null,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": false,
+   "rollback_enabled": true,
+   "restored_version": null,
+   "monitoring": {
+    "gate": "first"
+   },
+   "canary_recall_after": 0.5625
+  },
+  {
+   "run": "philadelphia_no_feedback_s1",
+   "version": "philadelphia_no_feedback_s1_v2",
+   "experience": 2,
+   "timestamp": "2026-12-04T20:56:04",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.7125,
+    "canary_fpr": 0.01,
+    "threshold": 31.408728351593005,
+    "reference_recall": 0.5625,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": false,
+   "rollback_enabled": true,
+   "restored_version": null,
+   "monitoring": {
+    "gate": "stable"
+   },
+   "canary_recall_after": 0.7125
+  },
+  {
+   "run": "philadelphia_no_feedback_s1",
+   "version": "philadelphia_no_feedback_s1_v3",
+   "experience": 3,
+   "timestamp": "2026-12-04T20:57:51",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.7875,
+    "canary_fpr": 0.01,
+    "threshold": 28.340531215667717,
+    "reference_recall": 0.7125,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": false,
+   "rollback_enabled": true,
+   "restored_version": null,
+   "monitoring": {
+    "gate": "stable"
+   },
+   "canary_recall_after": 0.7875
+  },
+  {
+   "run": "philadelphia_no_feedback_s1",
+   "version": "philadelphia_no_feedback_s1_v4",
+   "experience": 4,
+   "timestamp": "2026-12-04T20:59:27",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.95,
+    "canary_fpr": 0.01,
+    "threshold": 25.61078464508056,
+    "reference_recall": 0.7875,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "accepted",
+   "degraded": false,
+   "rollback_enabled": true,
+   "restored_version": null,
+   "monitoring": {
+    "gate": "stable"
+   },
+   "canary_recall_after": 0.95
+  },
+  {
+   "run": "philadelphia_no_feedback_s1",
+   "version": "philadelphia_no_feedback_s1_v5",
+   "experience": 5,
+   "timestamp": "2026-12-04T21:01:05",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.7375,
+    "canary_fpr": 0.01,
+    "threshold": 28.881200580596918,
+    "reference_recall": 0.95,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "rolled_back",
+   "degraded": true,
+   "rollback_enabled": true,
+   "restored_version": "philadelphia_no_feedback_s1_v4",
+   "monitoring": {
+    "gate": "stable"
+   },
+   "canary_recall_after": 0.95
+  },
+  {
+   "run": "philadelphia_no_feedback_s1",
+   "version": "philadelphia_no_feedback_s1_v6",
+   "experience": 6,
+   "timestamp": "2026-12-04T21:02:49",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.825,
+    "canary_fpr": 0.01,
+    "threshold": 28.62719297409057,
+    "reference_recall": 0.95,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "rolled_back",
+   "degraded": true,
+   "rollback_enabled": true,
+   "restored_version": "philadelphia_no_feedback_s1_v4",
+   "monitoring": {
+    "gate": "stable"
+   },
+   "canary_recall_after": 0.95
+  },
+  {
+   "run": "philadelphia_no_feedback_s1",
+   "version": "philadelphia_no_feedback_s1_v7",
+   "experience": 7,
+   "timestamp": "2026-12-04T21:04:21",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.7875,
+    "canary_fpr": 0.01,
+    "threshold": 27.73384012222288,
+    "reference_recall": 0.95,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "rolled_back",
+   "degraded": true,
+   "rollback_enabled": true,
+   "restored_version": "philadelphia_no_feedback_s1_v4",
+   "monitoring": {
+    "gate": "stable"
+   },
+   "canary_recall_after": 0.95
+  },
+  {
+   "run": "philadelphia_no_feedback_s1",
+   "version": "philadelphia_no_feedback_s1_v8",
+   "experience": 8,
+   "timestamp": "2026-12-04T21:05:28",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.575,
+    "canary_fpr": 0.01,
+    "threshold": 32.86572338104248,
+    "reference_recall": 0.95,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "rolled_back",
+   "degraded": true,
+   "rollback_enabled": true,
+   "restored_version": "philadelphia_no_feedback_s1_v4",
+   "monitoring": {
+    "gate": "anomaly"
+   },
+   "canary_recall_after": 0.95
+  },
+  {
+   "run": "philadelphia_no_feedback_s1",
+   "version": "philadelphia_no_feedback_s1_v9",
+   "experience": 9,
+   "timestamp": "2026-12-04T21:06:41",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.675,
+    "canary_fpr": 0.01,
+    "threshold": 31.29844566345214,
+    "reference_recall": 0.95,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "rolled_back",
+   "degraded": true,
+   "rollback_enabled": true,
+   "restored_version": "philadelphia_no_feedback_s1_v4",
+   "monitoring": {
+    "gate": "anomaly"
+   },
+   "canary_recall_after": 0.95
+  },
+  {
+   "run": "philadelphia_no_feedback_s1",
+   "version": "philadelphia_no_feedback_s1_v10",
+   "experience": 10,
+   "timestamp": "2026-12-04T21:07:44",
+   "data": {
+    "canary_good": 500,
+    "canary_bad": 80
+   },
+   "validation": {
+    "canary_recall": 0.5625,
+    "canary_fpr": 0.01,
+    "threshold": 33.24000816345214,
+    "reference_recall": 0.95,
+    "delta": 0.05,
+    "calibrated_threshold": true
+   },
+   "decision": "rolled_back",
+   "degraded": true,
+   "rollback_enabled": true,
+   "restored_version": "philadelphia_no_feedback_s1_v4",
+   "monitoring": {
+    "gate": "anomaly"
+   },
+   "canary_recall_after": 0.95
+  }
+ ],
+ "commit": "9417916+dirty",
+ "command": "run_pipeline.py --dataset philadelphia --seeds 1 --threads 3 --name no_feedback --out-dir D:\\SCHOOL\\Carleton university\\Machine Learning - COMP5116F\\Project Control tower\\results\\final --variant no_feedback",
+ "overrides": []
+}

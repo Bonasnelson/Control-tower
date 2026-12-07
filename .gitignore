@@ -1,0 +1,49 @@
+# data (downloaded / generated; see scripts/download_data.py)
+data/raw/
+data/processed/
+data/elliptic/
+# outputs
+results/runs/
+*.pt
+mlruns/
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+# latex
+report/*.aux
+report/*.bbl
+report/*.blg
+report/*.log
+report/*.out
+report/*.toc
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz
+report/main.pdf
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# demo dashboard (app/web)
+app/web/node_modules/
+app/web/dist/
+app/web/*.tsbuildinfo
+# Playwright output
+test-results/
+playwright-report/
+playwright/.cache/
+COMP5116-ProjectReportInstruction.pdf
+ProjReportTemplate.zip
+research paper.pdf
+ProjReportTemplate/ProjReportTemplate/ReportTemplate.pdf
+ProjReportTemplate/__MACOSX/ProjReportTemplate/._ReportTemplate.pdf
+ProjReportTemplate/ProjReportTemplate/ReportTemplate.tex
+ProjReportTemplate/
+# per-experience scores of the pipeline runs (large; regenerate with scripts/run_pipeline.py)
+results/pipeline/scores/
+results/final/scores/

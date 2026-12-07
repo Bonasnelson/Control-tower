@@ -1,0 +1,12 @@
+[philadelphia_jel_s4] 180,884 records, 10 experiences, canary 500 good / 80 bad (unused known-fraud records), regime jel, replay random, ewc False, modules {'gate': False, 'feedback': False, 'rollback': False, 'calibrate': True}
+[philadelphia_jel_s4] E1: n=9050 fraud=0 AUPRC=nan R@1%=nan gate=- trained=9050 canary=0.68 accepted (77s)
+[philadelphia_jel_s4] E2: n=9460 fraud=0 AUPRC=nan R@1%=nan gate=- trained=18510 canary=0.65 accepted (261s)
+[philadelphia_jel_s4] E3: n=9310 fraud=0 AUPRC=nan R@1%=nan gate=- trained=27820 canary=0.80 accepted (523s)
+[philadelphia_jel_s4] E4: n=9000 fraud=0 AUPRC=nan R@1%=nan gate=- trained=36820 canary=0.89 accepted (888s)
+[philadelphia_jel_s4] E5: n=9080 fraud=20 AUPRC=0.630 R@1%=0.90 gate=- trained=45900 canary=0.99 accepted (1349s)
+[philadelphia_jel_s4] E6: n=8900 fraud=20 AUPRC=0.698 R@1%=0.95 gate=- trained=54800 canary=1.00 accepted (1847s)
+[philadelphia_jel_s4] E7: n=7640 fraud=20 AUPRC=0.825 R@1%=1.00 gate=- trained=62440 canary=1.00 accepted (2426s)
+[philadelphia_jel_s4] E8: n=5950 fraud=20 AUPRC=0.870 R@1%=1.00 gate=- trained=68390 canary=1.00 accepted (3045s)
+[philadelphia_jel_s4] E9: n=5770 fraud=20 AUPRC=0.796 R@1%=1.00 gate=- trained=74160 canary=1.00 accepted (3708s)
+[philadelphia_jel_s4] E10: n=4398 fraud=20 AUPRC=0.945 R@1%=1.00 gate=- trained=78558 canary=1.00 accepted (4410s)
+wrote D:\SCHOOL\Carleton university\Machine Learning - COMP5116F\Project Control tower\results\final\philadelphia_jel_s4.csv

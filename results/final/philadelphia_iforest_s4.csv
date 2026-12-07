@@ -1,0 +1,11 @@
+dataset,variant,name,regime,seed,experience,n,n_fraud,n_trained,train_seconds,canary_decision,seconds,raw_auprc,raw_recall_at_1pct,auprc,recall_at_1pct,alert_volume,n_alerts,false_alerts_budget
+philadelphia,off,iforest,iforest,4,1,9050,0,0,0.0,n/a,0.0,,,,,,,
+philadelphia,off,iforest,iforest,4,2,9460,0,0,0.0,n/a,0.8,,,,,,95.0,95.0
+philadelphia,off,iforest,iforest,4,3,9310,0,0,0.0,n/a,1.7,,,,,,94.0,94.0
+philadelphia,off,iforest,iforest,4,4,9000,0,0,0.0,n/a,2.7,,,,,,90.0,90.0
+philadelphia,off,iforest,iforest,4,5,9080,20,0,0.0,n/a,3.7,0.06609858591902341,0.45,0.06609858591902341,0.45,0.1998898678414097,91.0,82.0
+philadelphia,off,iforest,iforest,4,6,8900,20,0,0.0,n/a,4.9,0.14715208855775272,0.5,0.14715208855775272,0.5,0.07191011235955057,89.0,79.0
+philadelphia,off,iforest,iforest,4,7,7640,20,0,0.0,n/a,6.0,0.14139813145230223,0.45,0.14139813145230223,0.45,0.1912303664921466,77.0,68.0
+philadelphia,off,iforest,iforest,4,8,5950,20,0,0.0,n/a,7.1,0.10694494290641474,0.4,0.10694494290641474,0.4,0.13126050420168067,60.0,52.0
+philadelphia,off,iforest,iforest,4,9,5770,20,0,0.0,n/a,8.2,0.2160249779687515,0.35,0.2160249779687515,0.35,0.15181975736568457,58.0,51.0
+philadelphia,off,iforest,iforest,4,10,4398,20,0,0.0,n/a,9.2,0.2695222300064613,0.5,0.2695222300064613,0.5,0.09708958617553433,44.0,34.0

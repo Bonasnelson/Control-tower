@@ -1,0 +1,11 @@
+dataset,variant,name,regime,seed,experience,n,n_fraud,n_trained,train_seconds,canary_decision,seconds,xgb_labelled,raw_auprc,raw_recall_at_1pct,auprc,recall_at_1pct,alert_volume,n_alerts,false_alerts_budget
+chicago,off,xgboost,xgboost,1,1,8940,0,0,0.0,n/a,0.0,,,,,,,,
+chicago,off,xgboost,xgboost,1,2,9370,0,0,0.0,n/a,0.1,8940.0,,,,,,94.0,94.0
+chicago,off,xgboost,xgboost,1,3,9260,0,0,0.0,n/a,0.1,18310.0,,,,,,93.0,93.0
+chicago,off,xgboost,xgboost,1,4,9130,0,0,0.0,n/a,0.1,27570.0,,,,,,92.0,92.0
+chicago,off,xgboost,xgboost,1,5,9190,20,0,0.0,n/a,0.2,36700.0,0.002176278563656148,0.0,0.002176278563656148,0.0,0.9995647442872688,92.0,92.0
+chicago,off,xgboost,xgboost,1,6,8487,20,0,0.0,n/a,1.1,45890.0,0.6122625535408249,0.65,0.6122625535408249,0.65,0.24531636620714034,85.0,72.0
+chicago,off,xgboost,xgboost,1,7,6085,20,0,0.0,n/a,2.5,54377.0,0.8197275543090207,0.9,0.8197275543090207,0.9,0.003286770747740345,61.0,43.0
+chicago,off,xgboost,xgboost,1,8,5089,20,0,0.0,n/a,3.7,60462.0,0.8685237316172391,0.85,0.8685237316172391,0.85,0.003340538416191786,51.0,34.0
+chicago,off,xgboost,xgboost,1,9,4910,20,0,0.0,n/a,4.8,65551.0,0.9428779603732459,0.95,0.9428779603732459,0.95,0.003258655804480652,50.0,31.0
+chicago,off,xgboost,xgboost,1,10,4505,20,0,0.0,n/a,6.3,70461.0,0.7957237028229578,0.8,0.7957237028229578,0.8,0.005549389567147614,46.0,30.0
