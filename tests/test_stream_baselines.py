@@ -150,11 +150,16 @@ def test_queue_jobs_are_valid():
         if j.script == "run_pipeline.py":
             assert "--threads" in j.command(3) and str(j.out) in j.command(3)
     assert {j.group for j in jobs} == {"A1", "A2", "A3", "B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "C1", "T",
-                                       "TU", "T2", "T3", "PU"}
+                                       "TU", "T2", "T3", "PU", "T4"}
     # test-4 pilot (#77): P_U = the test-2 periodic arm plus the frozen [UNK] prior, on the opened seeds 20-27 only
     pu = [j for j in jobs if j.group == "PU"]
     assert len(pu) == 16 and {j.seed for j in pu} == set(range(20, 28)) and all(j.out == q.PILOT_OUT for j in pu)
     assert all(j.args == q.T2_ARMS["t2_periodic"] + q.UNK_CHOSEN + q.CLEAN_DATA for j in pu)
+    # small test 4 (#79): the five arms on fresh seeds 36-39 only, each identical to its test-2 / pilot arm
+    t4 = [j for j in jobs if j.group == "T4"]
+    assert len(t4) == 40 and {j.seed for j in t4} == set(range(36, 40)) and all(j.out == q.T4_OUT for j in t4)
+    assert not {j.seed for j in t4} & {j.seed for j in jobs if j.group != "T4"}
+    assert {j.name: j.args for j in t4 if j.name == "t4_periodic_unk"}["t4_periodic_unk"] ==         q.T2_ARMS["t2_periodic"] + q.UNK_CHOSEN + q.CLEAN_DATA
     # C1 (post-freeze, #59) is ``full`` plus EWC only: nothing else differs from the frozen system
     assert all(j.args == ["--variant", "full", "--set", "strategy.ewc=true"] for j in jobs if j.group == "C1")
     t = [j for j in jobs if j.group == "T"]  # clean test: 9 arms x 2 cities x 8 fresh seeds, own output dir
