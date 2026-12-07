@@ -44,9 +44,31 @@ for Fraud and Journal-Entry Risk Monitoring in Banks}
 
 % ---------------------------------------------------------------------
 \begin{abstract}
-\todo{At most 300 words; write in Week 5. Problem, gap (CL for audit
-anomaly detection without drift handling, explanations or safe updates),
-method (M1--M5), datasets, headline result vs.\ quarterly retraining.}
+Unsupervised anomaly detectors help auditors find suspicious payments, but the
+normal behaviour they learn drifts. Retraining on a fixed schedule reacts late
+and costs compute; continual learning updates the model on every new period,
+but it does not tell new normals from anomalies, explain its alerts or guard
+against harmful updates. We present Control Tower, a continual
+anomaly-detection system with five modules: a masked-feature detector whose
+per-field prediction errors give the score and the reason codes of each alert,
+a small replay memory, a drift gate, an analyst feedback loop, and canary tests
+that roll back harmful updates and log every model version. We evaluate it in
+predict-then-learn order on two city-payment datasets with injected global and
+local anomalies and on the Elliptic Bitcoin data, and we test every claim on
+fresh seeds with a pre-registered analysis. On its own, our system does not
+beat periodic retraining from scratch, and two planned improvements failed
+their test. The two detectors, however, miss different
+anomalies. Combining their rank $p$-values with Fisher's rule beats each of
+them in all 8 seeds of both cities. Adding an Isolation Forest and a continual
+model with a rare-value prior gives our final detector: AUPRC 0.92 and 0.90,
+against 0.75 and 0.69 for periodic retraining. To catch 80\% of the injected
+fraud it alerts 0.28\% and 0.33\% of the records instead of 0.48\% and 1.97\%,
+at 2.4 to 3.4 times the training cost. The Isolation Forest helps through
+global anomalies whose injection it matches, and the gain from the rare-value
+model is confirmed on Philadelphia only. On Elliptic no unsupervised method,
+ours included, ranks above chance. All city anomalies are synthetic, so these
+results do not yet show that the system detects real fraud. Code,
+configurations, pre-registrations and run logs are released.
 \end{abstract}
 
 % ---------------------------------------------------------------------
@@ -86,57 +108,61 @@ places a CL detector inside a monitoring loop. It processes a stream of
 experiences in predict-then-learn order: each new period is scored by the
 current model before the model may learn from it. Our hypothesis
 (Section~\ref{sec:approach}) is that gating what the model learns, learning
-from analyst verdicts and accepting an update only after a canary test give
-fewer alerts at equal fraud recall than scheduled retraining. We test it on
-two city-payment datasets with injected anomalies and on the Elliptic data.
-Our contributions are:
+from analyst verdicts and accepting an update only after a canary test give at
+least 20\% fewer alerts at equal fraud recall than scheduled retraining. We
+test it on two city-payment datasets with injected anomalies and on the
+Elliptic data. Our contributions are:
 \begin{itemize}
   \item \textbf{A masked-feature continual detector (M1, M2).} Each field has
   its own embedding, and the model predicts every field from the others. The
   per-field prediction error is the anomaly score and gives each alert its
-  reason codes. The model is updated by fine-tuning with a small replay
-  memory, optionally with EWC.
-  \item \textbf{A drift gate that separates new normals from anomalies (M3).}
-  A kernel two-sample test on the model's latent codes and an ADWIN detector
-  on the anomaly scores decide whether the data shifted. The share of records
-  above a score threshold then decides whether the shift is broad (a regime
-  change, to be learned after confirmation) or narrow (anomalies, kept out of
-  training and left as alerts).
-  \item \textbf{An analyst feedback loop (M4).} The top 1\% of each period's
-  records become alerts with reason codes. Records that the analyst confirms
-  as normal join the replay memory and lower the scores of similar records
-  later on.
-  \item \textbf{Canary governance (M5).} Every update is tested on a frozen set
-  of known-good and known-bad records with a calibrated threshold. An update
-  that loses canary recall is rolled back, and every decision is written to an
-  audit log organised along the E-23 model lifecycle.
-  \item \textbf{An operational evaluation.} We compare the system with
-  periodic and sliding-window retraining, the SEL and JEL regimes of
-  \citet{hemati2022continual}, fine-tuning, EWC and replay, Isolation Forest
-  and XGBoost on delayed labels, using the same stream, seeds and metrics.
-  Besides AUPRC we report the alert volume needed to reach 80\% recall, the
-  measure that matters to an audit team, and we ablate every module. Code,
-  configurations and run logs are released with the report.
+  reason codes. The model is updated by fine-tuning with a small replay memory
+  and EWC; an optional prior marks values never seen in training as rare.
+  \item \textbf{A drift monitor (M3).} A kernel two-sample test on the latent
+  codes and ADWIN on the scores detect shifts, and the share of high-scoring
+  records labels a shift as broad (a new normal) or narrow (anomalies, kept out
+  of training). In our streams it detects the department changes, but its
+  exclusion path is almost never used: its threshold is set on records the
+  model has already learned, so most new experiences look broad.
+  \item \textbf{Feedback and governance (M4, M5).} The top 1\% of each period
+  become alerts with reason codes; records the analyst confirms as normal join
+  the replay memory and lower the scores of similar records. Every update is
+  tested on a frozen canary set, rolled back if it loses recall, and logged
+  along the E-23 model lifecycle.
+  \item \textbf{A label-free combination of detectors.} Each detector's score
+  becomes a rank $p$-value within the period, and Fisher's rule combines them.
+  It joins our continual model, periodic retraining, an Isolation Forest and a
+  continual model with the rare-value prior.
+  \item \textbf{A pre-registered evaluation.} We compare against periodic and
+  sliding-window retraining, the SEL and JEL regimes of
+  \citet{hemati2022continual}, fine-tuning, EWC, replay, Isolation Forest and
+  XGBoost on delayed labels, report the alert volume needed to reach 80\%
+  recall next to AUPRC, and ablate every module. Every claim is tested in one
+  of three tests written down before their seeds were run, and every
+  unsupported hypothesis is reported. Code, configurations and run logs are
+  released.
 \end{itemize}
 Section~\ref{sec:related} reviews continual learning and anomaly detection for
 fraud and auditing. Section~\ref{sec:approach} states the hypothesis and
-describes the five modules. Section~\ref{sec:experiments} describes the
-datasets, baselines and protocol and reports the results and ablations, and
-Section~\ref{sec:conclusion} concludes.
+describes the modules. Section~\ref{sec:experiments} describes the datasets,
+baselines and protocol and reports the results, ablations and threats to
+validity, and Section~\ref{sec:conclusion} concludes.
 
-Our results do not support the hypothesis as stated. On both cities, retraining
-from scratch every three periods reaches 80\% recall with fewer alerts than our
-system (0.4\% against 1.1\% of the records on Philadelphia, 0.3\% against 0.9\%
-on Chicago), in every one of five seeds, although it trains about twice as long.
-The modules do improve the continual model they are built on, and the canary
-rollback is the most useful of them. The analyst feedback, however, lowers
-detection on Chicago, and the canary rolls back three to four of nine updates.
-Adding the EWC penalty to our system, a variant chosen after these results,
-closes most of the gap: it matches periodic retraining on Chicago (0.3\%) and
-comes close on Philadelphia (0.6\% against 0.4\%), at about three quarters of
-its training time. On Elliptic no unsupervised method, ours included, ranks
-above chance; a supervised model with delayed labels does. We report these
-negative results in full (Section~\ref{sec:results}).
+Our system alone does not support the hypothesis. In the development runs,
+retraining from scratch every three periods reached 80\% recall with fewer
+alerts, and the first pre-registered test rejected both improvements planned
+from them. The tests also showed that our continual model and periodic
+retraining miss different anomalies: ours finds more of the global ones,
+retraining more of the local ones. Their Fisher combination beats each of them
+in all 8 seeds of both cities, and with an Isolation Forest and the rare-value
+model added it catches 80\% of the injected fraud while alerting 0.28\% and
+0.33\% of the records, against 0.48\% and 1.97\% for periodic retraining, at 2.4
+to 3.4 times its training time. Two limits apply. The Isolation Forest helps
+through global anomalies whose injection it matches, and the gain from the
+rare-value model is confirmed on Philadelphia only. In the development runs
+the analyst feedback lowered detection on Chicago, and on Elliptic no
+unsupervised method ranks above chance. We report these negative results in
+full (Section~\ref{sec:results}).
 
 % ---------------------------------------------------------------------
 \section{Related Work}\label{sec:related}
@@ -1103,8 +1129,37 @@ Chicago      & none (fine-tuning) & $0.330{\pm}0.072$ & $0.47{\pm}0.12$ & -- & -
 
 % ---------------------------------------------------------------------
 \section{Conclusion}\label{sec:conclusion}
-% Budget: 0.5 page. Week 5.
-\todo{Findings, limits (no real bank labels), path to a shadow-mode pilot.}
+We built Control Tower, a continual anomaly detector for payment audits with a
+drift gate, analyst feedback and canary governance, and compared it with
+retraining from scratch in predict-then-learn order, testing every claim on
+fresh seeds under a pre-registered analysis. Three findings stand out. First,
+on our streams the continual system alone is no better than periodic
+retraining, and the improvements planned from the development runs failed on
+fresh seeds: results inspected many times during development were a poor
+guide. Second, continual and retrained models miss different anomalies, so a
+label-free Fisher combination of their rank $p$-values beats both, and beats a
+combination of two retrained models. With an Isolation Forest and a rare-value
+continual model added, it needs 41\% and 76\% fewer alerts than periodic
+retraining to catch 80\% of the injected fraud, at 2.4 to 3.4 times its
+training cost. Third, the governance modules make every update auditable and
+reversible, but their effect on detection is modest here: the gate's exclusion
+path is almost unused, the feedback re-rank hurts on Chicago, and the canary's
+value is an upper bound for fraud of known types.
+
+\emph{Limits.} All city fraud is injected by a generator whose properties some
+inputs of the final detector test directly, and the drift is a synthetic change
+of department mix. On Elliptic, the one dataset with real labels, no
+unsupervised method detects illicit activity. The results show how the methods
+rank on this benchmark, not that they detect real fraud, and the gain from the
+rare-value model is confirmed on one city only.
+
+\emph{Next step.} The way towards practice is a shadow-mode pilot: running the
+system next to an audit team's existing process on real records, without
+acting on its alerts, and comparing its alerts with the cases the team
+confirms. Such a pilot would provide the real labels this study lacks, and
+show whether the gains survive real fraud, whether a real analyst's verdicts
+help as a simulated one's do, and whether the gate's exclusion path matters
+when the drift is real.
 
 % ---------------------------------------------------------------------
 \bibliographystyle{abbrvnat}
