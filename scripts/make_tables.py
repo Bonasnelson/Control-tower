@@ -320,20 +320,21 @@ def build(run_dir: Path, report_dir: Path | None, tables_dir: Path, figures: boo
     # ablations (seeds 0-2, full as the reference on the same seeds)
     agg_a = aggregate(runs, ABL_SEEDS)
     abody_tex, abody_md = [], []
-    for number, title, items in ABLATIONS:
+    blocks = [("", "Reference", [("full", "our system, all modules")])] + list(ABLATIONS)
+    for number, title, items in blocks:
         for latex, body in ((True, abody_tex), (False, abody_md)):
             if body:
                 body.append(["MIDRULE"])
-            for i, (n, lab) in enumerate([("full", "reference: ours")] + items):
-                head = (rf"{number}. {title}" if i == 0 else "")
+            for i, (n, lab) in enumerate(items):
+                head = ((rf"{number}. {title}" if number else title) if i == 0 else "")
                 row = [head, lab]
                 for ds in DATASETS:
                     row += [cell(agg_a, ds, n, "auprc", latex), cell(agg_a, ds, n, "alert_volume", latex, 1, True)]
                 body.append(row)
     ah = ["Ablation", "Setting"] + ["AUPRC", r"AV@80\%"] * 3
     out["ablations"] = (latex_table(
-        "tab:ablations", "Ablations (seeds 0--2), AUPRC and alert volume at 80\\% recall (\\%), mean $\\pm$ std. Each "
-        "block repeats our system (\\emph{reference}) on the same seeds. Elliptic is run only for ablation 1; "
+        "tab:ablations", "Ablations (seeds 0--2), AUPRC and alert volume at 80\\% recall (\\%), mean $\\pm$ std. Every setting is compared with the "
+        "reference row (our system) on the same seeds. Elliptic is run only for ablation 1; "
         "``–'' marks settings that were not run. Ablation 2 (scoring function) is in \\texttt{results/tables/scoring.md}. "
         f"Source: {src}.", ah, ["", ""] + grp[1:], abody_tex, "ll" + "cc" * 3),
         md_table("Ablations (seeds 0-2): AUPRC and AV@80% (%)", ["Ablation", "Setting"] + [
