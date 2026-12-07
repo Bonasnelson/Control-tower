@@ -103,8 +103,9 @@ def run_seed(dataset: str, variant: str, seed: int, pcfg: dict, tcfg: dict, out_
     if regime != "continual" and (v["gate"] or v["feedback"] or v["rollback"]):
         raise ValueError("baseline regimes run with the modules off (use --variant off)")
     data, exps, labels, info = loaded if loaded is not None else load_dataset(dataset, pcfg, seed, root, elliptic_root)
-    set_seed(seed)
-    rng = np.random.default_rng(seed)
+    ms = seed + int(tcfg.get("model_seed_offset", 0))  # test 2 control: other model seed, same data and canary
+    set_seed(ms)
+    rng = np.random.default_rng(ms)
     ccfg = dict(pcfg["canary"]) | {"enabled": v["rollback"], "calibrate": v["calibrate"]}
     good, bad, exps, canary_source = build_canary(exps, labels, ccfg["n_good"], ccfg["max_bad"],
                                                   np.random.default_rng(seed))
@@ -190,7 +191,7 @@ def run_seed(dataset: str, variant: str, seed: int, pcfg: dict, tcfg: dict, out_
         if regime == "continual":
             row["final_train_loss"] = train_experience(model, data, keep, tcfg, rng, hooks, opt=opt)[-1]
         elif regime in FRESH and (win := retrain_window(regime, e)) is not None:
-            torch.manual_seed(seed * 1000 + e)
+            torch.manual_seed(ms * 1000 + e)
             model = build_model(pcfg["model"], data, tcfg)
             train_idx = np.concatenate([exps[k] for k in win])
             row["n_trained"] = int(len(train_idx))

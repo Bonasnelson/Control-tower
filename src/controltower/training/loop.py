@@ -41,7 +41,8 @@ def build_model(kind: str, data: TabularData, cfg: dict) -> torch.nn.Module:
     if kind == "masked":
         return MaskedFeatureModel(data.cardinalities, data.num.shape[1], d_embed=cfg["d_embed"],
                                   hidden=cfg["hidden"], latent=cfg["latent"],
-                                  mask_ratio=cfg["mask_ratio"], dropout=cfg["dropout"])
+                                  mask_ratio=cfg["mask_ratio"], dropout=cfg["dropout"],
+                                  unk_p=cfg.get("unk_p", 0.0), unk_k=cfg.get("unk_k", 0))
     raise ValueError(f"unknown model kind {kind!r}")
 
 
@@ -92,6 +93,8 @@ def train_experience(model, data: TabularData, idx: np.ndarray, cfg: dict, rng: 
     if opt is None:
         opt = torch.optim.Adam(model.parameters(), lr=cfg["lr"], weight_decay=cfg["weight_decay"])
     bs = cfg["batch_size"]
+    if hasattr(model, "observe"):  # [UNK] prior: count the new records' values (replayed ones were counted)
+        model.observe(tensors(data, idx, device)[0])
     losses, best, stale = [], np.inf, 0
     model.train()
     for _ in range(cfg["epochs"]):

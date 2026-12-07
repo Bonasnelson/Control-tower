@@ -113,6 +113,30 @@ CLEAN_ARMS = {
 }
 
 
+# Test 2 (docs/design/test2_prereg.md, changelog #63). TU: choose the [UNK] prior's two constants on exploratory
+# seed 0 only (rule: highest AUPRC averaged over both cities), with F as reference. T2: the confirmatory runs on
+# fresh seeds 20-27; fused arms are computed afterwards by scripts/test2_stats.py from the saved scores.
+TUNE_OUT = ROOT / "results" / "test2_tuning"
+UNK_GRID = {f"tu_unk_p{p}_k{k}": ["--variant", "full"] + EWC_ON + ["--set", f"train.unk_p={p}", "--set", f"train.unk_k={k}"]
+            for p in (0.02, 0.05) for k in (2, 5)} | {"tu_full_ewc": ["--variant", "full"] + EWC_ON}
+T2_OUT = ROOT / "results" / "clean_test2"
+T2_SEEDS = tuple(range(20, 28))
+UNK_CHOSEN = ["--set", "train.unk_p=0.05", "--set", "train.unk_k=5"]  # set from TU before T2 (changelog #63)
+T2_ARMS = {
+    "t2_periodic": ["--variant", "off", "--regime", "quarterly"],
+    "t2_periodic_b": ["--variant", "off", "--regime", "quarterly", "--set", "train.model_seed_offset=1000"],
+    "t2_full_ewc_unk": ["--variant", "full"] + EWC_ON + UNK_CHOSEN,
+    "t2_full_ewc": ["--variant", "full"] + EWC_ON,
+}
+
+# Test 3 (docs/design/test3_prereg.md, changelog #66): the test-2 arms P, F, U on fresh seeds 28-35; the
+# Isolation Forest input and the fused arms are computed afterwards by scripts/test3_stats.py.
+T3_OUT = ROOT / "results" / "clean_test3"
+T3_SEEDS = tuple(range(28, 36))
+T3_ARMS = {"t3_periodic": T2_ARMS["t2_periodic"], "t3_full_ewc_unk": T2_ARMS["t2_full_ewc_unk"],
+           "t3_full_ewc": T2_ARMS["t2_full_ewc"]}
+
+
 def build_jobs() -> list[Job]:
     jobs = []
     # main comparison: seed-major so every dataset gets complete seeds early
@@ -143,6 +167,17 @@ def build_jobs() -> list[Job]:
         for name, args in CLEAN_ARMS.items():
             for ds in CITIES:
                 jobs.append(Job("T", ds, name, seed, args + CLEAN_DATA, out=CLEAN_OUT))
+    for name, args in UNK_GRID.items():
+        for ds in CITIES:
+            jobs.append(Job("TU", ds, name, 0, args + CLEAN_DATA, out=TUNE_OUT))
+    for seed in T2_SEEDS:
+        for name, args in T2_ARMS.items():
+            for ds in CITIES:
+                jobs.append(Job("T2", ds, name, seed, args + CLEAN_DATA, out=T2_OUT))
+    for seed in T3_SEEDS:
+        for name, args in T3_ARMS.items():
+            for ds in CITIES:
+                jobs.append(Job("T3", ds, name, seed, args + CLEAN_DATA, out=T3_OUT))
     for name, args in POST_FREEZE.items():
         for seed in MAIN_SEEDS:
             for ds in ALL:
@@ -188,7 +223,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     LOGS.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
-    CLEAN_OUT.mkdir(parents=True, exist_ok=True)
+    for d in (CLEAN_OUT, TUNE_OUT, T2_OUT, T3_OUT):
+        d.mkdir(parents=True, exist_ok=True)
     qlog = (LOGS / "queue.log").open("a", encoding="utf-8")
 
     def event(msg: str) -> None:

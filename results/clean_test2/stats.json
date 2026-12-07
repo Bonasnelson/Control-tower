@@ -1,0 +1,1718 @@
+{
+ "tests": [
+  {
+   "city": "philadelphia",
+   "hypothesis": "H4",
+   "comparison": "FPF vs P",
+   "mean_diff": 0.06824745618128865,
+   "ci_low": 0.04929473311851383,
+   "ci_high": 0.08786016404605627,
+   "d_z": 2.3206255813959538,
+   "seeds_in_favour": 8,
+   "n": 8,
+   "p": 0.00390625,
+   "p_holm": 0.03125,
+   "supported": true
+  },
+  {
+   "city": "philadelphia",
+   "hypothesis": "H5",
+   "comparison": "FPF vs F",
+   "mean_diff": 0.09330308988403466,
+   "ci_low": 0.07607076628874396,
+   "ci_high": 0.1096457459680905,
+   "d_z": 3.5975750508994047,
+   "seeds_in_favour": 8,
+   "n": 8,
+   "p": 0.00390625,
+   "p_holm": 0.03125,
+   "supported": true
+  },
+  {
+   "city": "philadelphia",
+   "hypothesis": "H6",
+   "comparison": "FPF vs FPPb",
+   "mean_diff": 0.055741847405266706,
+   "ci_low": 0.04411632895869938,
+   "ci_high": 0.0688328628173089,
+   "d_z": 2.936266855257003,
+   "seeds_in_favour": 8,
+   "n": 8,
+   "p": 0.00390625,
+   "p_holm": 0.03125,
+   "supported": true
+  },
+  {
+   "city": "philadelphia",
+   "hypothesis": "H7",
+   "comparison": "U vs F",
+   "mean_diff": 0.010961224372871295,
+   "ci_low": -0.012273288644125503,
+   "ci_high": 0.03775312492484024,
+   "d_z": 0.2878948689051305,
+   "seeds_in_favour": 5,
+   "n": 8,
+   "p": 0.23046875,
+   "p_holm": 0.23046875,
+   "supported": false
+  },
+  {
+   "city": "chicago",
+   "hypothesis": "H4",
+   "comparison": "FPF vs P",
+   "mean_diff": 0.09417216029173957,
+   "ci_low": 0.07250602936589258,
+   "ci_high": 0.11630882295068487,
+   "d_z": 2.795558457892158,
+   "seeds_in_favour": 8,
+   "n": 8,
+   "p": 0.00390625,
+   "p_holm": 0.03125,
+   "supported": true
+  },
+  {
+   "city": "chicago",
+   "hypothesis": "H5",
+   "comparison": "FPF vs F",
+   "mean_diff": 0.10807497462350842,
+   "ci_low": 0.08731986033657091,
+   "ci_high": 0.12903772413291842,
+   "d_z": 3.305333525540645,
+   "seeds_in_favour": 8,
+   "n": 8,
+   "p": 0.00390625,
+   "p_holm": 0.03125,
+   "supported": true
+  },
+  {
+   "city": "chicago",
+   "hypothesis": "H6",
+   "comparison": "FPF vs FPPb",
+   "mean_diff": 0.08898992444565032,
+   "ci_low": 0.07280178779367032,
+   "ci_high": 0.10429846701040119,
+   "d_z": 3.6222009836103317,
+   "seeds_in_favour": 8,
+   "n": 8,
+   "p": 0.00390625,
+   "p_holm": 0.03125,
+   "supported": true
+  },
+  {
+   "city": "chicago",
+   "hypothesis": "H7",
+   "comparison": "U vs F",
+   "mean_diff": 0.05110090562278892,
+   "ci_low": 0.02323463566561106,
+   "ci_high": 0.08138095805045896,
+   "d_z": 1.1317801006209889,
+   "seeds_in_favour": 7,
+   "n": 8,
+   "p": 0.01171875,
+   "p_holm": 0.03125,
+   "supported": true
+  }
+ ],
+ "runs": [
+  {
+   "city": "philadelphia",
+   "seed": 20,
+   "arm": "P",
+   "auprc": 0.7319047694571309,
+   "alert_volume": 0.4972308509948333,
+   "ap_global": 0.5914693848218759,
+   "ap_local": 0.7016957687661315,
+   "train_min": 33.665
+  },
+  {
+   "city": "philadelphia",
+   "seed": 20,
+   "arm": "Pb",
+   "auprc": 0.7411670942418985,
+   "alert_volume": 0.4612901461600014,
+   "ap_global": 0.6000173084232182,
+   "ap_local": 0.7166210322940355,
+   "train_min": 33.50833333333333
+  },
+  {
+   "city": "philadelphia",
+   "seed": 20,
+   "arm": "F",
+   "auprc": 0.7708773149275103,
+   "alert_volume": 0.5059723500897112,
+   "ap_global": 0.7038854986130163,
+   "ap_local": 0.7134766687927362,
+   "train_min": 20.998333333333335
+  },
+  {
+   "city": "philadelphia",
+   "seed": 20,
+   "arm": "U",
+   "auprc": 0.7275485683021774,
+   "alert_volume": 0.4683099593782199,
+   "ap_global": 0.5890545471501786,
+   "ap_local": 0.7143427268555876,
+   "train_min": 26.430000000000003
+  },
+  {
+   "city": "philadelphia",
+   "seed": 20,
+   "arm": "FPF",
+   "auprc": 0.8506080208593326,
+   "alert_volume": 0.35016936083534095,
+   "ap_global": 0.7705847701751916,
+   "ap_local": 0.8200255712293986,
+   "train_min": 54.663333333333334
+  },
+  {
+   "city": "philadelphia",
+   "seed": 20,
+   "arm": "FPPb",
+   "auprc": 0.7570617825453819,
+   "alert_volume": 0.44799826387325775,
+   "ap_global": 0.6251522667535876,
+   "ap_local": 0.7236375847678579,
+   "train_min": 67.17333333333333
+  },
+  {
+   "city": "philadelphia",
+   "seed": 20,
+   "arm": "FPU",
+   "auprc": 0.8404566937786132,
+   "alert_volume": 0.3405605861319709,
+   "ap_global": 0.7295639863498709,
+   "ap_local": 0.8140981547629272,
+   "train_min": 60.095
+  },
+  {
+   "city": "philadelphia",
+   "seed": 20,
+   "arm": "MPF",
+   "auprc": 0.8262057804759175,
+   "alert_volume": 0.29291075826814067,
+   "ap_global": 0.746614610105266,
+   "ap_local": 0.7408679904901443,
+   "train_min": 54.663333333333334
+  },
+  {
+   "city": "philadelphia",
+   "seed": 20,
+   "arm": "MP",
+   "auprc": 0.8048010907960649,
+   "alert_volume": 0.3075001315560043,
+   "ap_global": 0.7074961282784509,
+   "ap_local": 0.7315219110287577,
+   "train_min": 33.665
+  },
+  {
+   "city": "philadelphia",
+   "seed": 20,
+   "arm": "MC",
+   "auprc": 0.7332742164100696,
+   "alert_volume": 0.33277728027467973,
+   "ap_global": 0.6816014780856112,
+   "ap_local": 0.5915536475545987,
+   "train_min": 0.0
+  },
+  {
+   "city": "philadelphia",
+   "seed": 21,
+   "arm": "P",
+   "auprc": 0.7632088682301271,
+   "alert_volume": 0.48182675698522703,
+   "ap_global": 0.6181269112815625,
+   "ap_local": 0.7419709519053933,
+   "train_min": 25.971666666666668
+  },
+  {
+   "city": "philadelphia",
+   "seed": 21,
+   "arm": "Pb",
+   "auprc": 0.7504662475322409,
+   "alert_volume": 0.4729082375804445,
+   "ap_global": 0.5967873008522475,
+   "ap_local": 0.7498515731270571,
+   "train_min": 25.96833333333333
+  },
+  {
+   "city": "philadelphia",
+   "seed": 21,
+   "arm": "F",
+   "auprc": 0.7208883055869828,
+   "alert_volume": 0.6724171096062067,
+   "ap_global": 0.6914508699070253,
+   "ap_local": 0.5963824540586321,
+   "train_min": 19.611666666666668
+  },
+  {
+   "city": "philadelphia",
+   "seed": 21,
+   "arm": "U",
+   "auprc": 0.7315998982533399,
+   "alert_volume": 0.5312106936203139,
+   "ap_global": 0.5629975381454113,
+   "ap_local": 0.7417615494033919,
+   "train_min": 19.978333333333335
+  },
+  {
+   "city": "philadelphia",
+   "seed": 21,
+   "arm": "FPF",
+   "auprc": 0.8341466321453833,
+   "alert_volume": 0.3779217513301764,
+   "ap_global": 0.7732528180354267,
+   "ap_local": 0.7683481096017468,
+   "train_min": 45.583333333333336
+  },
+  {
+   "city": "philadelphia",
+   "seed": 21,
+   "arm": "FPPb",
+   "auprc": 0.7847676387042329,
+   "alert_volume": 0.43437957302136865,
+   "ap_global": 0.6357299851948822,
+   "ap_local": 0.7814870307825018,
+   "train_min": 51.94
+  },
+  {
+   "city": "philadelphia",
+   "seed": 21,
+   "arm": "FPU",
+   "auprc": 0.8496455378540716,
+   "alert_volume": 0.3352273930324953,
+   "ap_global": 0.7274898845329049,
+   "ap_local": 0.8387054933989727,
+   "train_min": 45.95
+  },
+  {
+   "city": "philadelphia",
+   "seed": 21,
+   "arm": "MPF",
+   "auprc": 0.7996359392799904,
+   "alert_volume": 0.2917828201697184,
+   "ap_global": 0.6874435286935286,
+   "ap_local": 0.7145052650606004,
+   "train_min": 45.583333333333336
+  },
+  {
+   "city": "philadelphia",
+   "seed": 21,
+   "arm": "MP",
+   "auprc": 0.7814344868395787,
+   "alert_volume": 0.3027411692938994,
+   "ap_global": 0.6503863545239404,
+   "ap_local": 0.7036937844576076,
+   "train_min": 25.971666666666668
+  },
+  {
+   "city": "philadelphia",
+   "seed": 21,
+   "arm": "MC",
+   "auprc": 0.7532331097591207,
+   "alert_volume": 0.3128743707680679,
+   "ap_global": 0.654694479497111,
+   "ap_local": 0.6320702963319245,
+   "train_min": 0.0
+  },
+  {
+   "city": "philadelphia",
+   "seed": 22,
+   "arm": "P",
+   "auprc": 0.7934224875555916,
+   "alert_volume": 0.39604340764888674,
+   "ap_global": 0.5949444752785598,
+   "ap_local": 0.8341905160465607,
+   "train_min": 26.475
+  },
+  {
+   "city": "philadelphia",
+   "seed": 22,
+   "arm": "Pb",
+   "auprc": 0.7556474539002686,
+   "alert_volume": 0.5290971273660966,
+   "ap_global": 0.5278060893272022,
+   "ap_local": 0.8035683172249787,
+   "train_min": 26.36
+  },
+  {
+   "city": "philadelphia",
+   "seed": 22,
+   "arm": "F",
+   "auprc": 0.7796161867901272,
+   "alert_volume": 0.48936006167327445,
+   "ap_global": 0.7109281271745066,
+   "ap_local": 0.7171186834860374,
+   "train_min": 19.88
+  },
+  {
+   "city": "philadelphia",
+   "seed": 22,
+   "arm": "U",
+   "auprc": 0.7880267071338295,
+   "alert_volume": 0.5492253460350488,
+   "ap_global": 0.6394638669435758,
+   "ap_local": 0.7994379171247766,
+   "train_min": 20.113333333333333
+  },
+  {
+   "city": "philadelphia",
+   "seed": 22,
+   "arm": "FPF",
+   "auprc": 0.8476063040537237,
+   "alert_volume": 0.3123941108574166,
+   "ap_global": 0.7267338869388048,
+   "ap_local": 0.8249903832445535,
+   "train_min": 46.355000000000004
+  },
+  {
+   "city": "philadelphia",
+   "seed": 22,
+   "arm": "FPPb",
+   "auprc": 0.8008688967419918,
+   "alert_volume": 0.4238773154476399,
+   "ap_global": 0.6110990794032306,
+   "ap_local": 0.8464626118585511,
+   "train_min": 52.835
+  },
+  {
+   "city": "philadelphia",
+   "seed": 22,
+   "arm": "FPU",
+   "auprc": 0.8542025880898504,
+   "alert_volume": 0.31877558358878466,
+   "ap_global": 0.70839572162987,
+   "ap_local": 0.860033342306823,
+   "train_min": 46.58833333333334
+  },
+  {
+   "city": "philadelphia",
+   "seed": 22,
+   "arm": "MPF",
+   "auprc": 0.8247947384408935,
+   "alert_volume": 0.31140041638296545,
+   "ap_global": 0.7192577438900969,
+   "ap_local": 0.7686000445734669,
+   "train_min": 46.355000000000004
+  },
+  {
+   "city": "philadelphia",
+   "seed": 22,
+   "arm": "MP",
+   "auprc": 0.8220020998069851,
+   "alert_volume": 0.3157191595103063,
+   "ap_global": 0.7127230741824396,
+   "ap_local": 0.7696978285692756,
+   "train_min": 26.475
+  },
+  {
+   "city": "philadelphia",
+   "seed": 22,
+   "arm": "MC",
+   "auprc": 0.7713574905857669,
+   "alert_volume": 0.32753762991905955,
+   "ap_global": 0.7121446264972073,
+   "ap_local": 0.6628628000624078,
+   "train_min": 0.0
+  },
+  {
+   "city": "philadelphia",
+   "seed": 23,
+   "arm": "P",
+   "auprc": 0.8071313084259968,
+   "alert_volume": 0.40745808399669753,
+   "ap_global": 0.6664724846964352,
+   "ap_local": 0.8106220527099447,
+   "train_min": 26.09
+  },
+  {
+   "city": "philadelphia",
+   "seed": 23,
+   "arm": "Pb",
+   "auprc": 0.7532549228184185,
+   "alert_volume": 0.5099759947992808,
+   "ap_global": 0.5998220167425387,
+   "ap_local": 0.7567648756379407,
+   "train_min": 26.186666666666664
+  },
+  {
+   "city": "philadelphia",
+   "seed": 23,
+   "arm": "F",
+   "auprc": 0.7425965436913972,
+   "alert_volume": 0.8458807249067636,
+   "ap_global": 0.6914803411693374,
+   "ap_local": 0.6983322636599048,
+   "train_min": 20.261666666666663
+  },
+  {
+   "city": "philadelphia",
+   "seed": 23,
+   "arm": "U",
+   "auprc": 0.7877505929558452,
+   "alert_volume": 0.5657904155702878,
+   "ap_global": 0.6833733962459081,
+   "ap_local": 0.7791768426164319,
+   "train_min": 20.705
+  },
+  {
+   "city": "philadelphia",
+   "seed": 23,
+   "arm": "FPF",
+   "auprc": 0.8518627307840382,
+   "alert_volume": 0.3650954921009418,
+   "ap_global": 0.7938764456954607,
+   "ap_local": 0.8085167986640264,
+   "train_min": 46.35166666666666
+  },
+  {
+   "city": "philadelphia",
+   "seed": 23,
+   "arm": "FPPb",
+   "auprc": 0.7992658525162167,
+   "alert_volume": 0.46061764985301695,
+   "ap_global": 0.6602671558546857,
+   "ap_local": 0.8025349380802349,
+   "train_min": 52.276666666666664
+  },
+  {
+   "city": "philadelphia",
+   "seed": 23,
+   "arm": "FPU",
+   "auprc": 0.8735569000180861,
+   "alert_volume": 0.2999377523013093,
+   "ap_global": 0.7846121177297647,
+   "ap_local": 0.8521228798445416,
+   "train_min": 46.795
+  },
+  {
+   "city": "philadelphia",
+   "seed": 23,
+   "arm": "MPF",
+   "auprc": 0.7783907900501724,
+   "alert_volume": 0.32775251521502824,
+   "ap_global": 0.6643576997621116,
+   "ap_local": 0.6769442817007514,
+   "train_min": 46.35166666666666
+  },
+  {
+   "city": "philadelphia",
+   "seed": 23,
+   "arm": "MP",
+   "auprc": 0.7787406991409457,
+   "alert_volume": 0.3292898031406868,
+   "ap_global": 0.6538312999206962,
+   "ap_local": 0.6916368189261496,
+   "train_min": 26.09
+  },
+  {
+   "city": "philadelphia",
+   "seed": 23,
+   "arm": "MC",
+   "auprc": 0.724662876038119,
+   "alert_volume": 0.3492012345694922,
+   "ap_global": 0.6549189041713551,
+   "ap_local": 0.5866890205267069,
+   "train_min": 0.0
+  },
+  {
+   "city": "philadelphia",
+   "seed": 24,
+   "arm": "P",
+   "auprc": 0.7487169311682574,
+   "alert_volume": 0.4611806115040935,
+   "ap_global": 0.5292553379794825,
+   "ap_local": 0.8078413536225457,
+   "train_min": 25.275
+  },
+  {
+   "city": "philadelphia",
+   "seed": 24,
+   "arm": "Pb",
+   "auprc": 0.7303220357564794,
+   "alert_volume": 0.48861265629170175,
+   "ap_global": 0.5114656362496507,
+   "ap_local": 0.7754502617486447,
+   "train_min": 25.31
+  },
+  {
+   "city": "philadelphia",
+   "seed": 24,
+   "arm": "F",
+   "auprc": 0.7676238336013087,
+   "alert_volume": 0.46478394767200576,
+   "ap_global": 0.6949234776103538,
+   "ap_local": 0.7132892829370164,
+   "train_min": 18.886666666666667
+  },
+  {
+   "city": "philadelphia",
+   "seed": 24,
+   "arm": "U",
+   "auprc": 0.7677808230745091,
+   "alert_volume": 0.4164231951573622,
+   "ap_global": 0.6654174398769702,
+   "ap_local": 0.7496992280683791,
+   "train_min": 19.328333333333333
+  },
+  {
+   "city": "philadelphia",
+   "seed": 24,
+   "arm": "FPF",
+   "auprc": 0.8207934880389534,
+   "alert_volume": 0.34893605256422194,
+   "ap_global": 0.6790090749983232,
+   "ap_local": 0.815653594887994,
+   "train_min": 44.16166666666666
+  },
+  {
+   "city": "philadelphia",
+   "seed": 24,
+   "arm": "FPPb",
+   "auprc": 0.7595907036624127,
+   "alert_volume": 0.4385254954928974,
+   "ap_global": 0.5466094472413815,
+   "ap_local": 0.8082411099921006,
+   "train_min": 50.584999999999994
+  },
+  {
+   "city": "philadelphia",
+   "seed": 24,
+   "arm": "FPU",
+   "auprc": 0.8398308549122272,
+   "alert_volume": 0.3320941617174014,
+   "ap_global": 0.6923298938493713,
+   "ap_local": 0.8526482440681481,
+   "train_min": 44.60333333333333
+  },
+  {
+   "city": "philadelphia",
+   "seed": 24,
+   "arm": "MPF",
+   "auprc": 0.8265400802827668,
+   "alert_volume": 0.30091153944505805,
+   "ap_global": 0.7360507911707602,
+   "ap_local": 0.7497063835729111,
+   "train_min": 44.16166666666666
+  },
+  {
+   "city": "philadelphia",
+   "seed": 24,
+   "arm": "MP",
+   "auprc": 0.8304860881311437,
+   "alert_volume": 0.30011069511762417,
+   "ap_global": 0.7261562080958632,
+   "ap_local": 0.7710405031044595,
+   "train_min": 25.275
+  },
+  {
+   "city": "philadelphia",
+   "seed": 24,
+   "arm": "MC",
+   "auprc": 0.7787818883205238,
+   "alert_volume": 0.6023337040246716,
+   "ap_global": 0.7256769156769156,
+   "ap_local": 0.6584694735018245,
+   "train_min": 0.0
+  },
+  {
+   "city": "philadelphia",
+   "seed": 25,
+   "arm": "P",
+   "auprc": 0.7631162575241136,
+   "alert_volume": 0.4308752931586178,
+   "ap_global": 0.580226058529859,
+   "ap_local": 0.7902023348233476,
+   "train_min": 25.903333333333332
+  },
+  {
+   "city": "philadelphia",
+   "seed": 25,
+   "arm": "Pb",
+   "auprc": 0.7100913609648286,
+   "alert_volume": 0.5790239855517769,
+   "ap_global": 0.4889499197022708,
+   "ap_local": 0.759764059956478,
+   "train_min": 25.926666666666666
+  },
+  {
+   "city": "philadelphia",
+   "seed": 25,
+   "arm": "F",
+   "auprc": 0.6533391761255505,
+   "alert_volume": 0.6764740804784743,
+   "ap_global": 0.5455505160641674,
+   "ap_local": 0.584151924368963,
+   "train_min": 19.548333333333332
+  },
+  {
+   "city": "philadelphia",
+   "seed": 25,
+   "arm": "U",
+   "auprc": 0.7356278773377899,
+   "alert_volume": 0.720343524852035,
+   "ap_global": 0.607726495775688,
+   "ap_local": 0.706434413701718,
+   "train_min": 19.685000000000002
+  },
+  {
+   "city": "philadelphia",
+   "seed": 25,
+   "arm": "FPF",
+   "auprc": 0.7847369819884179,
+   "alert_volume": 0.3584661718855935,
+   "ap_global": 0.6283867332968092,
+   "ap_local": 0.7757099027696498,
+   "train_min": 45.45166666666667
+  },
+  {
+   "city": "philadelphia",
+   "seed": 25,
+   "arm": "FPPb",
+   "auprc": 0.758431366950882,
+   "alert_volume": 0.494278495812504,
+   "ap_global": 0.5645689138407307,
+   "ap_local": 0.8082860852489717,
+   "train_min": 51.83
+  },
+  {
+   "city": "philadelphia",
+   "seed": 25,
+   "arm": "FPU",
+   "auprc": 0.8363837917415079,
+   "alert_volume": 0.33679042920861163,
+   "ap_global": 0.7164028947220663,
+   "ap_local": 0.8300793513264341,
+   "train_min": 45.58833333333334
+  },
+  {
+   "city": "philadelphia",
+   "seed": 25,
+   "arm": "MPF",
+   "auprc": 0.7527809988932676,
+   "alert_volume": 0.3240793621028765,
+   "ap_global": 0.6030403307705939,
+   "ap_local": 0.6603715206544211,
+   "train_min": 45.45166666666667
+  },
+  {
+   "city": "philadelphia",
+   "seed": 25,
+   "arm": "MP",
+   "auprc": 0.75631797060016,
+   "alert_volume": 0.31747622238766254,
+   "ap_global": 0.5997011381434756,
+   "ap_local": 0.6778055010642726,
+   "train_min": 25.903333333333332
+  },
+  {
+   "city": "philadelphia",
+   "seed": 25,
+   "arm": "MC",
+   "auprc": 0.6960847221102934,
+   "alert_volume": 0.32025638794819056,
+   "ap_global": 0.5941967944909121,
+   "ap_local": 0.5520851902118373,
+   "train_min": 0.0
+  },
+  {
+   "city": "philadelphia",
+   "seed": 26,
+   "arm": "P",
+   "auprc": 0.7114967536248157,
+   "alert_volume": 0.5517523936171482,
+   "ap_global": 0.5374819977568399,
+   "ap_local": 0.7084477616127515,
+   "train_min": 26.09666666666667
+  },
+  {
+   "city": "philadelphia",
+   "seed": 26,
+   "arm": "Pb",
+   "auprc": 0.7053741613386587,
+   "alert_volume": 0.5842206578646617,
+   "ap_global": 0.46087986464022607,
+   "ap_local": 0.7442542606437463,
+   "train_min": 26.398333333333333
+  },
+  {
+   "city": "philadelphia",
+   "seed": 26,
+   "arm": "F",
+   "auprc": 0.6984948310208812,
+   "alert_volume": 0.6564632231424711,
+   "ap_global": 0.5817083814641313,
+   "ap_local": 0.6474403195125783,
+   "train_min": 19.49
+  },
+  {
+   "city": "philadelphia",
+   "seed": 26,
+   "arm": "U",
+   "auprc": 0.6831618246528568,
+   "alert_volume": 0.7588112088222596,
+   "ap_global": 0.6146160671264663,
+   "ap_local": 0.6208284022615155,
+   "train_min": 19.961666666666666
+  },
+  {
+   "city": "philadelphia",
+   "seed": 26,
+   "arm": "FPF",
+   "auprc": 0.8031311590619438,
+   "alert_volume": 0.3648746979140049,
+   "ap_global": 0.6780470986940285,
+   "ap_local": 0.7711145156031337,
+   "train_min": 45.58666666666667
+  },
+  {
+   "city": "philadelphia",
+   "seed": 26,
+   "arm": "FPPb",
+   "auprc": 0.7398124846408121,
+   "alert_volume": 0.4991194694252999,
+   "ap_global": 0.539941783373874,
+   "ap_local": 0.7690737662687074,
+   "train_min": 52.495000000000005
+  },
+  {
+   "city": "philadelphia",
+   "seed": 26,
+   "arm": "FPU",
+   "auprc": 0.7950873483942776,
+   "alert_volume": 0.4010527507328212,
+   "ap_global": 0.7020491576148844,
+   "ap_local": 0.7562784250742536,
+   "train_min": 46.05833333333334
+  },
+  {
+   "city": "philadelphia",
+   "seed": 26,
+   "arm": "MPF",
+   "auprc": 0.8215544863370824,
+   "alert_volume": 0.309401591920045,
+   "ap_global": 0.7205766276207451,
+   "ap_local": 0.7699163277470135,
+   "train_min": 45.58666666666667
+  },
+  {
+   "city": "philadelphia",
+   "seed": 26,
+   "arm": "MP",
+   "auprc": 0.808897690908423,
+   "alert_volume": 0.3314319063436868,
+   "ap_global": 0.6833938122993851,
+   "ap_local": 0.7595088083009195,
+   "train_min": 26.09666666666667
+  },
+  {
+   "city": "philadelphia",
+   "seed": 26,
+   "arm": "MC",
+   "auprc": 0.7651757918114134,
+   "alert_volume": 0.32107988223775163,
+   "ap_global": 0.6789482032129092,
+   "ap_local": 0.6791023119234117,
+   "train_min": 0.0
+  },
+  {
+   "city": "philadelphia",
+   "seed": 27,
+   "arm": "P",
+   "auprc": 0.8012028240426146,
+   "alert_volume": 0.4465446242875551,
+   "ap_global": 0.6141883120125519,
+   "ap_local": 0.8513634268819902,
+   "train_min": 25.50333333333333
+  },
+  {
+   "city": "philadelphia",
+   "seed": 27,
+   "arm": "Pb",
+   "auprc": 0.8133646775612872,
+   "alert_volume": 0.4687498342476284,
+   "ap_global": 0.6355711571214009,
+   "ap_local": 0.8674038665291786,
+   "train_min": 25.881666666666668
+  },
+  {
+   "city": "philadelphia",
+   "seed": 27,
+   "arm": "F",
+   "auprc": 0.7863189386629218,
+   "alert_volume": 0.5343092162060417,
+   "ap_global": 0.634839940100303,
+   "ap_local": 0.8102537232628686,
+   "train_min": 19.761666666666663
+  },
+  {
+   "city": "philadelphia",
+   "seed": 27,
+   "arm": "U",
+   "auprc": 0.7859486336793022,
+   "alert_volume": 0.5816723829107658,
+   "ap_global": 0.6417004346881227,
+   "ap_local": 0.799234338024581,
+   "train_min": 20.898333333333333
+  },
+  {
+   "city": "philadelphia",
+   "seed": 27,
+   "arm": "FPF",
+   "auprc": 0.873294532547164,
+   "alert_volume": 0.3173573091627737,
+   "ap_global": 0.7408502098614482,
+   "ap_local": 0.8876905415336506,
+   "train_min": 45.26499999999999
+  },
+  {
+   "city": "philadelphia",
+   "seed": 27,
+   "arm": "FPPb",
+   "auprc": 0.8204463444748932,
+   "alert_volume": 0.43111824446866903,
+   "ap_global": 0.6485704907541878,
+   "ap_local": 0.8661325329085438,
+   "train_min": 51.385
+  },
+  {
+   "city": "philadelphia",
+   "seed": 27,
+   "arm": "FPU",
+   "auprc": 0.8563322570901452,
+   "alert_volume": 0.3376160922913201,
+   "ap_global": 0.711529873754685,
+   "ap_local": 0.874792104445394,
+   "train_min": 46.401666666666664
+  },
+  {
+   "city": "philadelphia",
+   "seed": 27,
+   "arm": "MPF",
+   "auprc": 0.8633543728488201,
+   "alert_volume": 0.289777741832489,
+   "ap_global": 0.7779010926437397,
+   "ap_local": 0.8116026064044443,
+   "train_min": 45.26499999999999
+  },
+  {
+   "city": "philadelphia",
+   "seed": 27,
+   "arm": "MP",
+   "auprc": 0.8599534733120265,
+   "alert_volume": 0.2857602913287459,
+   "ap_global": 0.7743022675439555,
+   "ap_local": 0.8125837773133626,
+   "train_min": 25.50333333333333
+  },
+  {
+   "city": "philadelphia",
+   "seed": 27,
+   "arm": "MC",
+   "auprc": 0.792290988689811,
+   "alert_volume": 0.33710997494375566,
+   "ap_global": 0.7503913823534566,
+   "ap_local": 0.6782450898019566,
+   "train_min": 0.0
+  },
+  {
+   "city": "chicago",
+   "seed": 20,
+   "arm": "P",
+   "auprc": 0.6575164907080229,
+   "alert_volume": 1.5979506099496146,
+   "ap_global": 0.43966237846438877,
+   "ap_local": 0.7634750768901183,
+   "train_min": 23.523333333333333
+  },
+  {
+   "city": "chicago",
+   "seed": 20,
+   "arm": "Pb",
+   "auprc": 0.6848060111587202,
+   "alert_volume": 2.3732393436600905,
+   "ap_global": 0.5342703062816221,
+   "ap_local": 0.767061967896468,
+   "train_min": 23.69
+  },
+  {
+   "city": "chicago",
+   "seed": 20,
+   "arm": "F",
+   "auprc": 0.5909850326082097,
+   "alert_volume": 1.4993392664007459,
+   "ap_global": 0.3761340393291733,
+   "ap_local": 0.6287601755204965,
+   "train_min": 17.02
+  },
+  {
+   "city": "chicago",
+   "seed": 20,
+   "arm": "U",
+   "auprc": 0.6552166181232083,
+   "alert_volume": 0.9812419173762681,
+   "ap_global": 0.46450553586419585,
+   "ap_local": 0.7163400296919441,
+   "train_min": 22.1
+  },
+  {
+   "city": "chicago",
+   "seed": 20,
+   "arm": "FPF",
+   "auprc": 0.7381113193526971,
+   "alert_volume": 0.545214996239132,
+   "ap_global": 0.5369900395770194,
+   "ap_local": 0.8054792810993442,
+   "train_min": 40.54333333333334
+  },
+  {
+   "city": "chicago",
+   "seed": 20,
+   "arm": "FPPb",
+   "auprc": 0.6884577363314474,
+   "alert_volume": 1.4085626528152044,
+   "ap_global": 0.5245209512001587,
+   "ap_local": 0.778605883787741,
+   "train_min": 47.21333333333334
+  },
+  {
+   "city": "chicago",
+   "seed": 20,
+   "arm": "FPU",
+   "auprc": 0.7666819656189451,
+   "alert_volume": 0.4902682946382946,
+   "ap_global": 0.5703086760958755,
+   "ap_local": 0.8522599953238785,
+   "train_min": 45.623333333333335
+  },
+  {
+   "city": "chicago",
+   "seed": 20,
+   "arm": "MPF",
+   "auprc": 0.8983605482468172,
+   "alert_volume": 0.31635713732329523,
+   "ap_global": 0.8516467866064641,
+   "ap_local": 0.8501475839922131,
+   "train_min": 40.54333333333334
+  },
+  {
+   "city": "chicago",
+   "seed": 20,
+   "arm": "MP",
+   "auprc": 0.9067866320822823,
+   "alert_volume": 0.3065424533146118,
+   "ap_global": 0.8825592231842232,
+   "ap_local": 0.8563913937985209,
+   "train_min": 23.523333333333333
+  },
+  {
+   "city": "chicago",
+   "seed": 20,
+   "arm": "MC",
+   "auprc": 0.8776148124573195,
+   "alert_volume": 0.30726666461960445,
+   "ap_global": 0.8810827843180785,
+   "ap_local": 0.7972844259390879,
+   "train_min": 0.0
+  },
+  {
+   "city": "chicago",
+   "seed": 21,
+   "arm": "P",
+   "auprc": 0.7488747161966981,
+   "alert_volume": 1.4428168196827926,
+   "ap_global": 0.5131965715370109,
+   "ap_local": 0.8950360017946847,
+   "train_min": 20.45333333333333
+  },
+  {
+   "city": "chicago",
+   "seed": 21,
+   "arm": "Pb",
+   "auprc": 0.7095055707277574,
+   "alert_volume": 1.9706334102177132,
+   "ap_global": 0.4254951194718955,
+   "ap_local": 0.9004105749485006,
+   "train_min": 20.421666666666667
+  },
+  {
+   "city": "chicago",
+   "seed": 21,
+   "arm": "F",
+   "auprc": 0.7276992368488032,
+   "alert_volume": 0.9660972320974545,
+   "ap_global": 0.5295448918888025,
+   "ap_local": 0.8204046205980129,
+   "train_min": 15.123333333333333
+  },
+  {
+   "city": "chicago",
+   "seed": 21,
+   "arm": "U",
+   "auprc": 0.8343498324750339,
+   "alert_volume": 0.38222256354879985,
+   "ap_global": 0.7379412668892703,
+   "ap_local": 0.8370418455544312,
+   "train_min": 15.738333333333335
+  },
+  {
+   "city": "chicago",
+   "seed": 21,
+   "arm": "FPF",
+   "auprc": 0.8070374734113601,
+   "alert_volume": 0.7202813973913095,
+   "ap_global": 0.602901179566568,
+   "ap_local": 0.9259955866573514,
+   "train_min": 35.57666666666666
+  },
+  {
+   "city": "chicago",
+   "seed": 21,
+   "arm": "FPPb",
+   "auprc": 0.7326317512212376,
+   "alert_volume": 1.728151578035561,
+   "ap_global": 0.46876887461982086,
+   "ap_local": 0.904197164491282,
+   "train_min": 40.875
+  },
+  {
+   "city": "chicago",
+   "seed": 21,
+   "arm": "FPU",
+   "auprc": 0.8605415524890958,
+   "alert_volume": 0.38936165406287265,
+   "ap_global": 0.7173675253460671,
+   "ap_local": 0.9422479488104488,
+   "train_min": 36.19166666666666
+  },
+  {
+   "city": "chicago",
+   "seed": 21,
+   "arm": "MPF",
+   "auprc": 0.9593396329453939,
+   "alert_volume": 0.2855501607353972,
+   "ap_global": 0.9284205609205608,
+   "ap_local": 0.934699104501736,
+   "train_min": 35.57666666666666
+  },
+  {
+   "city": "chicago",
+   "seed": 21,
+   "arm": "MP",
+   "auprc": 0.9646211634204228,
+   "alert_volume": 0.2828026060590591,
+   "ap_global": 0.9300872275872275,
+   "ap_local": 0.9494038442064759,
+   "train_min": 20.45333333333333
+  },
+  {
+   "city": "chicago",
+   "seed": 21,
+   "arm": "MC",
+   "auprc": 0.9266800118565968,
+   "alert_volume": 0.29268008205515555,
+   "ap_global": 0.909120509120509,
+   "ap_local": 0.8644058694716589,
+   "train_min": 0.0
+  },
+  {
+   "city": "chicago",
+   "seed": 22,
+   "arm": "P",
+   "auprc": 0.6631995973681558,
+   "alert_volume": 3.239131764402536,
+   "ap_global": 0.4046792348797917,
+   "ap_local": 0.8274536254294499,
+   "train_min": 20.576666666666664
+  },
+  {
+   "city": "chicago",
+   "seed": 22,
+   "arm": "Pb",
+   "auprc": 0.6393462545268239,
+   "alert_volume": 1.7862818560784053,
+   "ap_global": 0.3252526143671423,
+   "ap_local": 0.8375302022327977,
+   "train_min": 20.334999999999997
+  },
+  {
+   "city": "chicago",
+   "seed": 22,
+   "arm": "F",
+   "auprc": 0.6490954384128108,
+   "alert_volume": 2.3361979283050722,
+   "ap_global": 0.38840835441230803,
+   "ap_local": 0.8060999241648495,
+   "train_min": 15.553333333333333
+  },
+  {
+   "city": "chicago",
+   "seed": 22,
+   "arm": "U",
+   "auprc": 0.6578241839298916,
+   "alert_volume": 2.444342715686914,
+   "ap_global": 0.42277679033715226,
+   "ap_local": 0.7922709544638488,
+   "train_min": 15.796666666666669
+  },
+  {
+   "city": "chicago",
+   "seed": 22,
+   "arm": "FPF",
+   "auprc": 0.7333271954742663,
+   "alert_volume": 1.3193348936257598,
+   "ap_global": 0.4845293134387814,
+   "ap_local": 0.8923284705363866,
+   "train_min": 36.129999999999995
+  },
+  {
+   "city": "chicago",
+   "seed": 22,
+   "arm": "FPPb",
+   "auprc": 0.6589532409244782,
+   "alert_volume": 2.0563292873476566,
+   "ap_global": 0.36443962375017586,
+   "ap_local": 0.8422160728878533,
+   "train_min": 40.91166666666666
+  },
+  {
+   "city": "chicago",
+   "seed": 22,
+   "arm": "FPU",
+   "auprc": 0.7551471188796738,
+   "alert_volume": 1.254761967545309,
+   "ap_global": 0.5365207030066453,
+   "ap_local": 0.9007752845071685,
+   "train_min": 36.373333333333335
+  },
+  {
+   "city": "chicago",
+   "seed": 22,
+   "arm": "MPF",
+   "auprc": 0.9239257063194543,
+   "alert_volume": 0.2937281647101508,
+   "ap_global": 0.8958596496096497,
+   "ap_local": 0.8762227060350054,
+   "train_min": 36.129999999999995
+  },
+  {
+   "city": "chicago",
+   "seed": 22,
+   "arm": "MP",
+   "auprc": 0.9237539690317838,
+   "alert_volume": 0.2919026809569562,
+   "ap_global": 0.9021691734191735,
+   "ap_local": 0.8758846323487335,
+   "train_min": 20.576666666666664
+  },
+  {
+   "city": "chicago",
+   "seed": 22,
+   "arm": "MC",
+   "auprc": 0.8925414707719425,
+   "alert_volume": 0.32985032397304237,
+   "ap_global": 0.8926670089170089,
+   "ap_local": 0.801215666122904,
+   "train_min": 0.0
+  },
+  {
+   "city": "chicago",
+   "seed": 23,
+   "arm": "P",
+   "auprc": 0.6573326283376406,
+   "alert_volume": 1.6052923152502645,
+   "ap_global": 0.4363556875091079,
+   "ap_local": 0.7575706265303429,
+   "train_min": 20.538333333333334
+  },
+  {
+   "city": "chicago",
+   "seed": 23,
+   "arm": "Pb",
+   "auprc": 0.6916802045400936,
+   "alert_volume": 1.1216532049666235,
+   "ap_global": 0.48799853810198873,
+   "ap_local": 0.758601513504307,
+   "train_min": 20.42833333333333
+  },
+  {
+   "city": "chicago",
+   "seed": 23,
+   "arm": "F",
+   "auprc": 0.7387658404371183,
+   "alert_volume": 0.8632398471633386,
+   "ap_global": 0.634581566541334,
+   "ap_local": 0.7354189956089917,
+   "train_min": 16.21333333333333
+  },
+  {
+   "city": "chicago",
+   "seed": 23,
+   "arm": "U",
+   "auprc": 0.7916948659480849,
+   "alert_volume": 0.49474456981983544,
+   "ap_global": 0.7257318444835518,
+   "ap_local": 0.75888564255968,
+   "train_min": 16.32166666666667
+  },
+  {
+   "city": "chicago",
+   "seed": 23,
+   "arm": "FPF",
+   "auprc": 0.8002550471615715,
+   "alert_volume": 1.0897124799555091,
+   "ap_global": 0.6710664933158611,
+   "ap_local": 0.8428506195043003,
+   "train_min": 36.751666666666665
+  },
+  {
+   "city": "chicago",
+   "seed": 23,
+   "arm": "FPPb",
+   "auprc": 0.6867158309690069,
+   "alert_volume": 1.1791245543134308,
+   "ap_global": 0.4706232977387555,
+   "ap_local": 0.7798202657549181,
+   "train_min": 40.96666666666667
+  },
+  {
+   "city": "chicago",
+   "seed": 23,
+   "arm": "FPU",
+   "auprc": 0.8378401534795108,
+   "alert_volume": 0.531171751071673,
+   "ap_global": 0.7388310924738833,
+   "ap_local": 0.8712445127835705,
+   "train_min": 36.86
+  },
+  {
+   "city": "chicago",
+   "seed": 23,
+   "arm": "MPF",
+   "auprc": 0.8795529370819463,
+   "alert_volume": 0.2994202450455238,
+   "ap_global": 0.8463923113923113,
+   "ap_local": 0.8078090130841478,
+   "train_min": 36.751666666666665
+  },
+  {
+   "city": "chicago",
+   "seed": 23,
+   "arm": "MP",
+   "auprc": 0.8650126759099003,
+   "alert_volume": 0.31597569411025317,
+   "ap_global": 0.8125361517137834,
+   "ap_local": 0.8011377934145282,
+   "train_min": 20.538333333333334
+  },
+  {
+   "city": "chicago",
+   "seed": 23,
+   "arm": "MC",
+   "auprc": 0.8404187719123729,
+   "alert_volume": 0.31452917947497633,
+   "ap_global": 0.8026865482012541,
+   "ap_local": 0.7540610635942829,
+   "train_min": 0.0
+  },
+  {
+   "city": "chicago",
+   "seed": 24,
+   "arm": "P",
+   "auprc": 0.6576282325748762,
+   "alert_volume": 1.451676843460346,
+   "ap_global": 0.4452489443676943,
+   "ap_local": 0.7456305528656797,
+   "train_min": 19.019999999999996
+  },
+  {
+   "city": "chicago",
+   "seed": 24,
+   "arm": "Pb",
+   "auprc": 0.6225720663285886,
+   "alert_volume": 1.224199339219848,
+   "ap_global": 0.4382313966436387,
+   "ap_local": 0.6993131556068546,
+   "train_min": 19.538333333333338
+  },
+  {
+   "city": "chicago",
+   "seed": 24,
+   "arm": "F",
+   "auprc": 0.6000312802144346,
+   "alert_volume": 2.3594965420693086,
+   "ap_global": 0.3610414304473837,
+   "ap_local": 0.687351335911345,
+   "train_min": 14.88
+  },
+  {
+   "city": "chicago",
+   "seed": 24,
+   "arm": "U",
+   "auprc": 0.7208558560517688,
+   "alert_volume": 0.6238783443049224,
+   "ap_global": 0.6446206485397522,
+   "ap_local": 0.6601216674987654,
+   "train_min": 15.245000000000001
+  },
+  {
+   "city": "chicago",
+   "seed": 24,
+   "arm": "FPF",
+   "auprc": 0.752932093241191,
+   "alert_volume": 0.7466857125308549,
+   "ap_global": 0.5921113533166725,
+   "ap_local": 0.8103306666731372,
+   "train_min": 33.9
+  },
+  {
+   "city": "chicago",
+   "seed": 24,
+   "arm": "FPPb",
+   "auprc": 0.6536088421329108,
+   "alert_volume": 1.1351195714084874,
+   "ap_global": 0.46216145969906086,
+   "ap_local": 0.7322618192681986,
+   "train_min": 38.55833333333334
+  },
+  {
+   "city": "chicago",
+   "seed": 24,
+   "arm": "FPU",
+   "auprc": 0.8101936581986652,
+   "alert_volume": 0.38499279021976407,
+   "ap_global": 0.7091068861412019,
+   "ap_local": 0.8201522453615441,
+   "train_min": 34.265
+  },
+  {
+   "city": "chicago",
+   "seed": 24,
+   "arm": "MPF",
+   "auprc": 0.8379200030248962,
+   "alert_volume": 0.336163546847087,
+   "ap_global": 0.7805363454628159,
+   "ap_local": 0.7697627400688467,
+   "train_min": 33.9
+  },
+  {
+   "city": "chicago",
+   "seed": 24,
+   "arm": "MP",
+   "auprc": 0.8314552686181843,
+   "alert_volume": 0.3574001981836752,
+   "ap_global": 0.7845137976059028,
+   "ap_local": 0.7448688158940667,
+   "train_min": 19.019999999999996
+  },
+  {
+   "city": "chicago",
+   "seed": 24,
+   "arm": "MC",
+   "auprc": 0.7915640305878254,
+   "alert_volume": 0.3294697884021726,
+   "ap_global": 0.7670020706417766,
+   "ap_local": 0.6831164466618606,
+   "train_min": 0.0
+  },
+  {
+   "city": "chicago",
+   "seed": 25,
+   "arm": "P",
+   "auprc": 0.6331479678744619,
+   "alert_volume": 1.798672094178597,
+   "ap_global": 0.33131512037736377,
+   "ap_local": 0.8344024575773602,
+   "train_min": 20.44333333333333
+  },
+  {
+   "city": "chicago",
+   "seed": 25,
+   "arm": "Pb",
+   "auprc": 0.6200585464810313,
+   "alert_volume": 2.756589575320897,
+   "ap_global": 0.2888952169706472,
+   "ap_local": 0.8454922387907319,
+   "train_min": 20.494999999999997
+  },
+  {
+   "city": "chicago",
+   "seed": 25,
+   "arm": "F",
+   "auprc": 0.6476042769476208,
+   "alert_volume": 1.8580973545348842,
+   "ap_global": 0.4276881297623018,
+   "ap_local": 0.7457443865391373,
+   "train_min": 15.311666666666667
+  },
+  {
+   "city": "chicago",
+   "seed": 25,
+   "arm": "U",
+   "auprc": 0.680427361036172,
+   "alert_volume": 0.9406368652932384,
+   "ap_global": 0.5417953933980245,
+   "ap_local": 0.6686877489021166,
+   "train_min": 15.766666666666664
+  },
+  {
+   "city": "chicago",
+   "seed": 25,
+   "arm": "FPF",
+   "auprc": 0.7546052381998681,
+   "alert_volume": 0.6129583898358086,
+   "ap_global": 0.5038682208269186,
+   "ap_local": 0.8958469751747306,
+   "train_min": 35.754999999999995
+  },
+  {
+   "city": "chicago",
+   "seed": 25,
+   "arm": "FPPb",
+   "auprc": 0.6393321951340931,
+   "alert_volume": 1.9602664744536404,
+   "ap_global": 0.30884038093652827,
+   "ap_local": 0.8560639849435975,
+   "train_min": 40.93833333333333
+  },
+  {
+   "city": "chicago",
+   "seed": 25,
+   "arm": "FPU",
+   "auprc": 0.7795622878152443,
+   "alert_volume": 0.5362251975374813,
+   "ap_global": 0.5712838321976581,
+   "ap_local": 0.8706425399281197,
+   "train_min": 36.209999999999994
+  },
+  {
+   "city": "chicago",
+   "seed": 25,
+   "arm": "MPF",
+   "auprc": 0.8671949478602241,
+   "alert_volume": 0.30335560374762366,
+   "ap_global": 0.81131257509547,
+   "ap_local": 0.7829749923672473,
+   "train_min": 35.754999999999995
+  },
+  {
+   "city": "chicago",
+   "seed": 25,
+   "arm": "MP",
+   "auprc": 0.8661692674894749,
+   "alert_volume": 0.3002720014244364,
+   "ap_global": 0.8020152301402302,
+   "ap_local": 0.790029798149205,
+   "train_min": 20.44333333333333
+  },
+  {
+   "city": "chicago",
+   "seed": 25,
+   "arm": "MC",
+   "auprc": 0.834415781377337,
+   "alert_volume": 0.3023912915478401,
+   "ap_global": 0.8044567700817701,
+   "ap_local": 0.7263132996600025,
+   "train_min": 0.0
+  },
+  {
+   "city": "chicago",
+   "seed": 26,
+   "arm": "P",
+   "auprc": 0.7508348951916232,
+   "alert_volume": 0.693793797681591,
+   "ap_global": 0.5610885982365473,
+   "ap_local": 0.867765057043895,
+   "train_min": 20.526666666666664
+  },
+  {
+   "city": "chicago",
+   "seed": 26,
+   "arm": "Pb",
+   "auprc": 0.7015202106230386,
+   "alert_volume": 2.3600778296316123,
+   "ap_global": 0.4293457299872753,
+   "ap_local": 0.859846950320093,
+   "train_min": 20.626666666666665
+  },
+  {
+   "city": "chicago",
+   "seed": 26,
+   "arm": "F",
+   "auprc": 0.7010400315321724,
+   "alert_volume": 1.0296953765354693,
+   "ap_global": 0.5187136925808812,
+   "ap_local": 0.7593229332210224,
+   "train_min": 15.120000000000001
+  },
+  {
+   "city": "chicago",
+   "seed": 26,
+   "arm": "U",
+   "auprc": 0.6917200182683997,
+   "alert_volume": 2.2271293632710987,
+   "ap_global": 0.5281092248286866,
+   "ap_local": 0.7550289554341759,
+   "train_min": 15.841666666666665
+  },
+  {
+   "city": "chicago",
+   "seed": 26,
+   "arm": "FPF",
+   "auprc": 0.8061202212543667,
+   "alert_volume": 0.405390838473789,
+   "ap_global": 0.6497049359727741,
+   "ap_local": 0.8860892538114226,
+   "train_min": 35.64666666666666
+  },
+  {
+   "city": "chicago",
+   "seed": 26,
+   "arm": "FPPb",
+   "auprc": 0.7337425912232695,
+   "alert_volume": 0.9875099074074528,
+   "ap_global": 0.5024757055040284,
+   "ap_local": 0.8706140450349323,
+   "train_min": 41.15333333333333
+  },
+  {
+   "city": "chicago",
+   "seed": 26,
+   "arm": "FPU",
+   "auprc": 0.8050602601707203,
+   "alert_volume": 0.5533096893822426,
+   "ap_global": 0.6491467482932413,
+   "ap_local": 0.8833480402735493,
+   "train_min": 36.368333333333325
+  },
+  {
+   "city": "chicago",
+   "seed": 26,
+   "arm": "MPF",
+   "auprc": 0.9175529916957023,
+   "alert_volume": 0.2965831020547739,
+   "ap_global": 0.8701704849731167,
+   "ap_local": 0.8688303930239414,
+   "train_min": 35.64666666666666
+  },
+  {
+   "city": "chicago",
+   "seed": 26,
+   "arm": "MP",
+   "auprc": 0.9140472474015482,
+   "alert_volume": 0.28411341847746957,
+   "ap_global": 0.8640765715765716,
+   "ap_local": 0.8636544341901485,
+   "train_min": 20.526666666666664
+  },
+  {
+   "city": "chicago",
+   "seed": 26,
+   "arm": "MC",
+   "auprc": 0.8964261186103123,
+   "alert_volume": 0.2967076741432288,
+   "ap_global": 0.8556906288156289,
+   "ap_local": 0.8266624795791463,
+   "train_min": 0.0
+  },
+  {
+   "city": "chicago",
+   "seed": 27,
+   "arm": "P",
+   "auprc": 0.6375180468271745,
+   "alert_volume": 2.058237449275481,
+   "ap_global": 0.32200147702996057,
+   "ap_local": 0.8424353783165056,
+   "train_min": 19.506666666666668
+  },
+  {
+   "city": "chicago",
+   "seed": 27,
+   "arm": "Pb",
+   "auprc": 0.6495247289324269,
+   "alert_volume": 2.4635965713648353,
+   "ap_global": 0.36113685947743784,
+   "ap_local": 0.8324296387542507,
+   "train_min": 20.35333333333333
+  },
+  {
+   "city": "chicago",
+   "seed": 27,
+   "arm": "F",
+   "auprc": 0.6396089234233325,
+   "alert_volume": 1.6023658009142177,
+   "ap_global": 0.4706859091118471,
+   "ap_local": 0.6771350392284465,
+   "train_min": 15.191666666666666
+  },
+  {
+   "city": "chicago",
+   "seed": 27,
+   "arm": "U",
+   "auprc": 0.6715485695742546,
+   "alert_volume": 1.4925784068348529,
+   "ap_global": 0.50712431302465,
+   "ap_local": 0.7431491712500798,
+   "train_min": 16.801666666666666
+  },
+  {
+   "city": "chicago",
+   "seed": 27,
+   "arm": "FPF",
+   "auprc": 0.7670412693172489,
+   "alert_volume": 0.6264244816990291,
+   "ap_global": 0.5532907949598305,
+   "ap_local": 0.8909581825335172,
+   "train_min": 34.69833333333334
+  },
+  {
+   "city": "chicago",
+   "seed": 27,
+   "arm": "FPPb",
+   "auprc": 0.6540682739109238,
+   "alert_volume": 1.8696588816011779,
+   "ap_global": 0.35723094593624705,
+   "ap_local": 0.8435633102867669,
+   "train_min": 39.86
+  },
+  {
+   "city": "chicago",
+   "seed": 27,
+   "arm": "FPU",
+   "auprc": 0.7479410578843643,
+   "alert_volume": 0.8161756905869223,
+   "ap_global": 0.5285605453478998,
+   "ap_local": 0.8727218390726632,
+   "train_min": 36.30833333333334
+  },
+  {
+   "city": "chicago",
+   "seed": 27,
+   "arm": "MPF",
+   "auprc": 0.9107650147825034,
+   "alert_volume": 0.3004281396806326,
+   "ap_global": 0.8571181813828872,
+   "ap_local": 0.861897879874681,
+   "train_min": 34.69833333333334
+  },
+  {
+   "city": "chicago",
+   "seed": 27,
+   "arm": "MP",
+   "auprc": 0.9022812207191274,
+   "alert_volume": 0.30823183971057294,
+   "ap_global": 0.8345734820734821,
+   "ap_local": 0.8596905807431158,
+   "train_min": 19.506666666666668
+  },
+  {
+   "city": "chicago",
+   "seed": 27,
+   "arm": "MC",
+   "auprc": 0.8554436581246981,
+   "alert_volume": 0.31555157043075155,
+   "ap_global": 0.834199134199134,
+   "ap_local": 0.7560531366738624,
+   "train_min": 0.0
+  }
+ ]
+}

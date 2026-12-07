@@ -24,6 +24,9 @@ masked:
   lr: 1.0e-3
   weight_decay: 1.0e-5
   optimizer: adam         # adam (Week 1-4: fresh Adam + L2 per experience) | adamw_persistent (clean test O1)
+  unk_p: 0.0              # test 2 (#63) [UNK] prior: input replaced by [UNK] with this probability in training
+  unk_k: 0                # test 2: values seen fewer than k times in training so far enter as [UNK] (0 = off)
+  model_seed_offset: 0    # test 2 control: model/training seed = run seed + offset (data and canary keep the run seed)
   batch_size: 256
   epochs: 30
   # continual strategies (training/strategies.py; used by the finetune regime)

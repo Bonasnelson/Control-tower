@@ -1,0 +1,131 @@
+2026-12-06 12:38:55 code manifest code_manifest_20261206_123855.json
+2026-12-06 12:38:55 queue start: 64 of 64 jobs to run, 4 workers x 3 threads
+2026-12-06 12:38:56 start T2 philadelphia_t2_periodic_s20
+2026-12-06 12:38:56 start T2 chicago_t2_periodic_s20
+2026-12-06 12:38:56 start T2 philadelphia_t2_periodic_b_s20
+2026-12-06 12:38:56 start T2 chicago_t2_periodic_b_s20
+2026-12-06 13:03:01 done chicago_t2_periodic_s20 rc=0 24.1 min
+2026-12-06 13:03:01 start T2 philadelphia_t2_full_ewc_unk_s20
+2026-12-06 13:03:11 done chicago_t2_periodic_b_s20 rc=0 24.3 min
+2026-12-06 13:03:11 start T2 chicago_t2_full_ewc_unk_s20
+2026-12-06 13:13:06 done philadelphia_t2_periodic_b_s20 rc=0 34.2 min
+2026-12-06 13:13:06 start T2 philadelphia_t2_full_ewc_s20
+2026-12-06 13:13:16 done philadelphia_t2_periodic_s20 rc=0 34.3 min
+2026-12-06 13:13:17 start T2 chicago_t2_full_ewc_s20
+2026-12-06 13:26:17 done chicago_t2_full_ewc_unk_s20 rc=0 23.1 min
+2026-12-06 13:26:17 start T2 philadelphia_t2_periodic_s21
+2026-12-06 13:30:37 done philadelphia_t2_full_ewc_unk_s20 rc=0 27.6 min
+2026-12-06 13:30:37 start T2 chicago_t2_periodic_s21
+2026-12-06 13:31:12 done chicago_t2_full_ewc_s20 rc=0 17.9 min
+2026-12-06 13:31:12 start T2 philadelphia_t2_periodic_b_s21
+2026-12-06 13:35:12 done philadelphia_t2_full_ewc_s20 rc=0 22.1 min
+2026-12-06 13:35:12 start T2 chicago_t2_periodic_b_s21
+2026-12-06 13:51:47 done chicago_t2_periodic_s21 rc=0 21.2 min
+2026-12-06 13:51:47 start T2 philadelphia_t2_full_ewc_unk_s21
+2026-12-06 13:53:12 done philadelphia_t2_periodic_s21 rc=0 26.9 min
+2026-12-06 13:53:12 start T2 chicago_t2_full_ewc_unk_s21
+2026-12-06 13:56:17 done chicago_t2_periodic_b_s21 rc=0 21.1 min
+2026-12-06 13:56:17 start T2 philadelphia_t2_full_ewc_s21
+2026-12-06 13:58:03 done philadelphia_t2_periodic_b_s21 rc=0 26.8 min
+2026-12-06 13:58:03 start T2 chicago_t2_full_ewc_s21
+2026-12-06 14:09:53 done chicago_t2_full_ewc_unk_s21 rc=0 16.7 min
+2026-12-06 14:09:53 start T2 philadelphia_t2_periodic_s22
+2026-12-06 14:12:53 done philadelphia_t2_full_ewc_unk_s21 rc=0 21.1 min
+2026-12-06 14:12:53 start T2 chicago_t2_periodic_s22
+2026-12-06 14:14:03 done chicago_t2_full_ewc_s21 rc=0 16.0 min
+2026-12-06 14:14:03 start T2 philadelphia_t2_periodic_b_s22
+2026-12-06 14:16:58 done philadelphia_t2_full_ewc_s21 rc=0 20.7 min
+2026-12-06 14:16:58 start T2 chicago_t2_periodic_b_s22
+2026-12-06 14:34:13 done chicago_t2_periodic_s22 rc=0 21.3 min
+2026-12-06 14:34:13 start T2 philadelphia_t2_full_ewc_unk_s22
+2026-12-06 14:37:18 done philadelphia_t2_periodic_s22 rc=0 27.4 min
+2026-12-06 14:37:18 start T2 chicago_t2_full_ewc_unk_s22
+2026-12-06 14:37:58 done chicago_t2_periodic_b_s22 rc=0 21.0 min
+2026-12-06 14:37:59 start T2 philadelphia_t2_full_ewc_s22
+2026-12-06 14:41:19 done philadelphia_t2_periodic_b_s22 rc=0 27.3 min
+2026-12-06 14:41:19 start T2 chicago_t2_full_ewc_s22
+2026-12-06 14:54:04 done chicago_t2_full_ewc_unk_s22 rc=0 16.8 min
+2026-12-06 14:54:04 start T2 philadelphia_t2_periodic_s23
+2026-12-06 14:55:29 done philadelphia_t2_full_ewc_unk_s22 rc=0 21.3 min
+2026-12-06 14:55:29 start T2 chicago_t2_periodic_s23
+2026-12-06 14:57:44 done chicago_t2_full_ewc_s22 rc=0 16.4 min
+2026-12-06 14:57:44 start T2 philadelphia_t2_periodic_b_s23
+2026-12-06 14:58:59 done philadelphia_t2_full_ewc_s22 rc=0 21.0 min
+2026-12-06 14:58:59 start T2 chicago_t2_periodic_b_s23
+2026-12-06 15:16:49 done chicago_t2_periodic_s23 rc=0 21.3 min
+2026-12-06 15:16:49 start T2 philadelphia_t2_full_ewc_unk_s23
+2026-12-06 15:20:04 done chicago_t2_periodic_b_s23 rc=0 21.1 min
+2026-12-06 15:20:05 start T2 chicago_t2_full_ewc_unk_s23
+2026-12-06 15:21:05 done philadelphia_t2_periodic_s23 rc=0 27.0 min
+2026-12-06 15:21:05 start T2 philadelphia_t2_full_ewc_s23
+2026-12-06 15:24:45 done philadelphia_t2_periodic_b_s23 rc=0 27.0 min
+2026-12-06 15:24:45 start T2 chicago_t2_full_ewc_s23
+2026-12-06 15:37:20 done chicago_t2_full_ewc_unk_s23 rc=0 17.3 min
+2026-12-06 15:37:20 start T2 philadelphia_t2_periodic_s24
+2026-12-06 15:38:40 done philadelphia_t2_full_ewc_unk_s23 rc=0 21.8 min
+2026-12-06 15:38:40 start T2 chicago_t2_periodic_s24
+2026-12-06 15:41:55 done chicago_t2_full_ewc_s23 rc=0 17.2 min
+2026-12-06 15:41:55 start T2 philadelphia_t2_periodic_b_s24
+2026-12-06 15:42:25 done philadelphia_t2_full_ewc_s23 rc=0 21.3 min
+2026-12-06 15:42:25 start T2 chicago_t2_periodic_b_s24
+2026-12-06 15:58:25 done chicago_t2_periodic_s24 rc=0 19.8 min
+2026-12-06 15:58:25 start T2 philadelphia_t2_full_ewc_unk_s24
+2026-12-06 16:02:35 done chicago_t2_periodic_b_s24 rc=0 20.2 min
+2026-12-06 16:02:36 start T2 chicago_t2_full_ewc_unk_s24
+2026-12-06 16:03:41 done philadelphia_t2_periodic_s24 rc=0 26.3 min
+2026-12-06 16:03:41 start T2 philadelphia_t2_full_ewc_s24
+2026-12-06 16:08:06 done philadelphia_t2_periodic_b_s24 rc=0 26.2 min
+2026-12-06 16:08:06 start T2 chicago_t2_full_ewc_s24
+2026-12-06 16:18:46 done chicago_t2_full_ewc_unk_s24 rc=0 16.2 min
+2026-12-06 16:18:46 start T2 philadelphia_t2_periodic_s25
+2026-12-06 16:18:51 done philadelphia_t2_full_ewc_unk_s24 rc=0 20.4 min
+2026-12-06 16:18:51 start T2 chicago_t2_periodic_s25
+2026-12-06 16:23:36 done philadelphia_t2_full_ewc_s24 rc=0 19.9 min
+2026-12-06 16:23:36 start T2 philadelphia_t2_periodic_b_s25
+2026-12-06 16:23:51 done chicago_t2_full_ewc_s24 rc=0 15.8 min
+2026-12-06 16:23:51 start T2 chicago_t2_periodic_b_s25
+2026-12-06 16:39:56 done chicago_t2_periodic_s25 rc=0 21.1 min
+2026-12-06 16:39:56 start T2 philadelphia_t2_full_ewc_unk_s25
+2026-12-06 16:45:01 done chicago_t2_periodic_b_s25 rc=0 21.2 min
+2026-12-06 16:45:01 start T2 chicago_t2_full_ewc_unk_s25
+2026-12-06 16:45:26 done philadelphia_t2_periodic_s25 rc=0 26.7 min
+2026-12-06 16:45:27 start T2 philadelphia_t2_full_ewc_s25
+2026-12-06 16:50:22 done philadelphia_t2_periodic_b_s25 rc=0 26.8 min
+2026-12-06 16:50:22 start T2 chicago_t2_full_ewc_s25
+2026-12-06 17:00:42 done philadelphia_t2_full_ewc_unk_s25 rc=0 20.8 min
+2026-12-06 17:00:42 start T2 philadelphia_t2_periodic_s26
+2026-12-06 17:01:42 done chicago_t2_full_ewc_unk_s25 rc=0 16.7 min
+2026-12-06 17:01:42 start T2 chicago_t2_periodic_s26
+2026-12-06 17:06:02 done philadelphia_t2_full_ewc_s25 rc=0 20.6 min
+2026-12-06 17:06:02 start T2 philadelphia_t2_periodic_b_s26
+2026-12-06 17:06:37 done chicago_t2_full_ewc_s25 rc=0 16.3 min
+2026-12-06 17:06:37 start T2 chicago_t2_periodic_b_s26
+2026-12-06 17:22:57 done chicago_t2_periodic_s26 rc=0 21.3 min
+2026-12-06 17:22:57 start T2 philadelphia_t2_full_ewc_unk_s26
+2026-12-06 17:27:47 done philadelphia_t2_periodic_s26 rc=0 27.1 min
+2026-12-06 17:27:47 start T2 chicago_t2_full_ewc_unk_s26
+2026-12-06 17:27:52 done chicago_t2_periodic_b_s26 rc=0 21.3 min
+2026-12-06 17:27:52 start T2 philadelphia_t2_full_ewc_s26
+2026-12-06 17:33:18 done philadelphia_t2_periodic_b_s26 rc=0 27.3 min
+2026-12-06 17:33:18 start T2 chicago_t2_full_ewc_s26
+2026-12-06 17:44:03 done philadelphia_t2_full_ewc_unk_s26 rc=0 21.1 min
+2026-12-06 17:44:03 start T2 philadelphia_t2_periodic_s27
+2026-12-06 17:44:28 done chicago_t2_full_ewc_unk_s26 rc=0 16.7 min
+2026-12-06 17:44:28 start T2 chicago_t2_periodic_s27
+2026-12-06 17:48:23 done philadelphia_t2_full_ewc_s26 rc=0 20.5 min
+2026-12-06 17:48:23 start T2 philadelphia_t2_periodic_b_s27
+2026-12-06 17:49:18 done chicago_t2_full_ewc_s26 rc=0 16.0 min
+2026-12-06 17:49:18 start T2 chicago_t2_periodic_b_s27
+2026-12-06 18:04:43 done chicago_t2_periodic_s27 rc=0 20.3 min
+2026-12-06 18:04:43 start T2 philadelphia_t2_full_ewc_unk_s27
+2026-12-06 18:10:18 done chicago_t2_periodic_b_s27 rc=0 21.0 min
+2026-12-06 18:10:18 start T2 chicago_t2_full_ewc_unk_s27
+2026-12-06 18:10:28 done philadelphia_t2_periodic_s27 rc=0 26.4 min
+2026-12-06 18:10:28 start T2 philadelphia_t2_full_ewc_s27
+2026-12-06 18:15:08 done philadelphia_t2_periodic_b_s27 rc=0 26.8 min
+2026-12-06 18:15:09 start T2 chicago_t2_full_ewc_s27
+2026-12-06 18:26:44 done philadelphia_t2_full_ewc_unk_s27 rc=0 22.0 min
+2026-12-06 18:27:59 done chicago_t2_full_ewc_unk_s27 rc=0 17.7 min
+2026-12-06 18:31:14 done philadelphia_t2_full_ewc_s27 rc=0 20.8 min
+2026-12-06 18:31:14 done chicago_t2_full_ewc_s27 rc=0 16.1 min
+2026-12-06 18:31:19 queue end: 0 failed []

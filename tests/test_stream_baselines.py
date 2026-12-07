@@ -149,9 +149,16 @@ def test_queue_jobs_are_valid():
                 assert name in (tcfg if section == "train" else pcfg[section]), (j.key, val)
         if j.script == "run_pipeline.py":
             assert "--threads" in j.command(3) and str(j.out) in j.command(3)
-    assert {j.group for j in jobs} == {"A1", "A2", "A3", "B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "C1", "T"}
+    assert {j.group for j in jobs} == {"A1", "A2", "A3", "B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "C1", "T",
+                                       "TU", "T2", "T3"}
     # C1 (post-freeze, #59) is ``full`` plus EWC only: nothing else differs from the frozen system
     assert all(j.args == ["--variant", "full", "--set", "strategy.ewc=true"] for j in jobs if j.group == "C1")
     t = [j for j in jobs if j.group == "T"]  # clean test: 9 arms x 2 cities x 8 fresh seeds, own output dir
     assert len(t) == 144 and {j.seed for j in t} == set(range(10, 18)) and all(j.out == q.CLEAN_OUT for j in t)
     assert all("data.seed_injection=true" in j.args and "data.label_free_cap=true" in j.args for j in t)
+    t2 = [j for j in jobs if j.group == "T2"]  # test 2: 4 arms x 2 cities x seeds 20-27, never a seen seed
+    assert len(t2) == 64 and {j.seed for j in t2} == set(range(20, 28)) and all(j.out == q.T2_OUT for j in t2)
+    assert all(j.seed == 0 and j.out == q.TUNE_OUT for j in jobs if j.group == "TU")
+    t3 = [j for j in jobs if j.group == "T3"]  # test 3: 3 arms x 2 cities x seeds 28-35, never a seen seed
+    assert len(t3) == 48 and {j.seed for j in t3} == set(range(28, 36)) and all(j.out == q.T3_OUT for j in t3)
+    assert {j.args[:3] == ["--variant", "off", "--regime"] for j in t3 if "periodic" in j.name} == {True}

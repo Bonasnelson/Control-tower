@@ -10,6 +10,12 @@ cross-entropy for categorical fields, squared error for numerical ones.
 Scoring masks one field at a time and records how surprised the model is by
 the true value (``-log p``). The per-field surprisal gives the record score
 (sum) and the reason codes (top fields), which M4 builds on.
+
+Rare-value prior (test 2, changelog #63; off by default): each categorical field gets one extra
+embedding row, [UNK]. A value seen fewer than ``unk_k`` times in the training data so far enters the
+encoder as [UNK], and during training any value is replaced by [UNK] with probability ``unk_p``. Only
+the input side changes: the prediction targets stay the true values. This makes explicit what L2 weight
+decay did by accident in Weeks 1-4 (rows of unseen values decayed to 0, research report 17).
 """
 from __future__ import annotations
 
@@ -21,13 +27,16 @@ import torch.nn.functional as F
 class MaskedFeatureModel(nn.Module):
     def __init__(self, cardinalities: list[int], n_num: int, d_embed: int = 16,
                  hidden: list[int] = (256, 128), latent: int = 32,
-                 mask_ratio: float = 0.3, dropout: float = 0.1):
+                 mask_ratio: float = 0.3, dropout: float = 0.1, unk_p: float = 0.0, unk_k: int = 0):
         super().__init__()
+        self.unk_p, self.unk_k = float(unk_p), int(unk_k)
+        self.use_unk = self.unk_p > 0 or self.unk_k > 0
         self.cardinalities = list(cardinalities)
         self.n_cat, self.n_num = len(cardinalities), n_num
         self.n_fields = self.n_cat + n_num
         self.mask_ratio = mask_ratio
-        self.embeddings = nn.ModuleList(nn.Embedding(c, d_embed) for c in cardinalities)
+        extra = 1 if self.use_unk else 0  # row c of field j is [UNK]
+        self.embeddings = nn.ModuleList(nn.Embedding(c + extra, d_embed) for c in cardinalities)
         self.num_weight = nn.Parameter(torch.randn(n_num, d_embed) * 0.1)
         self.num_bias = nn.Parameter(torch.zeros(n_num, d_embed))
         self.mask_token = nn.Parameter(torch.randn(self.n_fields, d_embed) * 0.1)
@@ -47,9 +56,32 @@ class MaskedFeatureModel(nn.Module):
         h = dec_dims[-1]
         self.cat_heads = nn.ModuleList(nn.Linear(h, c) for c in cardinalities)
         self.num_head = nn.Linear(h, n_num)
+        if self.use_unk:  # training counts per value; buffers, so a canary rollback restores them too
+            for j, c in enumerate(cardinalities):
+                self.register_buffer(f"seen_{j}", torch.zeros(c, dtype=torch.long))
+
+    @torch.no_grad()
+    def observe(self, cat: torch.Tensor) -> None:
+        """Add the categorical values of new training records to the counts (no-op without [UNK])."""
+        if not self.use_unk:
+            return
+        for j, c in enumerate(self.cardinalities):
+            getattr(self, f"seen_{j}").add_(torch.bincount(cat[:, j], minlength=c))
+
+    def _unk_inputs(self, cat: torch.Tensor) -> torch.Tensor:
+        cols = []
+        for j, c in enumerate(self.cardinalities):
+            col = cat[:, j]
+            unk = getattr(self, f"seen_{j}")[col] < self.unk_k
+            if self.training and self.unk_p > 0:
+                unk = unk | (torch.rand(col.shape, device=col.device) < self.unk_p)
+            cols.append(torch.where(unk, torch.full_like(col, c), col))
+        return torch.stack(cols, 1)
 
     # ------------------------------------------------------------------ core
     def tokens(self, cat: torch.Tensor, num: torch.Tensor) -> torch.Tensor:
+        if self.use_unk and self.n_cat:
+            cat = self._unk_inputs(cat)
         cat_tok = [emb(cat[:, j]) for j, emb in enumerate(self.embeddings)]
         num_tok = num.unsqueeze(-1) * self.num_weight + self.num_bias  # (n, K, d)
         if not cat_tok:  # numerical-only data (e.g. Elliptic): no categorical tokens

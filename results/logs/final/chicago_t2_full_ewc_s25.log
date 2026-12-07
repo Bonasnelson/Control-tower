@@ -1,0 +1,27 @@
+[chicago_t2_full_ewc_s25] 134,763 records, 10 experiences, canary 500 good / 80 bad (unused known-fraud records), regime continual, replay random, ewc True, modules {'gate': True, 'feedback': True, 'rollback': True, 'calibrate': True}
+[chicago_t2_full_ewc_s25] E1: n=8990 fraud=0 AUPRC=nan R@1%=nan gate=first trained=8990 canary=0.53 accepted (75s)
+[chicago_t2_full_ewc_s25] E2: n=9400 fraud=0 AUPRC=nan R@1%=nan gate=stable trained=9400 canary=0.64 accepted (194s)
+C:\Users\Alfre\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\joblib\externals\loky\backend\context.py:136: UserWarning: Could not find the number of physical cores for the following reason:
+[WinError 2] The system cannot find the file specified
+Returning the number of logical cores instead. You can silence this warning by setting LOKY_MAX_CPU_COUNT to the number of cores you want to use.
+  warnings.warn(
+  File "C:\Users\Alfre\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\joblib\externals\loky\backend\context.py", line 257, in _count_physical_cores
+    cpu_info = subprocess.run(
+               ^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 1538, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[chicago_t2_full_ewc_s25] E3: n=9400 fraud=0 AUPRC=nan R@1%=nan gate=stable trained=9400 canary=0.72 accepted (316s)
+[chicago_t2_full_ewc_s25] E4: n=9260 fraud=0 AUPRC=nan R@1%=nan gate=stable trained=9260 canary=0.76 accepted (436s)
+[chicago_t2_full_ewc_s25] E5: n=9090 fraud=20 AUPRC=0.593 R@1%=0.75 gate=stable trained=9090 canary=0.79 accepted (554s)
+[chicago_t2_full_ewc_s25] E6: n=8618 fraud=20 AUPRC=0.604 R@1%=0.75 gate=regime_change trained=8618 canary=0.79 accepted (659s)
+[chicago_t2_full_ewc_s25] E7: n=5957 fraud=20 AUPRC=0.578 R@1%=0.85 gate=regime_change trained=5957 canary=0.79 accepted (736s)
+[chicago_t2_full_ewc_s25] E8: n=5080 fraud=20 AUPRC=0.722 R@1%=0.75 gate=regime_change trained=5080 canary=0.79 accepted (814s)
+[chicago_t2_full_ewc_s25] E9: n=4930 fraud=20 AUPRC=0.687 R@1%=0.70 gate=regime_change trained=4930 canary=0.79 accepted (889s)
+[chicago_t2_full_ewc_s25] E10: n=4439 fraud=20 AUPRC=0.702 R@1%=0.80 gate=regime_change trained=4439 canary=0.79 accepted (948s)
+wrote D:\SCHOOL\Carleton university\Machine Learning - COMP5116F\Project Control tower\results\clean_test2\chicago_t2_full_ewc_s25.csv
