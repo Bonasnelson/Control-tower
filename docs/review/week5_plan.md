@@ -16,14 +16,14 @@ The proposed detector is **F4 = Fisher(P, F, U, IF)** (#68): highest AUPRC on bo
 |---|---|---|---|---|
 | W5-1 | References: 8 verified entries (Fisher, Holm, Bates, Siffer, MCM, GDumb, AVF, Das & Schneider), each cited | report | – | entries added; citing with W5-3/W5-4 |
 | W5-2 | `scripts/make_test_tables.py`: LaTeX tables of the three pre-registered tests from `results/clean_test*/stats.json` | code | test 3 done | done (tables generated) |
-| W5-3 | Approach: rank p-values and Fisher fusion, [UNK] prior, IF input; Figure 2 caption; Eqs. vs code check | report + code | test 3 outcome for the IF text | todo |
+| W5-3 | Approach: rank p-values and Fisher fusion, [UNK] prior, IF input; Figure 2 caption; Eqs. vs code check | report + code | test 3 outcome for the IF text | done (#72) |
 | W5-4 | Experiments: protocol (development vs confirmatory seeds, sign-flip + Holm), results of the three tests, global/local AP split, cost under both accountings | report | W5-2 | done (#69) |
 | W5-5 | Reviewer corrections 1–10 (`docs/research/15_review.md` §5.1) and the Philadelphia dept-10 / Benford note (§4.1) | report | – | todo |
 | W5-6 | Threats to validity (synthetic drift, injection-matched detectors, shared pool in seeds 0–4, transductive vocabulary, Elliptic) | report | – | todo |
 | W5-7 | Introduction rewritten around the confirmed result; Abstract (≤ 300 words, counted); Conclusion | report | W5-4 | done (#70) |
 | W5-8 | Layout to 12–14 pages (font unchanged; cut text, move the earlier single-experience ablations out) | report | W5-7 | done (#71) |
-| W5-9 | Every number in the text checked against the tables (script) | master | W5-8 | todo |
-| W5-10 | README (setup, data, per-module and per-test commands, tables, tests, expected outputs); fresh-clone test | code | W5-2 | todo |
+| W5-9 | Every number in the text checked against the tables (script) | master | W5-8 | done (#72) |
+| W5-10 | README (setup, data, per-module and per-test commands, tables, tests, expected outputs); fresh-clone test | code | W5-2 | done (#72); Chicago data snapshot needed for exact reproduction |
 | W5-11 | Two proofreading passes, logged | master | W5-9 | todo |
 | W5-12 | `docs/audit/audit-5-final.md` | auditor | all | todo |
 | W5-13 | Release commands (merge, tag v1.0) for the user, after W5-10 and W5-11 | master | all | todo |

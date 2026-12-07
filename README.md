@@ -1,175 +1,264 @@
 # Control Tower (DriftLedger)
 
-A drift-aware, explainable continual-learning system for fraud and journal-entry risk monitoring
-(COMP 5116 Machine Learning, Carleton University, Fall 2026, Bonaventure and Chang Lee).
-The proposal is in `Control tower project.pdf` and the timeline in `Control tower project Schedule.docx`.
+A drift-aware, explainable continual-learning system for anomaly detection in payment audits
+(COMP 5116 Machine Learning, Carleton University, Fall 2026, Bonaventure and Chang Lee). The report is
+`report/main.tex`; the proposal is `Control tower project.pdf`.
 
-## Quick start (fresh clone)
+The system scores each new period of records before it learns from it. It has five modules:
+
+- **M1**: a masked-feature detector whose per-field errors give the score and the reason codes;
+- **M2**: a replay memory;
+- **M3**: a drift gate;
+- **M4**: analyst feedback;
+- **M5**: canary governance, with rollback and an audit log.
+
+The final detector combines, with Fisher's rule on rank p-values, four detectors:
+
+- our continual system with EWC (F);
+- the same system with a rare-value `[UNK]` prior (U);
+- periodic retraining (P);
+- an Isolation Forest (IF).
+
+Every claim in the report rests on one of three pre-registered tests run on fresh seeds.
+
+## 1. Setup
 
 ```bash
-python -m pip install -r requirements.txt
+git clone <repo> && cd <repo>
+python -m venv .venv && . .venv/bin/activate     # Windows: .venv\Scripts\activate
+python -m pip install -r requirements-lock.txt   # exact versions of the report's runs (or requirements.txt: minimums)
 python -m pip install -e .
-python -m pytest                        # unit tests on synthetic data, no download needed
-
-python scripts/download_data.py         # Philadelphia FY2017 + Chicago payments -> data/raw/
-python scripts/prepare_data.py          # encode + print the 10-experience benchmarks
-python scripts/run_baselines.py --quick # 2-epoch smoke run of SEL/JEL
+python -m pytest -q                 # about 1 minute on a CPU; no data download needed
 ```
 
-Tested with Python 3.12, PyTorch 2.6 (CPU), pandas 2.2 and scikit-learn 1.4.
+- `pytest` runs 152 tests. The 6 dashboard API tests are skipped until `app/requirements.txt` is installed; with it,
+  158 tests run.
+- `requirements-lock.txt` pins the versions every run used: Python 3.12, PyTorch 2.6 (CPU), NumPy 1.26, pandas 2.2,
+  scikit-learn 1.4, SciPy 1.13, XGBoost 3.4.
+- With newer libraries everything runs and the tests pass, but the Isolation Forest input of the fused detectors can
+  change in the third decimal on Chicago. In the fresh-clone check with scikit-learn 1.9 and pandas 3.1, test 3's
+  Chicago H9 difference moved from +0.001 to −0.001; the conclusions stayed the same.
+- On Windows with several Pythons installed, use `py -3.12` instead of `python`.
+- All runs use the CPU only.
 
-## Reproducing the Hemati et al. (2022) baselines
-
-```bash
-# Single-experience (SEL), 3 decay scenarios x 5 seeds, 100 epochs
-python scripts/run_baselines.py --city philadelphia --regimes single
-# Joint (JEL), trained on the "full" scenario, 5 seeds (~25 min/seed on a CPU)
-python scripts/run_baselines.py --city philadelphia --regimes joint
-# Fine-tuning (SFT) or the masked-feature model
-python scripts/run_baselines.py --regimes finetune
-python scripts/run_baselines.py --model masked --regimes single joint finetune
-```
-
-Results are written to `results/baselines_<city>_<model>[_tag].csv`, with a mean ± std table in `*_summary.md`.
-
-### Week 1 result: Philadelphia, one-hot AE, 5 seeds × 100 epochs (`results/summary_philadelphia_baseline_ae.md`)
-
-| Regime | ΔFP ×10³ (ours) | ΔFP (paper, Table 2) | L_Rec(A') ×10³ ours / paper | FN ratio | AUPRC | Recall@1% |
-|---|---|---|---|---|---|---|
-| SEL (any decay) | +1.41 ± 0.04 | +1.45 / +1.40 / +1.45 | 6.26 / 6.59 | 0.98 ± 0.04 | 0.15 ± 0.02 | 0.24 ± 0.07 |
-| JEL | −1.44 ± 0.06 | −1.36 ± 0.05 | 1.88 / 2.04 | 0.62 ± 0.13 | 0.36 ± 0.07 | 0.69 ± 0.07 |
-
-SEL is identical across the linear, exponential and instant scenarios because it only trains on the last
-experience, which is the same in all three (A' at 1%). The paper's small SEL differences are seed noise.
-Local and global anomaly losses are lower than in the paper (JEL local 11.9 vs 36.7), so our injected anomalies are
-somewhat harder. Run time: SEL ≈ 4 min per seed, JEL ≈ 40–75 min per seed on a 12-core CPU.
-
-Preliminary M1 check (1 seed, 10 epochs, `results/baselines_philadelphia_masked_m1check.csv`): fine-tuning the
-masked-feature model over the 10 experiences gives AUPRC 0.74 and Recall@1% 0.95. A separate check,
-`scripts/check_reason_codes.py`, trains the masked model on the last experience only (SEL, 10 epochs, seed 0); 70% of
-its top-3 reason codes on the 10 global anomalies are corrupted fields
-(`results/logs/check_reason_codes_philadelphia_masked_sel.log`). For model v1 (fine-tuned over E1–E10, 3 seeds) see
-`results/reason_codes_summary.md`.
-
-### Week 2 result: model v1 scoring comparison (`results/v1_scoring_summary.md`)
-
-v1 = masked-feature model (`configs/train.yaml` `masked`, 30 epochs), sequential fine-tuning over the 10 experiences
-of the linear scenario with a 2,000-record random replay buffer; scored on E10, seeds 0, 1, 2
-(`python scripts/run_v1.py`). The reference/fit set for latent distance and isolation forest is E1..E9.
-
-| Scorer | Philadelphia AUPRC | Philadelphia Recall@1% | Chicago AUPRC | Chicago Recall@1% |
-|---|---|---|---|---|
-| Reconstruction error | 0.14 ± 0.06 | 0.25 ± 0.05 | 0.01 ± 0.00 | 0.02 ± 0.03 |
-| Field surprisal | 0.67 ± 0.07 | 0.80 ± 0.05 | 0.59 ± 0.15 | 0.67 ± 0.19 |
-| Latent k-NN distance | 0.23 ± 0.03 | 0.32 ± 0.06 | 0.25 ± 0.06 | 0.53 ± 0.08 |
-| Isolation forest | 0.36 ± 0.07 | 0.53 ± 0.03 | 0.23 ± 0.06 | 0.43 ± 0.03 |
-
-## End-to-end pipeline (M1–M5) on the three datasets
-
-```bash
-python scripts/download_data.py --elliptic   # Elliptic CSVs from the public PyTorch Geometric mirror -> data/elliptic/
-python scripts/run_pipeline.py --dataset philadelphia --seeds 0 1 2
-python scripts/run_pipeline.py --dataset chicago --seeds 0 1 2
-python scripts/run_pipeline.py --dataset elliptic --seeds 0 1 2
-python scripts/run_pipeline.py --dataset chicago --quick         # 2-epoch smoke run (_quick outputs)
-python scripts/run_pipeline.py --dataset chicago --variant off   # modules off (v1 on the same data); see configs/pipeline.yaml
-```
-
-Per experience: score before learning (M1), alerts with top-3 reason codes and simulated analyst feedback (M4), drift gate
-(M3, `src/controltower/drift.py`, design in `docs/design/drift_gate.md`), fine-tuning with random replay (M1/M2), and
-canary accept / rollback (M5). Cities use the `linear_spread` scenario, Elliptic 5 time steps per experience. Settings
-are in `configs/pipeline.yaml` and `configs/train.yaml`. Outputs, one file set per seed:
-`results/pipeline/<dataset>_<variant>_s<seed>.csv` and `..._audit.json` (gate reports, analyst reviews with reason codes,
-canary decisions); accepted model versions go to `results/pipeline/versions/` (gitignored); every run is listed in
-`results/logs/pipeline_runs.md` with its command and git commit.
-
-### Final runs, baselines and ablations (Week 4)
-
-```bash
-python scripts/run_queue.py --list                    # every final run (plan: docs/design/week4_runs.md) and its status
-python scripts/run_queue.py --workers 4 --threads 3   # run what is missing -> results/final/ (resumable)
-python scripts/run_pipeline.py --dataset chicago --variant off --regime quarterly --name quarterly --out-dir results/final
-python scripts/run_scoring_ablation.py --dataset chicago --seeds 0 1 2   # ablation 2: re-score saved versions
-python scripts/make_tables.py                         # report/tables/*.tex, report/figures/*.pdf, results/tables/*.md
-```
-
-Baselines (`--regime`): `sel`, `jel`, `quarterly`, `window` (fresh masked model), `iforest`, `xgboost`
-(`src/controltower/stream_baselines.py`). `--set section.key=value` overrides a config value; `--name` names the
-outputs. Every row also holds the alert volume at 80% recall, the hypothesis metric.
-
-## Demo dashboard
-
-A read-only web dashboard for the demo. It shows only numbers read from files in `results/`; anything not
-computed yet shows the file it needs and the command that creates it.
-
-```bash
-python -m pip install -r app/requirements.txt   # fastapi + uvicorn (once)
-cd app/web && npm ci && cd ../..                   # front-end packages, pinned in package-lock.json (once)
-python scripts/run_dashboard.py                  # http://127.0.0.1:5173 ; Ctrl+C stops both servers
-```
-
-`run_dashboard.py` starts the API (uvicorn, port 8000) and the Vite dev server (port 5173, which proxies `/api`),
-waits until `/api/health` answers through the proxy, and stops both on Ctrl+C. Options: `--open` (browser),
-`--install` (run `npm ci` if needed), `--check` (start, check, stop), `--api-port`, `--web-port`, `--log-dir`.
-Fonts are bundled, so it works offline.
-On Windows with several Pythons installed, use `py -3.12` instead of `python` in these commands.
-
-| Page | Shows | Reads |
-|---|---|---|
-| Overview | Week-1 baseline reproduction vs the paper; v1 scorer summary | `results/summary_philadelphia_baseline_ae.md`, `results/v1_<city>_scoring.csv` |
-| Data stream | records per department E1–E10 (chart + table) | `results/experiences_<city>_linear.csv` |
-| Scoring | v1 scorers: AUPRC and Recall@1% with ± std, all metrics | `results/v1_<city>_scoring.csv` |
-| Strategies | none / EWC / replay (3 rules) / EWC+replay on E10 (seed 0), replay-buffer composition | `results/strategies_<city>.csv`, `results/dashboard/<city>_buffer.json` (`python scripts/run_strategies.py`) |
-| Alerts | top-1% records on E10, per-field surprisal, reason codes | `results/dashboard/<city>_alerts.json` (`python scripts/export_dashboard_data.py`) |
-| Drift gate | per experience: gate decision, breadth, records kept out of training, canary recall and rollbacks (all three datasets) | `results/pipeline/<dataset>_full_s<seed>.csv` (`python scripts/run_pipeline.py`) |
-| Elliptic | data files present or missing; what is tested | `data/elliptic/`, `src/controltower/data/elliptic.py` |
-
-Checks: `python -m pytest -q -p no:cacheprovider tests/test_api.py` (API), and in `app/web`:
-`npm run typecheck`, `npm run build`, and `node --experimental-strip-types --no-warnings checks/<page>_values.ts`
-(with the API on port 8765) to compare every displayed value with its source file.
-
-## Layout
-
-```
-configs/                 city configs, training hyper-parameters, decay scenarios (linear/exponential/instant/full)
-src/controltower/
-  data/payments.py       Philadelphia & Chicago: top-10 departments, anomaly injection, encoding, 10 experiences
-  data/elliptic.py       Elliptic Bitcoin: loader, edge features, delayed-label stream, npz cache
-  drift.py               M3 drift gate: latent MMD test, ADWIN, breadth, gated update
-  feedback.py            M4 reason codes, simulated analyst, re-ranking, confirmed normals for replay
-  governance.py          M5 canary set, calibrated threshold, rollback, audit log
-  models/autoencoder.py  baseline one-hot autoencoder (Hemati et al., 2022)
-  models/masked.py       M1 masked-feature model (embeddings + masked reconstruction, per-field scores)
-  training/loop.py       training loop; regimes single / joint / finetune; hooks for EWC & replay (Week 2)
-  training/strategies.py EWC and replay buffer (random / diversity / high_error) as loop hooks
-  metrics.py             dFP, FP/FN ratios, AUPRC, recall@1%, reason codes
-scripts/                 download, prepare, run baselines / v1 / strategies, export + launch the dashboard
-app/api/                 read-only FastAPI backend for the dashboard (serves configs/ and results/)
-app/web/                 dashboard front end (React + Vite + TypeScript + Tailwind + Recharts)
-tests/                   synthetic-data tests (fresh-clone check)
-report/                  LaTeX report (10 pt, section skeleton) + references.bib
-docs/meetings/           agendas + .ics invites; docs/literature/ novelty check
-```
-
-## Data
+## 2. Data
 
 | Dataset | Source | Rows used |
 |---|---|---|
 | Philadelphia City Payments FY2017 | OpenDataPhilly (Carto table `city_payments_fy2017`) | 238,894 raw; 180,684 in the top-10 departments |
 | Chicago Payments | data.cityofchicago.org `s4vu-giwb` (rows with a department) | 192,175 raw; 134,563 in the top-10 departments |
-| Elliptic Bitcoin | Kaggle `ellipticco/elliptic-data-set` (login), same files on the PyTorch Geometric mirror: `python scripts/download_data.py --elliptic` | 203,769 tx, 49 time steps |
+| Elliptic Bitcoin | Kaggle `ellipticco/elliptic-data-set`, same files on the PyTorch Geometric mirror | 203,769 transactions, 49 time steps |
 
-## Deviations from the paper's setup (please read before comparing numbers)
+```bash
+python scripts/download_data.py              # Philadelphia + Chicago -> data/raw/
+python scripts/download_data.py --elliptic   # Elliptic -> data/elliptic/
+python scripts/prepare_data.py               # encode the cities, print the 10-experience streams
+```
 
-1. **Encoded inputs are rebuilt.** The authors' encoded CSVs were never published (their README says "LINK-TO-BE-ADDED").
-   Philadelphia uses `fm, dept, char_, sub_obj, vendor_name, doc_ref_no_prefix, contract_number` (one-hot) plus
-   `transaction_amount` (min-max), which gives a one-hot dimension of 5,825 vs. 5,588 in the paper.
-2. **Chicago has changed.** The portal now exposes only 6 columns, and department is filled for 192k rows
-   (the paper used 399,158 rows and 66 categorical attributes). Contract numbers are capped at 2,000 values.
-3. **Anomalies** follow the paper's definitions (global = rare values, local = unusual combinations),
-   with 10 + 10 entering the last experience. We generate them without the Faker library.
-4. **JEL is true joint training** on the union of experiences, as the paper defines it. The reference code
-   calls Avalanche `Naive.train(stream)`, which trains the experiences one after another.
-5. **Loss scale.** We report mean BCE per input dimension (the reference code's `BCELoss()`). The paper does not
-   state its unit, but our values × 10³ land on the paper's scale (see below).
-6. Departments with fewer than 10,000 records run out in experiences 7–10. This matches the reference code.
+`data/` is not in git.
+
+**Data snapshots.** The runs used the files downloaded on 22 November 2026:
+
+| File | Rows | SHA-256 |
+|---|---|---|
+| `philadelphia_city_payments_fy2017.csv` | 238,894 | `88b1ae64719a0fafa4f9bf3eed241503078031f185c447b079f04c9d01ea1946` |
+| `chicago_payments.csv` | 192,175 | `bad0cefc7e9dfcf5c406eb2e58b083d200ff2eba2d8e314b6c62f4fabe090edc` |
+
+The Philadelphia file is fixed, and a new download gives the same file. **The Chicago portal keeps growing:** on
+7 December 2026 it returned 194,048 rows. A new download therefore gives a different Chicago stream, and
+`scripts/test*_stats.py` stop with an assertion, because the rebuilt stream no longer matches the stored runs. To
+reproduce the Chicago numbers, use the 22 November snapshot (ask the authors) and check its hash with
+`sha256sum data/raw/chicago_payments.csv`.
+
+All city anomalies are **synthetic**: global and local anomalies are injected as in Hemati et al. (2022). On Elliptic
+the illicit labels are real. See "Deviations from the paper" below before comparing numbers with the paper.
+
+## 3. Running the modules
+
+One call of `scripts/run_pipeline.py` runs one dataset and one or more seeds through all five modules. Per experience it:
+
+1. scores the new records before learning from them (M1);
+2. turns the top 1% into alerts with reason codes and simulated analyst verdicts, and re-ranks later scores (M4);
+3. runs the drift gate (M3);
+4. fine-tunes with replay (M1, M2), optionally with EWC;
+5. runs the canary accept / rollback step (M5).
+
+```bash
+python scripts/run_pipeline.py --dataset chicago --quick                 # 2-epoch smoke run (about 1 min)
+python scripts/run_pipeline.py --dataset philadelphia --seeds 0 1 2      # full system (30 epochs, ~15 min per seed)
+python scripts/run_pipeline.py --dataset chicago --set strategy.ewc=true --name full_ewc   # + EWC (arm F)
+python scripts/run_pipeline.py --dataset chicago --set strategy.ewc=true \
+       --set train.unk_p=0.05 --set train.unk_k=5 --name full_ewc_unk    # + [UNK] prior (arm U)
+```
+
+| To change | Option |
+|---|---|
+| One module off | `--variant no_gate`, `no_feedback`, `no_rollback` or `fixed_threshold` (M5 threshold not recalibrated) |
+| All modules off (model v1) | `--variant off` |
+| Retraining regime instead of continual training | `--regime quarterly` (periodic), `window`, `sel` or `jel` |
+| Other detectors | `--regime iforest` or `--regime xgboost` (delayed labels) |
+| Replay rule (M2) | `--set strategy.replay_rule=diversity` (also `high_error`, `filtered`) |
+| Test-data protocol | `--set data.seed_injection=true --set data.label_free_cap=true` (fresh anomalies per seed, label-free Chicago vocabulary cap) |
+| Name of the outputs | `--name <name>` |
+
+All settings are in `configs/pipeline.yaml` (gate, feedback, canary, variants) and `configs/train.yaml` (model and
+training).
+
+Outputs, one set per run:
+
+- `results/pipeline/<dataset>_<name>_s<seed>.csv`: one row per experience, with AUPRC, Recall@1%, alert volume at
+  80% recall, gate decision, canary recall and rollback;
+- `..._audit.json`: gate reports, analyst reviews with reason codes, and canary decisions along the E-23 lifecycle;
+- `scores/<...>.npz`: per-record scores, used by the fusion.
+
+Combining detectors (`src/controltower/fusion.py`):
+
+- `fisher(*scores)` combines rank p-values with Fisher's rule;
+- `spot_threshold(s, q)` sets a peaks-over-threshold alert threshold;
+- `LearnedWeights` learns detector weights from the analyst's verdicts.
+
+## 4. Reproducing the experiments
+
+Every run of the report is a job of `scripts/run_queue.py`. The queue skips jobs whose output exists, so it can be
+stopped and resumed. Each start writes a code manifest (git commit and file hashes) to `results/final/`.
+
+```bash
+python scripts/run_queue.py --list                         # every job and its status
+python scripts/run_queue.py --groups T3 --workers 4 --threads 3
+```
+
+| Group | What | Seeds | Output | Statistics |
+|---|---|---|---|---|
+| A1, A2, A3, C1 | Development runs: our system, baselines, our system + EWC | 0–4 | `results/final/` | `python scripts/make_tables.py` |
+| B1–B8 | Ablations (B2 = scoring functions, no training) | 0–2 | `results/final/` | `python scripts/make_tables.py` |
+| T | Clean test (pre-registered: `docs/design/clean_test_prereg.md`) | 10–17 | `results/clean_test/` | `python scripts/clean_test_stats.py` |
+| TU, T2 | `[UNK]` constants (seed 0), then test 2 (`docs/design/test2_prereg.md`) | 0; 20–27 | `results/test2_tuning/`, `results/clean_test2/` | `python scripts/test2_stats.py` |
+| T3 | Test 3 (`docs/design/test3_prereg.md`) | 28–35 | `results/clean_test3/` | `python scripts/test3_stats.py` |
+
+Rough compute on a 12-core CPU with 4 runs in parallel:
+
+- one test-3 run: 15–25 minutes;
+- test 3: about 4 hours (48 runs);
+- test 2: about 6 hours (64 runs);
+- clean test: about 11 hours (144 runs).
+
+The per-record scores of the tests are in git, so the statistics scripts run without training:
+
+```bash
+python scripts/test3_stats.py          # -> results/clean_test3/stats.md and stats.json
+```
+
+## 5. Tables, report and checks
+
+```bash
+python scripts/make_tables.py          # development runs and ablations -> report/tables/*.tex, results/tables/*.md
+python scripts/make_test_tables.py     # the three tests -> report/tables/tests.tex, report/tables/final_arms.tex
+python scripts/check_report_numbers.py # every result number in report/main.tex against the result files
+cd report && tectonic main.tex         # or compile on Overleaf with stylefile.sty and references.bib
+```
+
+No number in the tables is typed by hand. `check_report_numbers.py` recomputes the numbers of the abstract,
+introduction, results, ablations and conclusion from the result files, and fails on any mismatch. It also runs as
+part of `pytest`.
+
+## 6. Expected outputs
+
+These are the pre-registered tests. AUPRC is the mean over 8 seeds for E5–E10; p is the one-sided exact sign-flip
+p-value, Holm-corrected.
+
+| Test | Hypothesis | Philadelphia | Chicago |
+|---|---|---|---|
+| Clean test (10–17) | H1a/H1b optimizer fix O1 helps; H2 System v2 ≥ periodic − 0.05; H3 v2 > EWC + replay + O1 | all fail | all fail |
+| Test 2 (20–27) | H4 Fisher(P, F) > P | +0.068, 8/8, supported | +0.094, 8/8, supported |
+| | H5 Fisher(P, F) > F | +0.093, 8/8, supported | +0.108, 8/8, supported |
+| | H6 Fisher(P, F) > Fisher(P, P′) | +0.056, 8/8, supported | +0.089, 8/8, supported |
+| | H7 U > F | +0.011, 5/8, not supported | +0.051, 7/8, supported |
+| Test 3 (28–35) | H8 Fisher(P, F, IF) > Fisher(P, F) | +0.050, 8/8, supported | +0.089, 8/8, supported |
+| | H9 Fisher(P, F, U, IF) > Fisher(P, F, IF) | +0.035, 8/8, supported | +0.001, 6/8, not supported |
+
+Final detector F4 = Fisher(P, F, U, IF) in test 3:
+
+| | Philadelphia | Chicago |
+|---|---|---|
+| AUPRC | 0.922 | 0.897 |
+| AUPRC of periodic retraining | 0.752 | 0.686 |
+| Alert volume to catch 80% of the injected fraud | 0.28% | 0.33% |
+| Alert volume of periodic retraining | 0.48% | 1.97% |
+| Training minutes per run | 65 | 51 |
+| Training minutes of periodic retraining | 27 | 21 |
+
+On Elliptic no unsupervised method ranks above chance (AUPRC 0.07–0.08, chance 0.128). XGBoost with delayed labels
+reaches 0.80.
+
+A re-run reproduces these numbers up to the non-determinism of multi-threaded CPU training. The statistics scripts
+on the stored scores reproduce them exactly.
+
+## 7. Demo dashboard
+
+A read-only web dashboard. It shows only numbers read from `results/`.
+
+```bash
+python -m pip install -r app/requirements.txt   # fastapi + uvicorn (once)
+cd app/web && npm ci && cd ../..                 # front-end packages (once)
+python scripts/run_dashboard.py                  # http://127.0.0.1:5173 ; Ctrl+C stops both servers
+```
+
+| Page | What it shows |
+|---|---|
+| Overview | Baseline reproduction |
+| Data stream | Records per department |
+| Scoring | Scorer comparison |
+| Strategies | Strategy and replay comparison |
+| Alerts | Alerts with reason codes |
+| Drift gate | Gate decisions and canary per experience |
+| Elliptic | Status of the Elliptic data |
+
+Checks:
+
+- `python -m pytest -q tests/test_api.py`;
+- in `app/web`: `npm run typecheck`, `npm run build`, and the value checks in `checks/`.
+
+## 8. Layout
+
+```
+configs/                 training hyper-parameters (train.yaml), pipeline modules (pipeline.yaml), decay scenarios
+src/controltower/
+  data/payments.py       Philadelphia & Chicago: top-10 departments, anomaly injection, encoding, 10 experiences
+  data/elliptic.py       Elliptic Bitcoin loader and stream
+  models/masked.py       M1 masked-feature model (per-field scores, optional [UNK] prior)
+  models/autoencoder.py  baseline one-hot autoencoder (Hemati et al., 2022)
+  training/loop.py       training loop and regimes; hooks for EWC, replay and the gate
+  training/strategies.py M1/M2 EWC and replay memory (random / diversity / high_error / filtered)
+  drift.py               M3 drift gate: latent MMD test, ADWIN, breadth, gated update
+  feedback.py            M4 alerts, reason codes, simulated analyst, re-rank, confirmed normals
+  governance.py          M5 canary set, calibrated threshold, rollback, audit log
+  fusion.py              rank p-values, Fisher's rule, learned weights, peaks-over-threshold
+  stream_baselines.py    retraining regimes, Isolation Forest, XGBoost, Chow-Liu counts
+  scoring.py, metrics.py scoring functions; AUPRC, recall@1%, alert volume, dFP
+scripts/                 data, pipeline, run queue, statistics of the three tests, tables, number check, dashboard
+results/                 run outputs (final/, clean_test*/), tables (tables/), logs (logs/)
+report/                  LaTeX report, generated tables, figures, references.bib
+docs/                    pre-registrations (design/), plan changelog, reviews, audits, research notes
+tests/                   unit tests on synthetic data, plus the report-number check
+app/                     dashboard (FastAPI + React)
+```
+
+## 9. Deviations from the paper's setup (read before comparing numbers)
+
+1. **Encoded inputs are rebuilt.** The authors' encoded CSVs were never published. Philadelphia uses `fm, dept,
+   char_, sub_obj, vendor_name, doc_ref_no_prefix, contract_number` plus `transaction_amount`, which gives a one-hot
+   width of 5,825 against 5,588 in the paper.
+2. **Chicago has changed.** The portal now exposes 6 columns, and the department is filled for 192k rows (the paper
+   used 399,158 rows and 66 attributes). Contract numbers are capped at 2,000 values.
+   - In the development runs (seeds 0–4) the cap kept the values of injected anomalies, which uses the labels. Their
+     Chicago numbers are therefore optimistic.
+   - The tests use a label-free cap.
+3. **Anomalies** follow the paper's definitions, without the Faker library.
+   - The paper's scenarios put 10 global and 10 local anomalies in the last experience.
+   - Our pipeline uses `linear_spread`: 20 anomalies per experience in E5–E10.
+   - The development runs share one anomaly pool across seeds. The tests draw a fresh pool per seed.
+4. **JEL is true joint training** on the union of experiences.
+5. **Loss scale.** We report mean BCE per input dimension. Our ΔFP × 10³ lands on the paper's scale: SEL +1.41
+   against +1.40 to +1.45 in the paper, and JEL −1.44 against −1.36
+   (`results/summary_philadelphia_baseline_ae.md`).
+6. Departments with fewer than 10,000 records run out in experiences 7–10, as in the reference code.

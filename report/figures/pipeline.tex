@@ -45,7 +45,8 @@ alerts with reason codes, and the analyst's verdicts re-rank later scores and
 add confirmed-normal records to the replay data (M4). The drift gate decides
 which records the model may learn from (M3); the model is fine-tuned on them
 with the replay memory (M1, M2), and the canary test keeps or rolls back the
-update and logs the decision (M5). Labels are used only by the simulated
-analyst, the canary set and the evaluation.}
+update and logs the decision (M5). The final detector runs this loop
+for each continual model and combines their scores with those of periodic
+retraining and an Isolation Forest (Eq.~\eqref{eq:fisher}).}
 \label{fig:pipeline}
 \end{figure}
