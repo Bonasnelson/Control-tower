@@ -249,7 +249,7 @@ app/                     dashboard (FastAPI + React)
    char_, sub_obj, vendor_name, doc_ref_no_prefix, contract_number` plus `transaction_amount`, which gives a one-hot
    width of 5,825 against 5,588 in the paper.
 2. **Chicago has changed.** The portal now exposes 6 columns, and the department is filled for 192k rows (the paper
-   used 399,158 rows and 66 attributes). Contract numbers are capped at 2,000 values.
+   used 399,158 rows with 6 categorical and 1 numerical attribute). Contract numbers are capped at 2,000 values.
    - In the development runs (seeds 0–4) the cap kept the values of injected anomalies, which uses the labels. Their
      Chicago numbers are therefore optimistic.
    - The tests use a label-free cap.

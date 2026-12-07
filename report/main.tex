@@ -31,7 +31,7 @@
 \renewcommand{\floatpagefraction}{0.8}
 
 \title{Control Tower: A Drift-Aware, Explainable Continual-Learning System\\
-for Fraud and Journal-Entry Risk Monitoring in Banks}
+for Anomaly Monitoring in Payment Audits}
 \author{%
   Bonas Djamadjeu Djietcheu\\
   Carleton University\\
@@ -93,7 +93,7 @@ learns whatever the new data contain, including the anomalies. Continual
 learning (CL) updates the model on each new batch instead, with methods such as
 Elastic Weight Consolidation (EWC) \citep{kirkpatrick2017overcoming} and replay
 \citep{rolnick2019experience} against forgetting, and
-\citet{hemati2022continual} showed that it works for anomaly detection in
+\citet{hemati2022continual} gave initial evidence that it helps anomaly detection in
 continuous auditing. Two problems remain open. A continual detector must decide
 whether a change is a new normal to learn or a group of anomalies to keep
 flagging, since an update on the wrong records teaches the model that fraud is
@@ -174,7 +174,8 @@ continuous auditing: a one-hot autoencoder on city payments split into ten
 experiences in which a department decays linearly, exponentially or at once,
 with injected global and local anomalies. They compare training on the last
 experience (SEL), joint training on all of them (JEL), fine-tuning, EWC and
-replay, and find that the CL strategies come close to JEL. We use their setup
+replay, and report that CL beats retraining on all data, although JEL has the
+lowest loss gap in their Philadelphia results. We use their setup
 as our benchmark. \citet{schreyer2022federated} extend this line to federated CL
 across audit clients. These studies measure success with reconstruction losses
 and treat every change as something to absorb. They do not separate business
@@ -495,7 +496,8 @@ decay is used for joint training. Departments with fewer than 10{,}000 records
 run out of data in $E_7$--$E_{10}$, as in the reference code.
 
 \paragraph{Injected anomalies.}
-As in \citet{hemati2022continual}, we inject two kinds of anomalies. A
+Following the definitions of \citet{hemati2022continual}, whose generator is
+not described, we inject two kinds of anomalies. A
 \emph{global} anomaly is a copy of a real record whose vendor and one other
 categorical field get values that never occur in the data, and whose amount is
 set to 2 to 5 times the 99.9th percentile. A \emph{local} anomaly uses only
@@ -522,9 +524,9 @@ injected anomalies no better than chance.
 \paragraph{Deviations from the original setup.}
 We rebuilt the encoding from the raw data, since the authors' encoded files
 were never published (one-hot width 5{,}825 on Philadelphia against 5{,}588 in
-the paper). The Chicago portal now offers six columns, against 66 categorical
-attributes and 399{,}158 records in the paper, so our Chicago numbers are not
-comparable with the paper's. Chicago contract numbers take about 31{,}000 values, so we cap them
+the paper). The Chicago portal now gives 192{,}175 records with a department, against
+399{,}158 in the paper, so our Chicago numbers are not comparable with the
+paper's. Chicago contract numbers take about 31{,}000 values, so we cap them
 at 2{,}000 values and merge the rarer ones into a single ``other'' value. In
 the development runs (seeds 0--4) this cap also kept every value that occurs in
 an injected anomaly, which uses the labels: the never-seen vendors of global
@@ -590,7 +592,9 @@ seeds a hypothesis can only be supported when nearly every seed favours it.
 The constants of the \texttt{[UNK]} prior were chosen before test~2 on seed 0
 only; the candidates of test~3 were chosen on the seeds of test~2 after it had
 been analysed. The pre-registrations, run logs and code manifests are in the
-repository (\texttt{docs/design}, \texttt{results/clean\_test*}).
+repository (\texttt{docs/design}, \texttt{results/clean\_test*}); each
+pre-registration was written before its test's runs but committed to git only
+after them.
 
 \paragraph{Metrics.} \emph{AUPRC} is the average precision of the final
 scores with the known fraud as the positive class (on Elliptic over the
@@ -734,7 +738,8 @@ regimes (0.58 and 0.67).
 
 \paragraph{Reproduction check.} Our one-hot autoencoder reproduces the
 $\Delta$FP of \citet{hemati2022continual} on Philadelphia (last experience, 5
-seeds): $1.41 \pm 0.04$ for SEL against 1.40--1.45 in the paper, and
+seeds): $1.41 \pm 0.04$ for SEL against 1.40--1.45 over the paper's three decay
+scenarios, and
 $-1.44 \pm 0.06$ for JEL against $-1.36 \pm 0.05$.
 
 \subsection{Ablations}\label{sec:ablations}
