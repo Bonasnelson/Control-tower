@@ -140,6 +140,7 @@ def main(argv: list[str] | None = None) -> int:
     lines += [f"| {c} | {arm} | {m.auprc:.3f} | {m.alert_volume:.2f} | {m.ap_global:.2f} | {m.ap_local:.2f} |"
               for (c, arm), m in means.iterrows()]
     (PILOT_DIR / "pilot.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    sys.stdout.reconfigure(encoding="utf-8")  # the Windows console is cp1252
     print("\n".join(lines[:8 + len(res)]))
     return 0
 

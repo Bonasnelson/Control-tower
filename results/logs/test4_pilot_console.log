@@ -1,0 +1,35 @@
+2026-12-07 09:28:09 code manifest code_manifest_20261207_092808.json
+2026-12-07 09:28:09 queue start: 16 of 16 jobs to run, 6 workers x 2 threads
+2026-12-07 09:28:09 start PU philadelphia_t4p_periodic_unk_s20
+2026-12-07 09:28:09 start PU chicago_t4p_periodic_unk_s20
+2026-12-07 09:28:09 start PU philadelphia_t4p_periodic_unk_s21
+2026-12-07 09:28:09 start PU chicago_t4p_periodic_unk_s21
+2026-12-07 09:28:09 start PU philadelphia_t4p_periodic_unk_s22
+2026-12-07 09:28:09 start PU chicago_t4p_periodic_unk_s22
+2026-12-07 09:51:09 done chicago_t4p_periodic_unk_s20 rc=0 23.0 min
+2026-12-07 09:51:09 start PU philadelphia_t4p_periodic_unk_s23
+2026-12-07 09:51:14 done chicago_t4p_periodic_unk_s21 rc=0 23.1 min
+2026-12-07 09:51:14 done chicago_t4p_periodic_unk_s22 rc=0 23.1 min
+2026-12-07 09:51:14 start PU chicago_t4p_periodic_unk_s23
+2026-12-07 09:51:14 start PU philadelphia_t4p_periodic_unk_s24
+2026-12-07 09:57:34 done philadelphia_t4p_periodic_unk_s21 rc=0 29.4 min
+2026-12-07 09:57:34 start PU chicago_t4p_periodic_unk_s24
+2026-12-07 09:57:54 done philadelphia_t4p_periodic_unk_s20 rc=0 29.8 min
+2026-12-07 09:57:54 start PU philadelphia_t4p_periodic_unk_s25
+2026-12-07 09:57:59 done philadelphia_t4p_periodic_unk_s22 rc=0 29.8 min
+2026-12-07 09:57:59 start PU chicago_t4p_periodic_unk_s25
+2026-12-07 10:17:15 done chicago_t4p_periodic_unk_s23 rc=0 26.0 min
+2026-12-07 10:17:15 start PU philadelphia_t4p_periodic_unk_s26
+2026-12-07 10:22:50 done chicago_t4p_periodic_unk_s24 rc=0 25.3 min
+2026-12-07 10:22:50 start PU chicago_t4p_periodic_unk_s26
+2026-12-07 10:23:35 done chicago_t4p_periodic_unk_s25 rc=0 25.6 min
+2026-12-07 10:23:35 start PU philadelphia_t4p_periodic_unk_s27
+2026-12-07 10:24:30 done philadelphia_t4p_periodic_unk_s23 rc=0 33.3 min
+2026-12-07 10:24:30 start PU chicago_t4p_periodic_unk_s27
+2026-12-07 10:24:50 done philadelphia_t4p_periodic_unk_s24 rc=0 33.6 min
+2026-12-07 10:29:55 done philadelphia_t4p_periodic_unk_s25 rc=0 32.0 min
+2026-12-07 10:42:45 done chicago_t4p_periodic_unk_s26 rc=0 19.9 min
+2026-12-07 10:43:40 done chicago_t4p_periodic_unk_s27 rc=0 19.2 min
+2026-12-07 10:44:00 done philadelphia_t4p_periodic_unk_s26 rc=0 26.8 min
+2026-12-07 10:46:05 done philadelphia_t4p_periodic_unk_s27 rc=0 22.5 min
+2026-12-07 10:46:10 queue end: 0 failed []
