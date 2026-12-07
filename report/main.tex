@@ -65,7 +65,7 @@ their test. The two detectors, however, miss different
 anomalies. Combining their rank $p$-values with Fisher's rule beats each of
 them in all 8 seeds of both cities. Adding an Isolation Forest and a continual
 model with a rare-value prior gives our final detector: AUPRC 0.92 and 0.90,
-against 0.75 and 0.69 for periodic retraining. To catch 80\% of the injected
+against 0.75 and 0.69 for periodic retraining (Philadelphia, Chicago). To catch 80\% of the injected
 fraud it alerts 0.28\% and 0.33\% of the records instead of 0.48\% and 1.97\%,
 at 2.4 to 3.4 times the training cost. The Isolation Forest helps through
 global anomalies whose injection it matches, and the gain from the rare-value
@@ -147,7 +147,8 @@ needed fewer alerts, and the first pre-registered test rejected both planned
 improvements. But our continual model finds more of the global anomalies and
 periodic retraining more of the local ones, so their Fisher combination beats
 each of them in all 8 seeds of both cities. With an Isolation Forest and the
-rare-value model added, it catches 80\% of the injected fraud while alerting
+rare-value model added, on Philadelphia and Chicago it catches 80\% of the
+injected fraud while alerting
 0.28\% and 0.33\% of the records, against 0.48\% and 1.97\% for periodic
 retraining, at 2.4 to 3.4 times its training time. The Isolation Forest helps
 through global anomalies whose injection it matches, the rare-value gain is
@@ -279,9 +280,9 @@ experience $E_e$ gets a quadratic penalty,
 \end{aligned}
 \label{eq:ewc}
 \end{equation}
-$\Omega$ is the diagonal Fisher information ($F$ already counts the
+$\Omega$ is the diagonal Fisher information (not $F$, which counts the
 categorical fields), estimated at the end of each experience from 2{,}048
-records of $G_{e'}$ in mini-batches of 64 and summed over past experiences;
+admitted records $G_{e'}$ (Eq.~\eqref{eq:gated}) in mini-batches of 64 and summed over past experiences;
 $\theta^{*}$ is the latest snapshot, and $\lambda = 10^{4}$.
 
 Every epoch of experience $E_e$ trains on
@@ -322,8 +323,8 @@ A rollback restores the weights only; the replay memory and the EWC statistics
 keep what they gathered from $E_e$. Equations~\eqref{eq:mfr}--\eqref{eq:canary}
 define the whole learning process. EWC, the gate, the feedback and the rollback
 can each be switched off, which gives the ablations of
-Section~\ref{sec:experiments}. The Week~4 system used replay without EWC; the
-system with EWC is the arm F of the tests.
+Section~\ref{sec:experiments}. Our development system used replay without EWC;
+with EWC it is arm F of the tests.
 
 \subsection{Scoring}\label{sec:scoring}
 A trained model scores a record $r$ by its reconstruction error or its field
@@ -463,11 +464,11 @@ a stated false-alarm risk instead of a fixed alert count.
 % ---------------------------------------------------------------------
 \section{Experiments}\label{sec:experiments}
 % Budget: 4.25 pages. Setup drafted Week 4 (Chang Lee); results Week 4 (both).
-\subsection{Datasets}
+\subsection{Datasets}\label{sec:data}
 \paragraph{City payments.}
 We follow the benchmark construction of \citet{hemati2022continual} and use
 two public payment ledgers. The Philadelphia City Payments data for fiscal year
-2017 (OpenDataPhilly) have 238{,}894 records, of which 180{,}684 belong to the
+2017 (Open-Data-Philly) have 238{,}894 records, of which 180{,}684 belong to the
 ten departments with the most payments. The Chicago Payments data
 (data.cityofchicago.org, downloaded on 22 November 2026) have 192{,}175 records with a department, of which
 134{,}563 belong to the top ten departments. For Philadelphia we use $F = 7$
@@ -522,15 +523,15 @@ injected anomalies no better than chance.
 We rebuilt the encoding from the raw data, since the authors' encoded files
 were never published (one-hot width 5{,}825 on Philadelphia against 5{,}588 in
 the paper). The Chicago portal now offers six columns, against 66 categorical
-attributes and 399{,}158 records in the paper. Chicago contract numbers take about 31{,}000 values, so we cap them
+attributes and 399{,}158 records in the paper, so our Chicago numbers are not
+comparable with the paper's. Chicago contract numbers take about 31{,}000 values, so we cap them
 at 2{,}000 values and merge the rarer ones into a single ``other'' value. In
 the development runs (seeds 0--4) this cap also kept every value that occurs in
 an injected anomaly, which uses the labels: the never-seen vendors of global
-anomalies kept their own codes instead of falling into ``other''. Chicago's
-development numbers are therefore optimistic. The pre-registered tests
+anomalies kept their own codes instead of falling into ``other'', so Chicago's
+development numbers are optimistic. The pre-registered tests
 (Section~\ref{sec:setup}) use a label-free cap that keeps the 1{,}999 most
-frequent values only. Chicago numbers are therefore not comparable with the
-paper.
+frequent values only.
 
 \paragraph{Elliptic.} The Elliptic Bitcoin dataset \citep{weber2019elliptic}
 (PyTorch Geometric copy) holds 203{,}769 transactions over 49 time steps with
@@ -573,7 +574,7 @@ of the stream, the canary set and the model.
 \paragraph{Development runs and pre-registered tests.} The main comparison and
 the ablations (seeds 0--4 and 0--2) were inspected repeatedly while the system
 was developed, and they share the two defects noted in
-Section~\ref{sec:experiments} (one anomaly pool for all seeds, a
+Section~\ref{sec:data} (one anomaly pool for all seeds, a
 label-dependent vocabulary cap on Chicago). We report them as development
 results, with mean $\pm$ standard deviation and no significance claim. Every
 claim that a method is better rests instead on one of three tests on the
@@ -603,7 +604,7 @@ anomalies separately, canary recall and rollbacks, and training time. Our
 system's metrics use its final scores, after the feedback re-rank
 (Eq.~\eqref{eq:rerank}).
 
-\paragraph{Hyper-parameters.} All values were fixed before the final runs and
+\paragraph{Hyper-parameters.} All values were fixed before the runs that use them and
 are stored in \texttt{configs/train.yaml} and \texttt{configs/pipeline.yaml}.
 The model uses field embeddings of size 16, hidden layers of 256 and 128 units,
 a latent size of 32, mask ratio $\rho = 0.3$ and dropout 0.1. It is trained
@@ -638,9 +639,9 @@ every seed of both cities, by 0.10 to 0.23, almost entirely on the local
 anomalies (Philadelphia, replay: local AP 0.69 without O1, 0.23 with it). The
 training loss is equal or lower with O1; an analysis of the saved models after
 the test points to embedding rows of values absent from training, which keep
-their random norm without weight decay. System v2 is 0.28 and 0.23 below
-periodic retraining. Outside the
-hypotheses, our Week~4 system with EWC (F, without O1) has AUPRC 0.733 against
+their random norm without weight decay. System v2's AUPRC is 0.28 and 0.23
+below that of periodic retraining. Outside the
+hypotheses, our development system with EWC (F, without O1) has AUPRC 0.733 against
 0.740 for periodic retraining on Philadelphia, and 0.728 against 0.689 on
 Chicago (higher in 7 of 8 seeds).
 
@@ -664,7 +665,7 @@ raises AUPRC by $+0.050$ on Philadelphia and $+0.089$ on Chicago, in all 8
 seeds (H8 supported on both). Adding U raises it by a further $+0.035$ on
 Philadelphia (8 of 8 seeds, supported), but not on Chicago ($+0.001$, 95\% CI
 $[-0.008, +0.009]$; not supported). U's own gain over F on Chicago in test~2
-does not replicate either (0.704 against 0.724 here, descriptive). We take
+does not replicate either (U 0.704 against F 0.724 in test~3, descriptive). We take
 \emph{F4} = Fisher(P, F, U, IF) as the proposed detector: it has the highest
 AUPRC on both cities (0.922 and 0.897), and its gain over Fisher(P, F, IF) is
 confirmed on Philadelphia only. To catch 80\% of the fraud it alerts 0.28\% and
@@ -703,7 +704,7 @@ and 40 minutes and periodic retraining for 15 and 12. F4 therefore costs 2.4 to
 \paragraph{Development runs (seeds 0--4).} Their tables (all methods,
 per-seed checks, costs, curves) are in \texttt{results/tables/}, without
 significance claims. Their Chicago numbers are
-optimistic because of the label-dependent cap (Section~\ref{sec:experiments}):
+optimistic because of the label-dependent cap (Section~\ref{sec:data}):
 periodic retraining reaches 0.94 there, against 0.68--0.69 in the tests. Our system
 without EWC needed more alerts than periodic retraining to catch 80\% of the
 fraud, 1.1\% against 0.4\% of the records on Philadelphia and 0.9\% against
@@ -751,7 +752,7 @@ gate} (ablation 1) helps on Chicago (0.82 against 0.79) and is within noise on
 Elliptic; on Philadelphia both arms scored every experience with the same
 model. The \emph{analyst feedback} (ablation 5) hurts on Chicago (0.87 without
 it): the re-rank also lowers injected anomalies that lie close to normal
-records. In the main runs it takes Chicago's AUPRC from 0.89 before it to 0.79
+records. In the development runs it takes Chicago's AUPRC from 0.89 before it to 0.79
 after it (0.93 to 0.89 with EWC) and Philadelphia's from 0.60 to 0.62. Budgets
 of 0.5\% or 2\% and a fixed canary threshold (ablation 7) change little.
 
@@ -796,7 +797,7 @@ the development runs failed on fresh seeds. Second, continual and retrained mode
 label-free Fisher combination of their rank $p$-values beats both, and beats a
 combination of two retrained models. With an Isolation Forest and a rare-value
 continual model added, it needs 41\% and 76\% fewer alerts than periodic
-retraining to catch 80\% of the injected fraud, at 2.4 to 3.4 times its
+retraining on Philadelphia and Chicago to catch 80\% of the injected fraud, at 2.4 to 3.4 times its
 training cost. Third, the governance modules make every update auditable and
 reversible, but their effect on detection is modest here: the gate's exclusion
 path is almost unused, the feedback re-rank hurts on Chicago, and the canary's

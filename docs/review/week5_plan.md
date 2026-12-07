@@ -24,8 +24,8 @@ The proposed detector is **F4 = Fisher(P, F, U, IF)** (#68): highest AUPRC on bo
 | W5-8 | Layout to 12–14 pages (font unchanged; cut text, move the earlier single-experience ablations out) | report | W5-7 | done (#71) |
 | W5-9 | Every number in the text checked against the tables (script) | master | W5-8 | done (#72) |
 | W5-10 | README (setup, data, per-module and per-test commands, tables, tests, expected outputs); fresh-clone test | code | W5-2 | done (#72); Chicago data snapshot needed for exact reproduction |
-| W5-11 | Two proofreading passes, logged | master | W5-9 | todo |
-| W5-12 | `docs/audit/audit-5-final.md` | auditor | all | done (no FAIL; not ready until W5-11 and partner review) |
-| W5-13 | Release commands (merge, tag v1.0) for the user, after W5-10 and W5-11 | master | all | prepared (`docs/review/release-v1.0.md`); run after W5-11 and partner review |
+| W5-11 | Two proofreading passes, logged | master | W5-9 | done (`docs/review/proofreading-w5-11.md`, 16 fixes) |
+| W5-12 | `docs/audit/audit-5-final.md` | auditor | all | done (no FAIL; addendum after W5-11: not ready until partner review) |
+| W5-13 | Release commands (merge, tag v1.0) for the user, after W5-10 and W5-11 | master | all | prepared (`docs/review/release-v1.0.md`); run after the partner review |
 
 Review checkpoints (human): partner review of the compiled report after W5-8 and after W5-11. They stay **pending** until the user confirms.

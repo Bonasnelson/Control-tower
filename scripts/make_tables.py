@@ -334,7 +334,7 @@ def build(run_dir: Path, report_dir: Path | None, tables_dir: Path, figures: boo
     out["ablations"] = (latex_table(
         "tab:ablations", "Ablations (seeds 0--2), AUPRC and alert volume at 80\\% recall (\\%), mean $\\pm$ std. Each "
         "block repeats our system (\\emph{reference}) on the same seeds. Elliptic is run only for ablation 1; "
-        "``–'' marks settings that were not run. Ablation 2 (scoring function) is in \\texttt{results/tables/scoring.md}."
+        "``–'' marks settings that were not run. Ablation 2 (scoring function) is in \\texttt{results/tables/scoring.md}. "
         f"Source: {src}.", ah, ["", ""] + grp[1:], abody_tex, "ll" + "cc" * 3),
         md_table("Ablations (seeds 0-2): AUPRC and AV@80% (%)", ["Ablation", "Setting"] + [
             f"{DS_LABEL[d]} {m}" for d in DATASETS for m in ("AUPRC", "AV@80%")], abody_md))

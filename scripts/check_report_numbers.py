@@ -134,7 +134,7 @@ def claims() -> list[tuple[str, str]]:
     h1 = [-hyp(T1H, h, k)["mean_diff"] for h in ("H1a", "H1b") for k in CITIES]
     c.append(("results", f"by {min(h1):.2f} to {max(h1):.2f}"))
     c.append(("results", f"local AP {m(T1, 'R', ph, 'ap_local'):.2f} without O1, {m(T1, 'RO', ph, 'ap_local'):.2f} with it"))
-    c.append(("results", f"System v2 is {-hyp(T1H, 'H2', ph)['mean_diff']:.2f} and {-hyp(T1H, 'H2', ch)['mean_diff']:.2f} below"))
+    c.append(("results", f"System v2's AUPRC is {-hyp(T1H, 'H2', ph)['mean_diff']:.2f} and {-hyp(T1H, 'H2', ch)['mean_diff']:.2f} below"))
     fp1 = int((per_seed(T1, ch).F > per_seed(T1, ch).P).sum())
     c.append(("results", f"AUPRC {m(T1, 'F', ph):.3f} against {m(T1, 'P', ph):.3f} for periodic retraining on Philadelphia, "
                          f"and {m(T1, 'F', ch):.3f} against {m(T1, 'P', ch):.3f} on Chicago (higher in {fp1} of 8 seeds)"))
@@ -152,7 +152,7 @@ def claims() -> list[tuple[str, str]]:
     c.append(("results", f"raises AUPRC by ${h8[ph]['mean_diff']:+.3f}$ on Philadelphia and ${h8[ch]['mean_diff']:+.3f}$ on Chicago"))
     c.append(("results", f"a further ${h9[ph]['mean_diff']:+.3f}$ on Philadelphia ({h9[ph]['seeds_in_favour']} of 8 seeds"))
     c.append(("results", f"(${h9[ch]['mean_diff']:+.3f}$, 95\\% CI $[{h9[ch]['ci_low']:+.3f}, {h9[ch]['ci_high']:+.3f}]$"))
-    c.append(("results", f"({m(T3, 'U', ch):.3f} against {m(T3, 'F', ch):.3f} here"))
+    c.append(("results", f"(U {m(T3, 'U', ch):.3f} against F {m(T3, 'F', ch):.3f} in test~3"))
     c.append(("results", f"({f4[ph]:.3f} and {f4[ch]:.3f})"))
     c.append(("results", f"it alerts {pct(av_f4[ph])}\\% and\n{pct(av_f4[ch])}\\% of the records, against {pct(av_p[ph])}\\% and {pct(av_p[ch])}\\%"))
     # ---- global / local

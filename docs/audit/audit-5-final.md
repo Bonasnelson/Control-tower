@@ -39,7 +39,7 @@ logged before its runs (#61, #63, #66).
 - on Elliptic, no unsupervised method ranks above chance.
 
 **Release is blocked only by human steps:**
-- W5-11 proofreading has not been done;
+- W5-11 proofreading: done after this audit (addendum, §9);
 - the partner reviews are pending;
 - the W5-1 bibliography edit is not yet committed.
 
@@ -47,11 +47,11 @@ logged before its runs (#61, #63, #66).
 | Item | Status | Evidence |
 |---|---|---|
 | Conclusion | Done | §5. Three findings, limits, shadow-mode pilot (#70) |
-| Abstract ≤ 300 words, numbers from final tables | Done | 295 words, counted by script. Its numbers are among the 56 checked |
+| Abstract ≤ 300 words, numbers from final tables | Done | 297 words after W5-11 (295 at the audit), counted by script. Its numbers are among the 56 checked |
 | References 15–30, ≤ 2 pages, all cited, resolving | Done (W5-1) | 28 entries, 28 `\bibitem`s, all cited. The list takes about 1.6 pages (p. 13 from mid-page, p. 14). The 8 Week 5 entries were checked on 2026-12-06. Hemati 2022 (venue name completed), Schreyer 2022 (NeurIPS 2022 FL workshop added), Dalle Pezze 2022 and OSFI E-23 were re-checked on 2026-12-07. The other entries were not re-fetched, and their metadata are standard (PNAS, NeurIPS, KDD, ICDM, TNNLS, JMLR, CSUR) |
 | Layout 12–14 pages, font unchanged | Done | 14 pages including references, 10 pt (#71, #72). Tables moved to `results/tables/`, not deleted. The pre-cut source is kept at `docs/review/report_full_before_w5-8.tex` |
 | Every number vs tables | Done | `check_report_numbers.py`: 56/56, also run by `pytest`. It found two wrong numbers, both fixed (#72) |
-| Two proofreading passes, logged | **Not done** | W5-11 is still `todo` in `docs/review/week5_plan.md` |
+| Two proofreading passes, logged | Done (addendum §9) | `docs/review/proofreading-w5-11.md` |
 | Approach vs code (Eqs., figures, M1–M5) | Done | `docs/review/approach-week5.md`: all match; 4 text fixes, no code change |
 | README | Done | Sections: setup, data with snapshot hashes, module options, per-test commands, tables, checks, expected outputs, deviations |
 | Fresh-clone test following only the README | Done, with findings | (#72) Install, 151 tests passed + API tests skipped without the dashboard extras, download, quick run, number check. **Findings:** (a) 3 missing dependencies, now added; (b) newer libraries shift the Chicago Isolation Forest input in the 3rd decimal, so `requirements-lock.txt` was added, and with it test 3 reproduces digit for digit; (c) the Chicago portal has grown, so exact Chicago reproduction needs the 22 Nov snapshot |
@@ -114,13 +114,13 @@ logged before its runs (#61, #63, #66).
 | R5 Placement | PASS | Datasets only in §4.1, results only in §4 and the Introduction/Abstract summaries | – |
 | Pages | PASS | 14 including references | – |
 | References | PASS | 28 (15–30), about 1.6 pages, all cited | Commit the W5-1 edit |
-| Abstract | PASS | 295 words | – |
+| Abstract | PASS | 297 words | – |
 | Numbers | PASS | 56/56 by script | – |
 | Fresh clone | PASS with risk | Works following the README; exact Chicago reproduction needs the 22 Nov snapshot | §7 |
-| Proofreading | **PENDING** | W5-11 not done | Two logged passes |
+| Proofreading | PASS | Two logged passes (§9) | – |
 | Freeze | PASS | All post-freeze runs under logged user exceptions | – |
 
-**Verdict:** no FAIL. **Not ready for release** until the proofreading passes are logged and the partner review is confirmed.
+**Verdict:** no FAIL. **Not ready for release** until the partner review is confirmed (the proofreading passes are logged, §9).
 
 ## 7. Risks
 - **The Chicago data snapshot (medium).** The portal changed after our download. Options for the user:
@@ -139,3 +139,14 @@ logged before its runs (#61, #63, #66).
   - then two proofreading passes (W5-11) or ask the master to run them.
 - **Master:** log the two proofreading passes in `docs/review/` and re-run `check_report_numbers.py` and the page count after them.
 - **Release (W5-13):** only after the above. The commands are in `docs/review/release-v1.0.md`.
+
+## 9. Addendum (2026-12-07, after W5-11)
+The auditor re-checked after the two proofreading passes (`docs/review/proofreading-w5-11.md`, 16 fixes).
+- **Results unchanged:** wording and typography only. No result or claim changed.
+- **Numbers:** 56/56. The two reworded sentences with numbers are matched again by the checker.
+- **Report:** 14 pages, references from p. 13; 0 overfull boxes, no undefined reference.
+- **Abstract:** 297 words.
+- **Tests:** `pytest` 158 passed.
+- **References:** two arXiv entries now print their source; two capitalisations fixed.
+
+The remaining blocker is the partner review (human). The Chicago snapshot decision (§7) is open, but it does not block the release.

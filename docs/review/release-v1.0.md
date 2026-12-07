@@ -1,7 +1,7 @@
 # Release v1.0: commands (W5-13)
 
 **Do not run these yet.** Run them only after:
-1. the two proofreading passes (W5-11) are logged;
+1. the two proofreading passes (W5-11) are logged (done, `docs/review/proofreading-w5-11.md`);
 2. the partner review of the compiled report is confirmed;
 3. `python -m pytest -q` and `python scripts/check_report_numbers.py` pass on the final commit;
 4. the user has decided on the Chicago snapshot (audit 5, §7).
