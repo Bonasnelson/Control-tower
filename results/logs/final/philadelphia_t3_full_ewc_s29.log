@@ -1,0 +1,27 @@
+[philadelphia_t3_full_ewc_s29] 180,884 records, 10 experiences, canary 500 good / 80 bad (unused known-fraud records), regime continual, replay random, ewc True, modules {'gate': True, 'feedback': True, 'rollback': True, 'calibrate': True}
+[philadelphia_t3_full_ewc_s29] E1: n=9110 fraud=0 AUPRC=nan R@1%=nan gate=first trained=9110 canary=0.62 accepted (72s)
+[philadelphia_t3_full_ewc_s29] E2: n=9530 fraud=0 AUPRC=nan R@1%=nan gate=stable trained=9530 canary=0.72 accepted (199s)
+C:\Users\Alfre\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\joblib\externals\loky\backend\context.py:136: UserWarning: Could not find the number of physical cores for the following reason:
+[WinError 2] The system cannot find the file specified
+Returning the number of logical cores instead. You can silence this warning by setting LOKY_MAX_CPU_COUNT to the number of cores you want to use.
+  warnings.warn(
+  File "C:\Users\Alfre\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\joblib\externals\loky\backend\context.py", line 257, in _count_physical_cores
+    cpu_info = subprocess.run(
+               ^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 1538, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[philadelphia_t3_full_ewc_s29] E3: n=9310 fraud=0 AUPRC=nan R@1%=nan gate=stable trained=9310 canary=0.93 accepted (320s)
+[philadelphia_t3_full_ewc_s29] E4: n=9170 fraud=0 AUPRC=nan R@1%=nan gate=stable trained=9170 canary=0.96 accepted (440s)
+[philadelphia_t3_full_ewc_s29] E5: n=9180 fraud=20 AUPRC=0.723 R@1%=0.80 gate=stable trained=9180 canary=0.97 accepted (566s)
+[philadelphia_t3_full_ewc_s29] E6: n=8990 fraud=20 AUPRC=0.808 R@1%=1.00 gate=stable trained=8990 canary=0.99 accepted (689s)
+[philadelphia_t3_full_ewc_s29] E7: n=7605 fraud=20 AUPRC=0.721 R@1%=0.90 gate=stable trained=7605 canary=0.99 accepted (798s)
+[philadelphia_t3_full_ewc_s29] E8: n=5930 fraud=20 AUPRC=0.888 R@1%=1.00 gate=regime_change trained=5930 canary=0.99 accepted (882s)
+[philadelphia_t3_full_ewc_s29] E9: n=5760 fraud=20 AUPRC=0.787 R@1%=0.75 gate=regime_change trained=5760 canary=0.99 accepted (975s)
+[philadelphia_t3_full_ewc_s29] E10: n=4433 fraud=20 AUPRC=0.673 R@1%=0.85 gate=regime_change trained=4433 canary=0.99 accepted (1054s)
+wrote D:\SCHOOL\Carleton university\Machine Learning - COMP5116F\Project Control tower\results\clean_test3\philadelphia_t3_full_ewc_s29.csv
