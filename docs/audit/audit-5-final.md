@@ -40,7 +40,7 @@ logged before its runs (#61, #63, #66).
 
 **Release is blocked only by human steps:**
 - W5-11 proofreading: done after this audit (addendum, §9);
-- the partner reviews are pending;
+- the partner reviews are pending (confirmed done by the user, §10);
 - the W5-1 bibliography edit is not yet committed.
 
 ## 2. Plan vs reality (Week 5 brief)
@@ -56,7 +56,7 @@ logged before its runs (#61, #63, #66).
 | README | Done | Sections: setup, data with snapshot hashes, module options, per-test commands, tables, checks, expected outputs, deviations |
 | Fresh-clone test following only the README | Done, with findings | (#72) Install, 151 tests passed + API tests skipped without the dashboard extras, download, quick run, number check. **Findings:** (a) 3 missing dependencies, now added; (b) newer libraries shift the Chicago Isolation Forest input in the 3rd decimal, so `requirements-lock.txt` was added, and with it test 3 reproduces digit for digit; (c) the Chicago portal has grown, so exact Chicago reproduction needs the 22 Nov snapshot |
 | Master: plan with dependencies, final checklist | Done | `docs/review/week5_plan.md` |
-| Review checkpoints (human) | **Pending** | Partner review after the layout (W5-8) and after W5-11 |
+| Review checkpoints (human) | Done (user, §10) | Partner review after the layout (W5-8) and after W5-11 |
 | Release commands | Prepared (W5-13) | `docs/review/release-v1.0.md`. Not to be run before W5-11 and the partner review |
 
 ## 3. Results check
@@ -108,7 +108,7 @@ logged before its runs (#61, #63, #66).
 | Req. | Status | Evidence | Open |
 |---|---|---|---|
 | R1 Novelty | PASS | Contribution stated as the combination: a governed continual system, a label-free Fisher fusion with retraining, and a pre-registered evaluation. Related Work positions it (MCM, AVF, Das & Schneider, GDumb). The original hypothesis is reported as not supported for the system alone | – |
-| R2 Approach | PASS (pending partner) | All equations match the code (`approach-week5.md`). Figures 1–2 match. M3's inactive exclusion path is stated in the Introduction | Partner review |
+| R2 Approach | PASS | All equations match the code (`approach-week5.md`). Figures 1–2 match. M3's inactive exclusion path is stated in the Introduction | Partner review |
 | R3 Ablations | PASS | Ablations 1–8 (Table 4, ablation 2 in `results/tables/scoring.md`), plus the tests' controls (H6 two-model control, H7/H9) | – |
 | R4 Datasets | PASS | Three datasets. The tests use the two cities; Elliptic appears in the development runs only, and the report says the tests are on the cities. The final detector was not run on Elliptic, which is stated implicitly ("on the cities"). Synthetic-anomaly limits are in §4.6 and the Conclusion | – |
 | R5 Placement | PASS | Datasets only in §4.1, results only in §4 and the Introduction/Abstract summaries | – |
@@ -120,7 +120,7 @@ logged before its runs (#61, #63, #66).
 | Proofreading | PASS | Two logged passes (§9) | – |
 | Freeze | PASS | All post-freeze runs under logged user exceptions | – |
 
-**Verdict:** no FAIL. **Not ready for release** until the partner review is confirmed (the proofreading passes are logged, §9).
+**Verdict:** no FAIL. **Ready for release** (proofreading logged, §9; partner review confirmed, §10).
 
 ## 7. Risks
 - **The Chicago data snapshot (medium).** The portal changed after our download. Options for the user:
@@ -150,3 +150,37 @@ The auditor re-checked after the two proofreading passes (`docs/review/proofread
 - **References:** two arXiv entries now print their source; two capitalisations fixed.
 
 The remaining blocker is the partner review (human). The Chicago snapshot decision (§7) is open, but it does not block the release.
+
+## 10. Addendum (2026-12-07, release)
+- **Partner review:** confirmed done by the user.
+- **Chicago snapshot (§7):** option (a) chosen by the user. The file stays private and is given on request, as the README says.
+- **Release:** `main` and tag `v1.0.1` both point at `a0651b7`, the merge of `feature/clean-test` at `903ab2b` into the initial LICENSE commit. On it, `pytest` passes 158 tests and `check_report_numbers.py` 56/56.
+- **Older tag:** `v1.0` was pushed earlier on `98c3800`, before W5-1 and W5-11, and is kept unchanged.
+
+**Final verdict:** PASS, released.
+
+## 11. Addendum (2026-12-07, after test 4, review and humanizing)
+Re-checked on `feature/clean-test` at `f0ee6a9` (5 commits after the last push), plus the README update for test 4.
+
+- **Freeze:** two exceptions since §10, both logged before their runs: the test-4 pilot (#77, tag
+  `test4-pilot-prereg`, design data only) and the small test 4 (#79, tag `test4-prereg` on `f27fb56` at 12:38:49;
+  first run 12:39:18). The deviation from the pilot's 24 seeds per city to 4 (cities pooled) is disclosed in the
+  pre-registration, the setup section and Threats.
+- **Test-4 code:** the manifest `results/final/code_manifest_20261207_123918.json` records commit `f27fb56` (= the
+  tag) with a clean tree. Of its 56 hashed files, only `check_report_numbers.py`, `make_tables.py` and
+  `make_test_tables.py` differ now; they print tables and check text, and no run uses them.
+- **Results:** `results/clean_test4/stats.json`: H10 ratio 0.269 [0.161, 0.444], H11 0.768 [0.660, 0.880], 8/8
+  units each, p_Holm 0.0078; both supported. The report, Table 1 and the README give these numbers.
+- **Review and humanizing:** two review rounds (items 1-40, `docs/review/review-log-report.md`); humanizing in
+  cleanup mode (`docs/review/humanizing-log.md`) changed no number, citation key, label or equation (compare script).
+- **Numbers:** 61/61.
+- **Report:** 14 pages, references from p. 13 to p. 14; 0 overfull boxes.
+- **Abstract:** 292 words (PDF, Word-style count).
+- **Tests:** `pytest` 158 passed, 2 warnings in 80.95s (0:01:20).
+- **README:** now lists the PU and T4 queue groups, `test4_stats.py`, the test-4 compute time and the H10/H11
+  results.
+
+Open, not blocking: the title (user decision; the peer notes "Explainable" claims more than the tests show) and
+exception requests 28-29 (not run).
+
+**Verdict:** PASS, ready for release v1.1 once the user commits this addendum and the README.

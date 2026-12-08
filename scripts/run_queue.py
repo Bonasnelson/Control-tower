@@ -136,6 +136,20 @@ T3_SEEDS = tuple(range(28, 36))
 T3_ARMS = {"t3_periodic": T2_ARMS["t2_periodic"], "t3_full_ewc_unk": T2_ARMS["t2_full_ewc_unk"],
            "t3_full_ewc": T2_ARMS["t2_full_ewc"]}
 
+# Test 4 pilot (docs/design/test4_pilot_prereg.md, changelog #77): design data only. P_U = periodic retraining with
+# the frozen [UNK] prior, on the already-opened test-2 seeds 20-27; scripts/test4_pilot_stats.py combines it with
+# the saved test-2 scores and applies the pre-registered rule for the number of test-4 seeds.
+PILOT_OUT = ROOT / "results" / "test4_pilot"
+PILOT_ARMS = {"t4p_periodic_unk": T2_ARMS["t2_periodic"] + UNK_CHOSEN}
+
+# Test 4, small (docs/design/test4_prereg.md, changelog #79): P, P', F, U and P_U on fresh seeds 36-39; IF and the
+# fused arms F4 = Fisher(P, F, U, IF), C4 = Fisher(P, P', P_U, IF) are computed by scripts/test4_stats.py.
+T4_OUT = ROOT / "results" / "clean_test4"
+T4_SEEDS = tuple(range(36, 40))
+T4_ARMS = {"t4_periodic": T2_ARMS["t2_periodic"], "t4_periodic_b": T2_ARMS["t2_periodic_b"],
+           "t4_full_ewc": T2_ARMS["t2_full_ewc"], "t4_full_ewc_unk": T2_ARMS["t2_full_ewc_unk"],
+           "t4_periodic_unk": PILOT_ARMS["t4p_periodic_unk"]}
+
 
 def build_jobs() -> list[Job]:
     jobs = []
@@ -178,6 +192,14 @@ def build_jobs() -> list[Job]:
         for name, args in T3_ARMS.items():
             for ds in CITIES:
                 jobs.append(Job("T3", ds, name, seed, args + CLEAN_DATA, out=T3_OUT))
+    for seed in T2_SEEDS:
+        for name, args in PILOT_ARMS.items():
+            for ds in CITIES:
+                jobs.append(Job("PU", ds, name, seed, args + CLEAN_DATA, out=PILOT_OUT))
+    for seed in T4_SEEDS:  # seed-major: each seed completes early
+        for name, args in T4_ARMS.items():
+            for ds in CITIES:
+                jobs.append(Job("T4", ds, name, seed, args + CLEAN_DATA, out=T4_OUT))
     for name, args in POST_FREEZE.items():
         for seed in MAIN_SEEDS:
             for ds in ALL:
@@ -223,7 +245,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     LOGS.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
-    for d in (CLEAN_OUT, TUNE_OUT, T2_OUT, T3_OUT):
+    for d in (CLEAN_OUT, TUNE_OUT, T2_OUT, T3_OUT, PILOT_OUT, T4_OUT):
         d.mkdir(parents=True, exist_ok=True)
     qlog = (LOGS / "queue.log").open("a", encoding="utf-8")
 

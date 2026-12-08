@@ -30,6 +30,7 @@ def load_test(folder: str) -> tuple[pd.DataFrame, list[dict], pd.DataFrame]:
 T1, T1H, _ = load_test("clean_test")
 T2, T2H, _ = load_test("clean_test2")
 T3, T3H, SPOT = load_test("clean_test3")
+T4 = json.loads((ROOT / "results" / "clean_test4" / "stats.json").read_text(encoding="utf-8"))
 NUM = json.loads((ROOT / "results" / "tables" / "numbers.json").read_text(encoding="utf-8"))
 DEV = pd.DataFrame(NUM["aggregate"])
 ABL = pd.DataFrame(NUM["ablations"])
@@ -115,21 +116,35 @@ def claims() -> list[tuple[str, str]]:
     p3 = {k: m(T3, "P", k) for k in CITIES}
     av_f4 = {k: m(T3, "F4", k, "alert_volume") / 100 for k in CITIES}
     av_p = {k: m(T3, "P", k, "alert_volume") / 100 for k in CITIES}
-    c.append(("abstract", f"AUPRC {f4[ph]:.2f} and {f4[ch]:.2f}, against {p3[ph]:.2f} and {p3[ch]:.2f} for periodic retraining"))
-    c.append(("abstract", f"it alerts {pct(av_f4[ph])}\\% and {pct(av_f4[ch])}\\% of the records instead of "
-                          f"{pct(av_p[ph])}\\% and {pct(av_p[ch])}\\%"))
-    c.append(("intro", f"alerting {pct(av_f4[ph])}\\% and {pct(av_f4[ch])}\\% of the records, against {pct(av_p[ph])}\\% and {pct(av_p[ch])}\\% for periodic retraining"))
+    c.append(("results", f"(Figure~\\ref{{fig:fusion}}): it has the highest AUPRC of the equal-weight arms on "
+                         f"both cities ({f4[ph]:.3f} and {f4[ch]:.3f})"))
+    c.append(("results", f"it alerts {pct(av_f4[ph])}\\% and {pct(av_f4[ch])}\\% of the records, against "
+                         f"{pct(av_p[ph])}\\% and {pct(av_p[ch])}\\% for periodic retraining"))
     mins, mins10 = t3_minutes(False), t3_minutes(True)
     ratios = [mins[k]["F4"] / mins[k]["P"] for k in CITIES] + [mins10[k]["F4"] / mins10[k]["P"] for k in CITIES]
     rr = f"{min(ratios):.1f} to {max(ratios):.1f} times"
-    c.append(("abstract", f"at {rr} the training cost"))
-    c.append(("results", f"F4 therefore costs {rr} as much training"))
-    c.append(("conclusion", f"at {rr} its"))
+    c.append(("abstract", f"at {rr} the training cost of periodic retraining"))
+    c.append(("results", f"F4 costs {rr} as much training"))
+    c.append(("conclusion", f"at {rr} the training cost of periodic retraining"))
     red = {k: float(((per_seed(T3, k, "alert_volume").P - per_seed(T3, k, "alert_volume").F4)
                      / per_seed(T3, k, "alert_volume").P).mean()) for k in CITIES}
     wins = [int((per_seed(T3, k, "alert_volume").F4 < per_seed(T3, k, "alert_volume").P).sum()) for k in CITIES]
     c.append(("results", f"fewer alerts in all {min(wins)} seeds of both cities, {100 * red[ph]:.0f}\\% and {100 * red[ch]:.0f}\\% fewer"))
-    c.append(("conclusion", f"it needs {100 * red[ph]:.0f}\\% and {100 * red[ch]:.0f}\\% fewer alerts"))
+    # ---- test 4 headline (abstract, introduction, results): per-city means on the new seeds
+    t4r = pd.DataFrame(T4["runs"])
+    a4 = {(a, k): m(t4r, a, k, "alert_volume") / 100 for a in ("F4", "P") for k in CITIES}
+    u4 = {(a, k): m(t4r, a, k) for a in ("F4", "P") for k in CITIES}
+    t4h = {t["hypothesis"]: t for t in T4["tests"]}
+    sd4_p_ch = float(t4r[(t4r.arm == "P") & (t4r.city == ch)].alert_volume.std())  # in % of the records
+    c.append(("abstract", f"(geometric mean ratio {t4h['H10']['geo_ratio']:.2f}; {pct(a4['F4', ph])}\\% and "
+                          f"{pct(a4['F4', ch])}\\% of the records against {pct(a4['P', ph])}\\% and "
+                          f"{pct(a4['P', ch])}\\%)"))
+    c.append(("results", f"Its arithmetic mean alert volume is {pct(a4['F4', ph])}\\% and {pct(a4['F4', ch])}\\%, against "
+                         f"{pct(a4['P', ph])}\\% and {pct(a4['P', ch])}\\% (periodic retraining is unstable on "
+                         f"Chicago, $\\pm {sd4_p_ch:.2f}$), and its AUPRC {u4['F4', ph]:.2f} and "
+                         f"{u4['F4', ch]:.2f}, against {u4['P', ph]:.2f} and {u4['P', ch]:.2f}"))
+    c.append(("conclusion", f"pre-registered test gives {t4h['H10']['geo_ratio']:.2f} times as many alerts as periodic "
+                            f"retraining and {t4h['H11']['geo_ratio']:.2f} times as many"))
     # ---- clean test
     h1 = [-hyp(T1H, h, k)["mean_diff"] for h in ("H1a", "H1b") for k in CITIES]
     c.append(("results", f"by {min(h1):.2f} to {max(h1):.2f}"))
@@ -176,10 +191,8 @@ def claims() -> list[tuple[str, str]]:
     c.append(("results", f"F4 trains three models: {mins[ph]['F4']:.0f} and {mins[ch]['F4']:.0f} minutes per run, against "
                          f"{mins[ph]['P']:.0f} and {mins[ch]['P']:.0f} for periodic retraining and {mins[ph]['F']:.0f} and "
                          f"{mins[ch]['F']:.0f} for F"))
-    c.append(("results", f"F4 trains for {mins10[ph]['F4']:.0f}\nand {mins10[ch]['F4']:.0f} minutes and periodic retraining for "
-                         f"{mins10[ph]['P']:.0f} and {mins10[ch]['P']:.0f}"))
     # ---- development runs (seeds 0-4)
-    tests_p = [m(t, "P", ch) for t in (T1, T2, T3)]
+    tests_p = [m(t, "P", ch) for t in (T1, T2, T3, pd.DataFrame(T4["runs"]))]
     c.append(("results", f"periodic retraining reaches {dev('quarterly', ch):.2f} there, against "
                          f"{min(tests_p):.2f}--{max(tests_p):.2f} in the tests"))
     av = {(n, k): 100 * dev(n, k, "alert_volume_mean") for n in ("full", "quarterly") for k in CITIES}
@@ -199,6 +212,32 @@ def claims() -> list[tuple[str, str]]:
     rep = reproduction()
     c.append(("results", f"${rep['SEL'][0]:.2f} \\pm {rep['SEL'][1]:.2f}$ for SEL"))
     c.append(("results", f"${rep['JEL'][0]:.2f} \\pm {rep['JEL'][1]:.2f}$ for JEL"))
+    # ---- test 4 (alert volume, cities pooled)
+    t4 = {t["hypothesis"]: t for t in T4["tests"]}
+    pc = {(r["hypothesis"], r["city"]): r["geo_ratio"] for r in T4["per_city"]}
+    h10, h11 = t4["H10"], t4["H11"]
+    c.append(("results", f"in all {h10['units_in_favour']} (city, seed) units, with a geometric mean ratio of "
+                         f"{h10['geo_ratio']:.3f} (95\\% CI $[{h10['ratio_ci_low']:.3f}, {h10['ratio_ci_high']:.3f}]$; "
+                         f"H10, ratio~$< 0.8$, $p_{{\\text{{Holm}}}} = {h10['p_holm']:.3f}$), dominated by Chicago: "
+                         f"{pc[('H10', ph)]:.2f} on Philadelphia and {pc[('H10', ch)]:.2f} on Chicago"))
+    # F4 against the retrained-only combination without P_U (C3), descriptive
+    t4r3 = pd.DataFrame(T4["runs"])
+    c3 = {}
+    for k in CITIES:
+        s = t4r3[t4r3.city == k].pivot(index="seed", columns="arm", values="alert_volume")
+        c3[k] = float(np.exp(np.log(s.F4 / s.C3).mean()))
+    c.append(("results", f"F4's ratios are {c3[ph]:.2f} and {c3[ch]:.2f}"))
+    lr = []
+    for k in CITIES:
+        s = t4r3[t4r3.city == k].pivot(index="seed", columns="arm", values="alert_volume")
+        lr += list(np.log(s.F4 / s.C3))
+    c3pool = float(np.exp(np.mean(lr)))
+    for sec in ("abstract", "conclusion"):
+        c.append((sec, f"about {c3pool:.1f} against the best retrained-only combination"))
+    c.append(("results", f"in all {h11['units_in_favour']} units (ratio {h11['geo_ratio']:.3f}, 95\\% CI "
+                         f"$[{h11['ratio_ci_low']:.3f}, {h11['ratio_ci_high']:.3f}]$; H11, "
+                         f"$p_{{\\text{{Holm}}}} = {h11['p_holm']:.3f}$). The gain is small on Philadelphia "
+                         f"({pc[('H11', ph)]:.2f}) and larger on Chicago ({pc[('H11', ch)]:.2f})"))
     # ---- ablations (seeds 0-2) and the re-rank
     c.append(("ablations", f"falls from {abl('full', ch):.2f} to {abl('no_rollback', ch):.2f} and the alert volume\nrises from "
                            f"{100 * abl('full', ch, 'alert_volume_mean'):.1f}\\% to {100 * abl('no_rollback', ch, 'alert_volume_mean'):.1f}\\%"))

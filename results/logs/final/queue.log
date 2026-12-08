@@ -1124,3 +1124,121 @@
 2026-12-06 23:05:44 done chicago_t3_full_ewc_s35 rc=0 12.8 min
 2026-12-06 23:06:39 done philadelphia_t3_full_ewc_s35 rc=0 17.9 min
 2026-12-06 23:06:44 queue end: 0 failed []
+2026-12-07 09:28:09 code manifest code_manifest_20261207_092808.json
+2026-12-07 09:28:09 queue start: 16 of 16 jobs to run, 6 workers x 2 threads
+2026-12-07 09:28:09 start PU philadelphia_t4p_periodic_unk_s20
+2026-12-07 09:28:09 start PU chicago_t4p_periodic_unk_s20
+2026-12-07 09:28:09 start PU philadelphia_t4p_periodic_unk_s21
+2026-12-07 09:28:09 start PU chicago_t4p_periodic_unk_s21
+2026-12-07 09:28:09 start PU philadelphia_t4p_periodic_unk_s22
+2026-12-07 09:28:09 start PU chicago_t4p_periodic_unk_s22
+2026-12-07 09:51:09 done chicago_t4p_periodic_unk_s20 rc=0 23.0 min
+2026-12-07 09:51:09 start PU philadelphia_t4p_periodic_unk_s23
+2026-12-07 09:51:14 done chicago_t4p_periodic_unk_s21 rc=0 23.1 min
+2026-12-07 09:51:14 done chicago_t4p_periodic_unk_s22 rc=0 23.1 min
+2026-12-07 09:51:14 start PU chicago_t4p_periodic_unk_s23
+2026-12-07 09:51:14 start PU philadelphia_t4p_periodic_unk_s24
+2026-12-07 09:57:34 done philadelphia_t4p_periodic_unk_s21 rc=0 29.4 min
+2026-12-07 09:57:34 start PU chicago_t4p_periodic_unk_s24
+2026-12-07 09:57:54 done philadelphia_t4p_periodic_unk_s20 rc=0 29.8 min
+2026-12-07 09:57:54 start PU philadelphia_t4p_periodic_unk_s25
+2026-12-07 09:57:59 done philadelphia_t4p_periodic_unk_s22 rc=0 29.8 min
+2026-12-07 09:57:59 start PU chicago_t4p_periodic_unk_s25
+2026-12-07 10:17:15 done chicago_t4p_periodic_unk_s23 rc=0 26.0 min
+2026-12-07 10:17:15 start PU philadelphia_t4p_periodic_unk_s26
+2026-12-07 10:22:50 done chicago_t4p_periodic_unk_s24 rc=0 25.3 min
+2026-12-07 10:22:50 start PU chicago_t4p_periodic_unk_s26
+2026-12-07 10:23:35 done chicago_t4p_periodic_unk_s25 rc=0 25.6 min
+2026-12-07 10:23:35 start PU philadelphia_t4p_periodic_unk_s27
+2026-12-07 10:24:30 done philadelphia_t4p_periodic_unk_s23 rc=0 33.3 min
+2026-12-07 10:24:30 start PU chicago_t4p_periodic_unk_s27
+2026-12-07 10:24:50 done philadelphia_t4p_periodic_unk_s24 rc=0 33.6 min
+2026-12-07 10:29:55 done philadelphia_t4p_periodic_unk_s25 rc=0 32.0 min
+2026-12-07 10:42:45 done chicago_t4p_periodic_unk_s26 rc=0 19.9 min
+2026-12-07 10:43:40 done chicago_t4p_periodic_unk_s27 rc=0 19.2 min
+2026-12-07 10:44:00 done philadelphia_t4p_periodic_unk_s26 rc=0 26.8 min
+2026-12-07 10:46:05 done philadelphia_t4p_periodic_unk_s27 rc=0 22.5 min
+2026-12-07 10:46:10 queue end: 0 failed []
+2026-12-07 12:39:18 code manifest code_manifest_20261207_123918.json
+2026-12-07 12:39:18 queue start: 40 of 40 jobs to run, 6 workers x 2 threads
+2026-12-07 12:39:18 start T4 philadelphia_t4_periodic_s36
+2026-12-07 12:39:18 start T4 chicago_t4_periodic_s36
+2026-12-07 12:39:18 start T4 philadelphia_t4_periodic_b_s36
+2026-12-07 12:39:18 start T4 chicago_t4_periodic_b_s36
+2026-12-07 12:39:18 start T4 philadelphia_t4_full_ewc_s36
+2026-12-07 12:39:18 start T4 chicago_t4_full_ewc_s36
+2026-12-07 13:01:44 done chicago_t4_full_ewc_s36 rc=0 22.4 min
+2026-12-07 13:01:44 start T4 philadelphia_t4_full_ewc_unk_s36
+2026-12-07 13:08:34 done philadelphia_t4_full_ewc_s36 rc=0 29.3 min
+2026-12-07 13:08:34 start T4 chicago_t4_full_ewc_unk_s36
+2026-12-07 13:11:39 done chicago_t4_periodic_b_s36 rc=0 32.3 min
+2026-12-07 13:11:39 start T4 philadelphia_t4_periodic_unk_s36
+2026-12-07 13:11:49 done chicago_t4_periodic_s36 rc=0 32.5 min
+2026-12-07 13:11:49 start T4 chicago_t4_periodic_unk_s36
+2026-12-07 13:22:44 done philadelphia_t4_periodic_s36 rc=0 43.4 min
+2026-12-07 13:22:44 done philadelphia_t4_periodic_b_s36 rc=0 43.4 min
+2026-12-07 13:22:44 start T4 philadelphia_t4_periodic_s37
+2026-12-07 13:22:45 start T4 chicago_t4_periodic_s37
+2026-12-07 13:39:35 done philadelphia_t4_full_ewc_unk_s36 rc=0 37.9 min
+2026-12-07 13:39:35 done chicago_t4_full_ewc_unk_s36 rc=0 31.0 min
+2026-12-07 13:39:35 start T4 philadelphia_t4_periodic_b_s37
+2026-12-07 13:39:35 start T4 chicago_t4_periodic_b_s37
+2026-12-07 13:55:31 done chicago_t4_periodic_unk_s36 rc=0 43.7 min
+2026-12-07 13:55:31 start T4 philadelphia_t4_full_ewc_s37
+2026-12-07 14:06:46 done chicago_t4_periodic_s37 rc=0 44.0 min
+2026-12-07 14:06:46 start T4 chicago_t4_full_ewc_s37
+2026-12-07 14:08:21 done philadelphia_t4_periodic_unk_s36 rc=0 56.7 min
+2026-12-07 14:08:21 start T4 philadelphia_t4_full_ewc_unk_s37
+2026-12-07 14:20:17 done philadelphia_t4_periodic_s37 rc=0 57.5 min
+2026-12-07 14:20:17 start T4 chicago_t4_full_ewc_unk_s37
+2026-12-07 14:23:27 done chicago_t4_periodic_b_s37 rc=0 43.9 min
+2026-12-07 14:23:27 start T4 philadelphia_t4_periodic_unk_s37
+2026-12-07 14:32:47 done philadelphia_t4_periodic_b_s37 rc=0 53.2 min
+2026-12-07 14:32:47 start T4 chicago_t4_periodic_unk_s37
+2026-12-07 14:34:57 done philadelphia_t4_full_ewc_s37 rc=0 39.4 min
+2026-12-07 14:34:57 start T4 philadelphia_t4_periodic_s38
+2026-12-07 14:35:22 done chicago_t4_full_ewc_s37 rc=0 28.6 min
+2026-12-07 14:35:22 start T4 chicago_t4_periodic_s38
+2026-12-07 14:44:43 done philadelphia_t4_full_ewc_unk_s37 rc=0 36.4 min
+2026-12-07 14:44:43 start T4 philadelphia_t4_periodic_b_s38
+2026-12-07 14:46:23 done chicago_t4_full_ewc_unk_s37 rc=0 26.1 min
+2026-12-07 14:46:23 start T4 chicago_t4_periodic_b_s38
+2026-12-07 15:07:18 done chicago_t4_periodic_unk_s37 rc=0 34.5 min
+2026-12-07 15:07:18 start T4 philadelphia_t4_full_ewc_s38
+2026-12-07 15:08:48 done philadelphia_t4_periodic_unk_s37 rc=0 45.4 min
+2026-12-07 15:08:48 start T4 chicago_t4_full_ewc_s38
+2026-12-07 15:09:28 done chicago_t4_periodic_s38 rc=0 34.1 min
+2026-12-07 15:09:28 start T4 philadelphia_t4_full_ewc_unk_s38
+2026-12-07 15:19:08 done philadelphia_t4_periodic_s38 rc=0 44.2 min
+2026-12-07 15:19:09 start T4 chicago_t4_full_ewc_unk_s38
+2026-12-07 15:19:54 done chicago_t4_periodic_b_s38 rc=0 33.5 min
+2026-12-07 15:19:54 start T4 philadelphia_t4_periodic_unk_s38
+2026-12-07 15:28:34 done philadelphia_t4_periodic_b_s38 rc=0 43.9 min
+2026-12-07 15:28:34 start T4 chicago_t4_periodic_unk_s38
+2026-12-07 15:34:04 done chicago_t4_full_ewc_s38 rc=0 25.3 min
+2026-12-07 15:34:04 start T4 philadelphia_t4_periodic_s39
+2026-12-07 15:40:04 done philadelphia_t4_full_ewc_s38 rc=0 32.8 min
+2026-12-07 15:40:04 start T4 chicago_t4_periodic_s39
+2026-12-07 15:42:24 done philadelphia_t4_full_ewc_unk_s38 rc=0 32.9 min
+2026-12-07 15:42:24 start T4 philadelphia_t4_periodic_b_s39
+2026-12-07 15:44:34 done chicago_t4_full_ewc_unk_s38 rc=0 25.4 min
+2026-12-07 15:44:35 start T4 chicago_t4_periodic_b_s39
+2026-12-07 16:03:30 done chicago_t4_periodic_unk_s38 rc=0 34.9 min
+2026-12-07 16:03:30 start T4 philadelphia_t4_full_ewc_s39
+2026-12-07 16:05:25 done philadelphia_t4_periodic_unk_s38 rc=0 45.5 min
+2026-12-07 16:05:25 start T4 chicago_t4_full_ewc_s39
+2026-12-07 16:14:35 done chicago_t4_periodic_s39 rc=0 34.5 min
+2026-12-07 16:14:35 start T4 philadelphia_t4_full_ewc_unk_s39
+2026-12-07 16:18:15 done philadelphia_t4_periodic_s39 rc=0 44.2 min
+2026-12-07 16:18:15 start T4 chicago_t4_full_ewc_unk_s39
+2026-12-07 16:19:25 done chicago_t4_periodic_b_s39 rc=0 34.8 min
+2026-12-07 16:19:25 start T4 philadelphia_t4_periodic_unk_s39
+2026-12-07 16:27:21 done philadelphia_t4_periodic_b_s39 rc=0 44.9 min
+2026-12-07 16:27:21 start T4 chicago_t4_periodic_unk_s39
+2026-12-07 16:31:21 done chicago_t4_full_ewc_s39 rc=0 25.9 min
+2026-12-07 16:35:51 done philadelphia_t4_full_ewc_s39 rc=0 32.3 min
+2026-12-07 16:40:51 done chicago_t4_full_ewc_unk_s39 rc=0 22.6 min
+2026-12-07 16:42:31 done philadelphia_t4_full_ewc_unk_s39 rc=0 27.9 min
+2026-12-07 16:47:56 done chicago_t4_periodic_unk_s39 rc=0 20.6 min
+2026-12-07 16:48:51 done philadelphia_t4_periodic_unk_s39 rc=0 29.4 min
+2026-12-07 16:48:56 queue end: 0 failed []

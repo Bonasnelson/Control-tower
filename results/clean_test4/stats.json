@@ -1,0 +1,710 @@
+{
+ "tests": [
+  {
+   "hypothesis": "H10",
+   "comparison": "AV F4 / AV P < 0.8",
+   "n": 8,
+   "geo_ratio": 0.2689865549956895,
+   "ratio_ci_low": 0.161391636943593,
+   "ratio_ci_high": 0.44355861978752814,
+   "d_z": 1.400600676293098,
+   "units_in_favour": 8,
+   "p": 0.00390625,
+   "p_holm": 0.0078125,
+   "supported": true
+  },
+  {
+   "hypothesis": "H11",
+   "comparison": "AV F4 / AV C4 < 1.0",
+   "n": 8,
+   "geo_ratio": 0.7682412813084668,
+   "ratio_ci_low": 0.6599812632858317,
+   "ratio_ci_high": 0.8796722611352941,
+   "d_z": 1.183237540652725,
+   "units_in_favour": 8,
+   "p": 0.00390625,
+   "p_holm": 0.0078125,
+   "supported": true
+  }
+ ],
+ "per_city": [
+  {
+   "hypothesis": "H10",
+   "city": "philadelphia",
+   "geo_ratio": 0.5391001587029185,
+   "seeds_in_favour": 4,
+   "n": 4
+  },
+  {
+   "hypothesis": "H10",
+   "city": "chicago",
+   "geo_ratio": 0.13421210437506298,
+   "seeds_in_favour": 4,
+   "n": 4
+  },
+  {
+   "hypothesis": "H11",
+   "city": "philadelphia",
+   "geo_ratio": 0.8992215434952314,
+   "seeds_in_favour": 4,
+   "n": 4
+  },
+  {
+   "hypothesis": "H11",
+   "city": "chicago",
+   "geo_ratio": 0.6563395534457684,
+   "seeds_in_favour": 4,
+   "n": 4
+  }
+ ],
+ "runs": [
+  {
+   "city": "philadelphia",
+   "seed": 36,
+   "arm": "P",
+   "auprc": 0.7369432778656374,
+   "alert_volume": 0.4760695187845418,
+   "ap_global": 0.47726436098663133,
+   "ap_local": 0.8043289714426707
+  },
+  {
+   "city": "philadelphia",
+   "seed": 36,
+   "arm": "Pb",
+   "auprc": 0.7623066803394468,
+   "alert_volume": 0.5578047148948945,
+   "ap_global": 0.5225374108117272,
+   "ap_local": 0.8499002446855887
+  },
+  {
+   "city": "philadelphia",
+   "seed": 36,
+   "arm": "F",
+   "auprc": 0.7841385907156017,
+   "alert_volume": 0.3828581146966634,
+   "ap_global": 0.6885079550924537,
+   "ap_local": 0.7392750969558256
+  },
+  {
+   "city": "philadelphia",
+   "seed": 36,
+   "arm": "U",
+   "auprc": 0.791854551919691,
+   "alert_volume": 0.7554226638108488,
+   "ap_global": 0.7223339174263,
+   "ap_local": 0.754945778548605
+  },
+  {
+   "city": "philadelphia",
+   "seed": 36,
+   "arm": "PU",
+   "auprc": 0.767485514059596,
+   "alert_volume": 0.45823978342658006,
+   "ap_global": 0.4937984313202836,
+   "ap_local": 0.856950497465566
+  },
+  {
+   "city": "philadelphia",
+   "seed": 36,
+   "arm": "IF",
+   "auprc": 0.2567038671169304,
+   "alert_volume": 24.792766372287915,
+   "ap_global": 0.44170159148722493,
+   "ap_local": 0.0194763267131263
+  },
+  {
+   "city": "philadelphia",
+   "seed": 36,
+   "arm": "F4",
+   "auprc": 0.9143836730107265,
+   "alert_volume": 0.2810393726766538,
+   "ap_global": 0.9386772781503173,
+   "ap_local": 0.8093912069522146
+  },
+  {
+   "city": "philadelphia",
+   "seed": 36,
+   "arm": "C4",
+   "auprc": 0.9131115687767322,
+   "alert_volume": 0.2886325636253833,
+   "ap_global": 0.9069744063126416,
+   "ap_local": 0.8273341449856842
+  },
+  {
+   "city": "philadelphia",
+   "seed": 36,
+   "arm": "C3",
+   "auprc": 0.8786827374281992,
+   "alert_volume": 0.31146351018589924,
+   "ap_global": 0.9417940846849514,
+   "ap_local": 0.6866659496979413
+  },
+  {
+   "city": "philadelphia",
+   "seed": 37,
+   "arm": "P",
+   "auprc": 0.7726153558513208,
+   "alert_volume": 0.5373408034332515,
+   "ap_global": 0.5958577793494151,
+   "ap_local": 0.806054167744009
+  },
+  {
+   "city": "philadelphia",
+   "seed": 37,
+   "arm": "Pb",
+   "auprc": 0.7403973969779667,
+   "alert_volume": 0.477972125785556,
+   "ap_global": 0.5378358331713208,
+   "ap_local": 0.7529242278524516
+  },
+  {
+   "city": "philadelphia",
+   "seed": 37,
+   "arm": "F",
+   "auprc": 0.7463106044827842,
+   "alert_volume": 0.3797427068923818,
+   "ap_global": 0.6340258989918596,
+   "ap_local": 0.6938554186655717
+  },
+  {
+   "city": "philadelphia",
+   "seed": 37,
+   "arm": "U",
+   "auprc": 0.7817065899333987,
+   "alert_volume": 0.41258344988859874,
+   "ap_global": 0.6646813088674531,
+   "ap_local": 0.7694909634523186
+  },
+  {
+   "city": "philadelphia",
+   "seed": 37,
+   "arm": "PU",
+   "auprc": 0.780322155001301,
+   "alert_volume": 0.48457192342357214,
+   "ap_global": 0.5528811889063908,
+   "ap_local": 0.8248908635316603
+  },
+  {
+   "city": "philadelphia",
+   "seed": 37,
+   "arm": "IF",
+   "auprc": 0.17785451879611713,
+   "alert_volume": 16.516510982182936,
+   "ap_global": 0.3312602253072689,
+   "ap_local": 0.005695125150521454
+  },
+  {
+   "city": "philadelphia",
+   "seed": 37,
+   "arm": "F4",
+   "auprc": 0.9288446801889263,
+   "alert_volume": 0.2744381063489362,
+   "ap_global": 0.9519618807118806,
+   "ap_local": 0.8205648708589884
+  },
+  {
+   "city": "philadelphia",
+   "seed": 37,
+   "arm": "C4",
+   "auprc": 0.8911759917972734,
+   "alert_volume": 0.3081574645123583,
+   "ap_global": 0.9093047366576777,
+   "ap_local": 0.7622831594839603
+  },
+  {
+   "city": "philadelphia",
+   "seed": 37,
+   "arm": "C3",
+   "auprc": 0.8525961273463231,
+   "alert_volume": 0.3053891611333424,
+   "ap_global": 0.9196726421726421,
+   "ap_local": 0.6261799645027875
+  },
+  {
+   "city": "philadelphia",
+   "seed": 38,
+   "arm": "P",
+   "auprc": 0.7812591877393443,
+   "alert_volume": 0.4391091125406767,
+   "ap_global": 0.5558511774707366,
+   "ap_local": 0.8190073563132776
+  },
+  {
+   "city": "philadelphia",
+   "seed": 38,
+   "arm": "Pb",
+   "auprc": 0.7767930984983895,
+   "alert_volume": 0.42481514382368407,
+   "ap_global": 0.5207502203029294,
+   "ap_local": 0.824333730647126
+  },
+  {
+   "city": "philadelphia",
+   "seed": 38,
+   "arm": "F",
+   "auprc": 0.7863572750611446,
+   "alert_volume": 0.535658413282249,
+   "ap_global": 0.6003472137727864,
+   "ap_local": 0.8283291644423444
+  },
+  {
+   "city": "philadelphia",
+   "seed": 38,
+   "arm": "U",
+   "auprc": 0.7153915945270928,
+   "alert_volume": 0.7154098509024318,
+   "ap_global": 0.5604560899681171,
+   "ap_local": 0.7537619067977644
+  },
+  {
+   "city": "philadelphia",
+   "seed": 38,
+   "arm": "PU",
+   "auprc": 0.7774220893598537,
+   "alert_volume": 0.41669905527775386,
+   "ap_global": 0.5495345320683536,
+   "ap_local": 0.8284576364707096
+  },
+  {
+   "city": "philadelphia",
+   "seed": 38,
+   "arm": "IF",
+   "auprc": 0.23949721429692042,
+   "alert_volume": 18.754281308344783,
+   "ap_global": 0.4501201427820292,
+   "ap_local": 0.006521998836959167
+  },
+  {
+   "city": "philadelphia",
+   "seed": 38,
+   "arm": "F4",
+   "auprc": 0.9408573466300602,
+   "alert_volume": 0.25756556467588637,
+   "ap_global": 0.9474723193473195,
+   "ap_local": 0.8727639724375735
+  },
+  {
+   "city": "philadelphia",
+   "seed": 38,
+   "arm": "C4",
+   "auprc": 0.9323016053712768,
+   "alert_volume": 0.2746086367996306,
+   "ap_global": 0.9531662781662781,
+   "ap_local": 0.837001020750574
+  },
+  {
+   "city": "philadelphia",
+   "seed": 38,
+   "arm": "C3",
+   "auprc": 0.9007846661029735,
+   "alert_volume": 0.27364466952811056,
+   "ap_global": 0.9612685680332739,
+   "ap_local": 0.7313748182091805
+  },
+  {
+   "city": "philadelphia",
+   "seed": 39,
+   "arm": "P",
+   "auprc": 0.7162222213619582,
+   "alert_volume": 0.5661749642477325,
+   "ap_global": 0.5116006428980655,
+   "ap_local": 0.741903179957971
+  },
+  {
+   "city": "philadelphia",
+   "seed": 39,
+   "arm": "Pb",
+   "auprc": 0.691325159375315,
+   "alert_volume": 0.5519892454011589,
+   "ap_global": 0.504974633388071,
+   "ap_local": 0.6523547470912849
+  },
+  {
+   "city": "philadelphia",
+   "seed": 39,
+   "arm": "F",
+   "auprc": 0.7334350208677375,
+   "alert_volume": 0.5137039713606929,
+   "ap_global": 0.64986144518611,
+   "ap_local": 0.6722154419210921
+  },
+  {
+   "city": "philadelphia",
+   "seed": 39,
+   "arm": "U",
+   "auprc": 0.7075976219213346,
+   "alert_volume": 1.1020926844065135,
+   "ap_global": 0.5863964124889544,
+   "ap_local": 0.7087410630567862
+  },
+  {
+   "city": "philadelphia",
+   "seed": 39,
+   "arm": "PU",
+   "auprc": 0.7421645114553485,
+   "alert_volume": 0.5828558723569037,
+   "ap_global": 0.5576964071186948,
+   "ap_local": 0.7656985145927745
+  },
+  {
+   "city": "philadelphia",
+   "seed": 39,
+   "arm": "IF",
+   "auprc": 0.20726348573034503,
+   "alert_volume": 23.4867270902223,
+   "ap_global": 0.3815056400297965,
+   "ap_local": 0.007323601854931171
+  },
+  {
+   "city": "philadelphia",
+   "seed": 39,
+   "arm": "F4",
+   "auprc": 0.9178298893310427,
+   "alert_volume": 0.27040938804642306,
+   "ap_global": 0.9645990120990121,
+   "ap_local": 0.7959517172376643
+  },
+  {
+   "city": "philadelphia",
+   "seed": 39,
+   "arm": "C4",
+   "auprc": 0.8628944510491593,
+   "alert_volume": 0.33637376971255856,
+   "ap_global": 0.8982854645354644,
+   "ap_local": 0.7012285385858058
+  },
+  {
+   "city": "philadelphia",
+   "seed": 39,
+   "arm": "C3",
+   "auprc": 0.8358560618067384,
+   "alert_volume": 0.3560674376159434,
+   "ap_global": 0.9226242349268666,
+   "ap_local": 0.603471347297578
+  },
+  {
+   "city": "chicago",
+   "seed": 36,
+   "arm": "P",
+   "auprc": 0.6073972131042513,
+   "alert_volume": 5.598930694882566,
+   "ap_global": 0.36891502041140484,
+   "ap_local": 0.7516199080704387
+  },
+  {
+   "city": "chicago",
+   "seed": 36,
+   "arm": "Pb",
+   "auprc": 0.6555095051732989,
+   "alert_volume": 2.8446182521599064,
+   "ap_global": 0.42212879181572843,
+   "ap_local": 0.7974087442463879
+  },
+  {
+   "city": "chicago",
+   "seed": 36,
+   "arm": "F",
+   "auprc": 0.688555357837359,
+   "alert_volume": 2.5940187571314843,
+   "ap_global": 0.5681118362269539,
+   "ap_local": 0.6978925349275115
+  },
+  {
+   "city": "chicago",
+   "seed": 36,
+   "arm": "U",
+   "auprc": 0.6302890670612228,
+   "alert_volume": 3.5079901061602095,
+   "ap_global": 0.43747847737198137,
+   "ap_local": 0.6838752115254173
+  },
+  {
+   "city": "chicago",
+   "seed": 36,
+   "arm": "PU",
+   "auprc": 0.6782923979414432,
+   "alert_volume": 3.671485349702826,
+   "ap_global": 0.45254457186295083,
+   "ap_local": 0.8165940453950418
+  },
+  {
+   "city": "chicago",
+   "seed": 36,
+   "arm": "IF",
+   "auprc": 0.46335379798191284,
+   "alert_volume": 17.186004991937157,
+   "ap_global": 0.8775610102545087,
+   "ap_local": 0.011442596225784784
+  },
+  {
+   "city": "chicago",
+   "seed": 36,
+   "arm": "F4",
+   "auprc": 0.8471883867679378,
+   "alert_volume": 0.46364745198886137,
+   "ap_global": 0.7741663035446434,
+   "ap_local": 0.8263126942320866
+  },
+  {
+   "city": "chicago",
+   "seed": 36,
+   "arm": "C4",
+   "auprc": 0.793270546780028,
+   "alert_volume": 0.6564339599436465,
+   "ap_global": 0.6813807569640747,
+   "ap_local": 0.8092349985257347
+  },
+  {
+   "city": "chicago",
+   "seed": 36,
+   "arm": "C3",
+   "auprc": 0.7979019607883763,
+   "alert_volume": 0.4799675172659145,
+   "ap_global": 0.7298889688139695,
+   "ap_local": 0.7379353921607662
+  },
+  {
+   "city": "chicago",
+   "seed": 37,
+   "arm": "P",
+   "auprc": 0.6470757674167785,
+   "alert_volume": 2.4307831780534266,
+   "ap_global": 0.40570717237900294,
+   "ap_local": 0.8047842347315196
+  },
+  {
+   "city": "chicago",
+   "seed": 37,
+   "arm": "Pb",
+   "auprc": 0.6325058579689259,
+   "alert_volume": 1.7184629539378065,
+   "ap_global": 0.3178817994808525,
+   "ap_local": 0.8181901614060526
+  },
+  {
+   "city": "chicago",
+   "seed": 37,
+   "arm": "F",
+   "auprc": 0.6428992001642019,
+   "alert_volume": 1.2113330999313485,
+   "ap_global": 0.38201216174988933,
+   "ap_local": 0.7504041951538719
+  },
+  {
+   "city": "chicago",
+   "seed": 37,
+   "arm": "U",
+   "auprc": 0.6139711084856416,
+   "alert_volume": 2.3230606739550224,
+   "ap_global": 0.4122554459103818,
+   "ap_local": 0.6960247437880257
+  },
+  {
+   "city": "chicago",
+   "seed": 37,
+   "arm": "PU",
+   "auprc": 0.6520259905882112,
+   "alert_volume": 2.8054023648452393,
+   "ap_global": 0.35086105702243997,
+   "ap_local": 0.853307668882204
+  },
+  {
+   "city": "chicago",
+   "seed": 37,
+   "arm": "IF",
+   "auprc": 0.46519784707877226,
+   "alert_volume": 22.255173763230946,
+   "ap_global": 0.896327953092659,
+   "ap_local": 0.007406607282212288
+  },
+  {
+   "city": "chicago",
+   "seed": 37,
+   "arm": "F4",
+   "auprc": 0.857404208434346,
+   "alert_volume": 0.3701176271610636,
+   "ap_global": 0.7772575228339752,
+   "ap_local": 0.8449819790192205
+  },
+  {
+   "city": "chicago",
+   "seed": 37,
+   "arm": "C4",
+   "auprc": 0.7790258373197868,
+   "alert_volume": 0.43656692097024635,
+   "ap_global": 0.6347348976638736,
+   "ap_local": 0.8190091320817188
+  },
+  {
+   "city": "chicago",
+   "seed": 37,
+   "arm": "C3",
+   "auprc": 0.80936421167278,
+   "alert_volume": 0.3742696033602216,
+   "ap_global": 0.7560849134682175,
+   "ap_local": 0.7364728065648817
+  },
+  {
+   "city": "chicago",
+   "seed": 38,
+   "arm": "P",
+   "auprc": 0.6906025166208504,
+   "alert_volume": 1.7768096643817497,
+   "ap_global": 0.45255221239685706,
+   "ap_local": 0.8268736796240862
+  },
+  {
+   "city": "chicago",
+   "seed": 38,
+   "arm": "Pb",
+   "auprc": 0.6796052984543545,
+   "alert_volume": 2.591965537984208,
+   "ap_global": 0.3946818278760577,
+   "ap_local": 0.8533942231783692
+  },
+  {
+   "city": "chicago",
+   "seed": 38,
+   "arm": "F",
+   "auprc": 0.6632881948541067,
+   "alert_volume": 3.0317532665020335,
+   "ap_global": 0.5184773114300015,
+   "ap_local": 0.6985469853676002
+  },
+  {
+   "city": "chicago",
+   "seed": 38,
+   "arm": "U",
+   "auprc": 0.7472382571501898,
+   "alert_volume": 1.6053794566660915,
+   "ap_global": 0.5849212033787375,
+   "ap_local": 0.814350960608815
+  },
+  {
+   "city": "chicago",
+   "seed": 38,
+   "arm": "PU",
+   "auprc": 0.712006808632406,
+   "alert_volume": 2.4115203681043123,
+   "ap_global": 0.4169552523428281,
+   "ap_local": 0.8937130527875343
+  },
+  {
+   "city": "chicago",
+   "seed": 38,
+   "arm": "IF",
+   "auprc": 0.47696240139691404,
+   "alert_volume": 17.45041299923881,
+   "ap_global": 0.9062591648117962,
+   "ap_local": 0.023561731431806635
+  },
+  {
+   "city": "chicago",
+   "seed": 38,
+   "arm": "F4",
+   "auprc": 0.8819297487426456,
+   "alert_volume": 0.31991472691747624,
+   "ap_global": 0.8390164960310184,
+   "ap_local": 0.8429781709322067
+  },
+  {
+   "city": "chicago",
+   "seed": 38,
+   "arm": "C4",
+   "auprc": 0.8394851402331446,
+   "alert_volume": 0.5988530739637319,
+   "ap_global": 0.749845746277941,
+   "ap_local": 0.8586013861133504
+  },
+  {
+   "city": "chicago",
+   "seed": 38,
+   "arm": "C3",
+   "auprc": 0.8501355385356967,
+   "alert_volume": 0.3962773881134416,
+   "ap_global": 0.8043413657256572,
+   "ap_local": 0.7988722956744639
+  },
+  {
+   "city": "chicago",
+   "seed": 39,
+   "arm": "P",
+   "auprc": 0.6264043113197566,
+   "alert_volume": 2.391841153182998,
+   "ap_global": 0.32886449834498593,
+   "ap_local": 0.8018221657179345
+  },
+  {
+   "city": "chicago",
+   "seed": 39,
+   "arm": "Pb",
+   "auprc": 0.6654646203211181,
+   "alert_volume": 2.120154900899018,
+   "ap_global": 0.4259138926338792,
+   "ap_local": 0.8133466590819531
+  },
+  {
+   "city": "chicago",
+   "seed": 39,
+   "arm": "F",
+   "auprc": 0.7169341711460836,
+   "alert_volume": 2.6411457230290796,
+   "ap_global": 0.5419687941529739,
+   "ap_local": 0.7661494976761899
+  },
+  {
+   "city": "chicago",
+   "seed": 39,
+   "arm": "U",
+   "auprc": 0.5922647636493514,
+   "alert_volume": 2.6948967259476255,
+   "ap_global": 0.4266371857472633,
+   "ap_local": 0.6391733369761173
+  },
+  {
+   "city": "chicago",
+   "seed": 39,
+   "arm": "PU",
+   "auprc": 0.6963945185218555,
+   "alert_volume": 1.7226136035858002,
+   "ap_global": 0.46612307712618567,
+   "ap_local": 0.8534684075512043
+  },
+  {
+   "city": "chicago",
+   "seed": 39,
+   "arm": "IF",
+   "auprc": 0.4597814252828694,
+   "alert_volume": 17.430362870518966,
+   "ap_global": 0.8928632016132015,
+   "ap_local": 0.006807713715108425
+  },
+  {
+   "city": "chicago",
+   "seed": 39,
+   "arm": "F4",
+   "auprc": 0.8968613812235332,
+   "alert_volume": 0.34184514779773917,
+   "ap_global": 0.8249667041024845,
+   "ap_local": 0.9018296658629684
+  },
+  {
+   "city": "chicago",
+   "seed": 39,
+   "arm": "C4",
+   "auprc": 0.780635067429354,
+   "alert_volume": 0.5892706908173205,
+   "ap_global": 0.6546605866400624,
+   "ap_local": 0.7901271271953374
+  },
+  {
+   "city": "chicago",
+   "seed": 39,
+   "arm": "C3",
+   "auprc": 0.8087094934280951,
+   "alert_volume": 0.39003067550400616,
+   "ap_global": 0.7357612882844246,
+   "ap_local": 0.7470641091970918
+  }
+ ]
+}
