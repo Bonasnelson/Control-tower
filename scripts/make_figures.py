@@ -59,7 +59,7 @@ DECAY_C, OTHER_C, FRAUD_C = "#F0E442", ("#C9D3DD", "#AEBCCA"), "#111111"
 
 def stream(out: Path) -> Path:
     t2 = _t2()
-    fig, axes = plt.subplots(1, 3, figsize=(fs.TEXT_WIDTH_IN, 1.7), gridspec_kw={"width_ratios": [1, 1, 1]})
+    fig, axes = plt.subplots(1, 3, figsize=(fs.TEXT_WIDTH_IN, 1.6), gridspec_kw={"width_ratios": [1, 1, 1]})
     e = np.arange(1, 11)
     for ax, (city, title) in zip(axes[:2], CITIES):
         data, exps = t2.experiences(city, 28)
@@ -74,10 +74,6 @@ def stream(out: Path) -> Path:
                    label="discontinued department" if j == 0 else ("other departments" if j == 1 else None))
             bottom += counts[:, g] / 1000
         top = bottom + fraud / 1000
-        for x, f, y in zip(e, fraud, top):
-            if f:
-                ax.annotate(f"{f}", (x, y), xytext=(0, 1.5), textcoords="offset points", ha="center", va="bottom",
-                            fontsize=6.5, color=FRAUD_C)
         ax.set_title(title)
         ax.set_ylim(0, 11.2)
     axes[0].set_ylabel("records (thousands)")
@@ -115,7 +111,7 @@ def test3_arms(out: Path) -> Path:
     """AUPRC and AV@80 of every test-3 arm: one dot per seed, mean and std over the 8 seeds."""
     runs = pd.DataFrame(json.loads((T3 / "stats.json").read_text())["runs"])
     order = ["IF", "P", "F", "U", "FPF", "F3", "F4"]
-    fig, axes = plt.subplots(1, 4, figsize=(fs.TEXT_WIDTH_IN, 1.95), sharey=True,
+    fig, axes = plt.subplots(1, 4, figsize=(fs.TEXT_WIDTH_IN, 1.8), sharey=True,
                              gridspec_kw={"width_ratios": [1, 1, 1.25, 1.25]})
     rng = np.random.default_rng(0)  # vertical jitter only, so that overlapping seeds stay visible
     panels = [(c, t, "auprc") for c, t in CITIES] + [(c, t, "alert_volume") for c, t in CITIES]
@@ -230,22 +226,21 @@ def fusion_example(out: Path) -> Path:
 input & rank & $p$ & rank & $p$ \\ \hline
 {chr(10).join(rows)}
 \hline
-\textcolor{{figF4}}{{$\bullet$}}~\textbf{{F4}} & {cell('F4', a)} & & {cell('F4', b)} & \\
+\textcolor{{figF4}}{{$\bullet$}}~\textbf{{F4}} & {cell('F4', a)} & -- & {cell('F4', b)} & -- \\
 \end{{tabular}}}};
 \node[anchor=north west, draw=black!25, fill=black!3, rounded corners=2pt, inner sep=4pt, text width=5.4cm,
       align=left] (card) at ([xshift=6mm]tab.north east) {{%
 \textbf{{Alert on record A}} \hfill {{\color{{figF4}}\faBell}}\\[1pt]
 {(chr(10) + r'\\' + chr(10)).join(card)}}};
-\draw[->, black!50] ([yshift=1.3ex]tab.south east) to[out=0,in=180] (card.west);
+\draw[->, black!50] ([yshift=1.3ex]tab.south east) to[out=0,in=180] node[pos=0.12, above=1pt, font=\scriptsize\bfseries, text=black!60] {{A}} (card.west);
 \end{{tikzpicture}}
 \caption{{The final detector on two injected anomalies ({city.title()}, test~3, seed {seed}, experience $E_{e}$,
-{n:,} records; \checkmark{{}} marks a rank within the 1\% alert budget of ${budget}$ records). Each input ranks the
-records by its own score; the rank gives a $p$-value, and Fisher's rule (Eq.~\eqref{{eq:fisher}}) adds their
-logarithms. Isolation Forest misses the local anomaly A (rank {int(rank['IF'][a]):,}), and
+{n:,} records; \checkmark{{}} marks a rank within the 1\% alert budget of ${budget}$ records). Fisher's rule
+(Eq.~\eqref{{eq:fisher}}) combines the inputs' rank $p$-values. Isolation Forest misses the local anomaly A (rank {int(rank['IF'][a]):,}), and
 {'F' if rank['F'][b] >= rank['U'][b] else 'U'} ranks the global anomaly B only {int(max(rank['F'][b], rank['U'][b])):,}th,
 but F4 alerts on both. A and B are chosen, among the anomalies F4 catches, as those IF (A) or a continual input
 (B) ranks lowest: illustrative, not typical. Right: the alert card for A; the numbered fields are F's three reason
-codes, the fields with the largest surprisal $\ell_j$.}}
+codes (largest surprisal $\ell_j$).}}
 \label{{fig:fusion}}
 \end{{figure}}
 """.replace("{,}", "{,}")

@@ -20,7 +20,7 @@
 \node[box=figB4, right=of feed] (score) {{\color{figB4}\faSearch}\\{\footnotesize\bfseries M1 Score}\\ field surprisal\\ under $\theta_{e-1}$};
 \node[box=figV4, right=of score] (alert) {{\color{figV4}\faBell}\\{\footnotesize\bfseries M4 Alerts}\\ re-rank \eqref{eq:rerank},\\ top 1\%, 3 reasons};
 \node[box=figO4, right=of alert] (gate) {{\color{figO4!80!black}\faFilter}\\{\footnotesize\bfseries M3 Gate}\\ MMD, ADWIN,\\ breadth $\to d_e$, $G_e$ \eqref{eq:gated}};
-\node[box=figB4, right=of gate] (train) {{\color{figB4}\faBrain}\\{\footnotesize\bfseries M1/M2 Update}\\ fine-tune on\\ $G_e\cup\mathcal{M}\cup\mathcal{N}$\\ \eqref{eq:replay}};
+\node[box=figB4, right=of gate] (train) {{\color{figB4}\faBrain}\\{\footnotesize\bfseries M1/M2 Update}\\ fine-tune on\\ $G_e\cup\mathcal{M}_{e-1}\cup\mathcal{N}_e$\\ \eqref{eq:replay}};
 \node[box=figO4, right=of train] (canary) {{\color{figO4!80!black}\faUndo}\\{\footnotesize\bfseries M5 Canary}\\ recall $R_c$: accept\\ or roll back \eqref{eq:canary}};
 % ---- second row: analyst, stores ----
 \node[box=figG4, below=of alert, minimum height=0.75cm] (analyst) {{\color{figG4!80!black}\faUserCheck}~\textbf{Analyst}\\ fraud / normal / ?};
@@ -34,7 +34,7 @@
 \draw[flow] (gate) -- (train);
 \draw[flow] (train) -- (canary);
 \draw[flow] (alert) -- (analyst);
-\draw[flow] (analyst.south) -- ++(0,-2mm) -| (mem.south);
+\draw[flow] (analyst.south) |- ([yshift=-2mm]mem.south) -- (mem.south);
 \draw[flow, dashed] (gate) -- (regime);
 \draw[<->, line width=0.7pt, black!75, dashed] (train) -- (mem);
 \draw[flow, dashed] (canary) -- (audit);

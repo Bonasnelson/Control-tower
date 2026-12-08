@@ -4,7 +4,7 @@
 % Colours by role: data (grey), encoder side (blue), latent (purple), decoder side (green), scoring (orange).
 \begin{figure}[t]
 \centering
-\resizebox{0.85\linewidth}{!}{%
+\resizebox{0.84\linewidth}{!}{%
 \begin{tikzpicture}[
   font=\footnotesize,
   >={Stealth[length=1.6mm]},
@@ -26,16 +26,15 @@
   $x_j \mapsto x_j w_j + b_j$\\
   $t_j \in \mathbb{R}^{16}$};
 \node[box=figO4, right=of tok] (mask) {{\color{figO4!80!black}\faEyeSlash}~\textbf{Masking}\\(training)\\[1pt]
-  share $\rho = 0.3$ of tokens\\
+  each token w.p.\ $\rho = 0.3$\\
   ($\geq 1$ per row)\\
-  $t_j \mapsto \texttt{[MASK]}_j$};
+  $t_j \mapsto u_j$ (\texttt{[MASK]})};
 \node[box=figB4, right=of mask] (enc) {\textbf{Encoder}\\[1pt]
   flatten $(F{+}K)\times 16$\\
   MLP $256 \to 128$\\
   GELU, dropout 0.1};
 \node[latent, right=of enc] (z) {$z$\\ $\in \mathbb{R}^{32}$};
 \node[box=figU4, dashed, right=of z, minimum height=0.9cm] (lat) {latent distance\\ (score)};
-\node[box=figU4, dashed, above=8mm of z, text width=3.7cm, minimum height=0.8cm] (uses) {uses of $z$: drift gate (M3),\\ feedback re-rank (M4),\\ diversity memory (M2)};
 % ---- row 2 (right to left): decoder -> heads -> scoring ----
 \node[box=figG4, below=15mm of z] (dec) {\textbf{Decoder}\\[1pt]
   MLP $128 \to 256$\\
@@ -54,7 +53,6 @@
 \draw[flow] (mask) -- (enc);
 \draw[flow] (enc) -- (z);
 \draw[flow, dashed] (z) -- (lat);
-\draw[flow, dashed] (z) -- (uses);
 \draw[flow] (z) -- (dec);
 \draw[flow] (dec) -- (heads);
 \draw[flow] (heads) -- (score);
@@ -66,13 +64,13 @@
 \end{tikzpicture}%
 }
 \caption{Masked-feature model (M1). Each field of a record becomes a
-16-dimensional token. During training a share $\rho = 0.3$ of the tokens (at
-least one per row) is replaced by a learned per-field \texttt{[MASK]} vector,
+16-dimensional token. During training each token is replaced, with probability $\rho = 0.3$ (at
+least one per row), by a learned per-field \texttt{[MASK]} vector $u_j$,
 and the model reconstructs the masked fields (Eq.~\eqref{eq:mfr}). At
 inference each field is masked in turn; its error $\ell_j$ is the per-field
 surprisal, the sum over fields is the record's anomaly score and the three
 largest $\ell_j$ give the reason codes. The latent $z$ also feeds a
-latent-distance score, the drift gate's two-sample test, the feedback
-re-ranking and the diversity memory (dashed).}
+latent-distance score (dashed), the drift gate's two-sample test, the feedback
+re-ranking and the diversity memory.}
 \label{fig:architecture}
 \end{figure}
