@@ -236,7 +236,7 @@ def claims() -> list[tuple[str, str]]:
         c.append((sec, f"about {c3pool:.1f} against the best retrained-only combination"))
     c.append(("results", f"in all {h11['units_in_favour']} units (ratio {h11['geo_ratio']:.3f}, 95\\% CI "
                          f"$[{h11['ratio_ci_low']:.3f}, {h11['ratio_ci_high']:.3f}]$; H11, "
-                         f"$p_{{\\text{{Holm}}}} = {h11['p_holm']:.3f}$); the gain is small on Philadelphia "
+                         f"$p_{{\\text{{Holm}}}} = {h11['p_holm']:.3f}$). The gain is small on Philadelphia "
                          f"({pc[('H11', ph)]:.2f}) and larger on Chicago ({pc[('H11', ch)]:.2f})"))
     # ---- ablations (seeds 0-2) and the re-rank
     c.append(("ablations", f"falls from {abl('full', ch):.2f} to {abl('no_rollback', ch):.2f} and the alert volume\nrises from "

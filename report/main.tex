@@ -54,8 +54,8 @@ for Anomaly Monitoring in Payment Audits}
 % ---------------------------------------------------------------------
 \begin{abstract}
 Unsupervised anomaly detectors help auditors find suspicious payments, but the
-normal behaviour they learn drifts. Retraining on a fixed schedule reacts late;
-continual learning updates the model on every new period,
+normal behaviour they learn drifts. Retraining on a fixed schedule reacts late.
+Continual learning updates the model on every new period,
 but it does not tell new normals from anomalies, explain its alerts or guard
 against harmful updates. We present Control Tower, a continual
 anomaly-detection system with five modules: a masked-feature detector whose
@@ -104,7 +104,7 @@ flagging, since an update on the wrong records teaches the model that fraud is
 normal. And a model that changes every period must stay explainable and
 controllable: analysts need a reason for every alert, and model-risk guidance
 such as OSFI's Guideline E-23 \citep{osfi2025e23} expects every model version to
-be validated, monitored and documented; reversing a harmful update is one way
+be validated, monitored and documented. Reversing a harmful update is one way
 to meet this.
 
 We present \emph{Control Tower}, a continual anomaly-detection system that
@@ -119,13 +119,13 @@ injected anomalies and on the Elliptic data. Our contributions are:
   its own embedding, and the model predicts every field from the others. The
   per-field prediction error is the anomaly score and gives each alert its
   reason codes. The model is updated by fine-tuning with a small replay memory
-  and EWC; an optional prior marks values never seen in training as rare.
+  and EWC. An optional prior marks values never seen in training as rare.
   \item \textbf{A drift monitor (M3).} A kernel two-sample test on the latent
   codes and ADWIN on the scores detect shifts, and the share of high-scoring
   records labels a shift as broad (a new normal) or narrow (anomalies, kept out
   of training).
   \item \textbf{Feedback and governance (M4, M5).} The top 1\% of each period
-  become alerts with reason codes; records the analyst confirms as normal join
+  become alerts with reason codes. Records the analyst confirms as normal join
   the replay memory and lower the scores of similar records. Every update is
   tested on a frozen canary set, rolled back if it loses recall, and logged
   along the E-23 model lifecycle.
@@ -140,7 +140,7 @@ injected anomalies and on the Elliptic data. Our contributions are:
   XGBoost on delayed labels, report the alert volume needed to reach 80\%
   recall next to AUPRC, and ablate every module of the development system. Every
   claim that one method beats another is tested in one of four tests written
-  down before their seeds were run (Section~\ref{sec:setup}); all other results
+  down before their seeds were run (Section~\ref{sec:setup}). All other results
   are labelled descriptive, and every unsupported hypothesis is reported. Code, configurations and run logs are in
   the project repository.
 \end{itemize}
@@ -156,12 +156,12 @@ method ranks above chance.
 \section{Related Work}\label{sec:related}
 \subsection{Continual learning}\label{sec:related-cl}
 Continual learning (CL) trains a model on a sequence of data distributions,
-called experiences, without access to all past data; its central problem is
+called experiences, without access to all past data. Its central problem is
 catastrophic forgetting. Regularisation methods such as Elastic Weight
 Consolidation (EWC) \citep{kirkpatrick2017overcoming} anchor each parameter to
 its previous value, weighted by a diagonal Fisher information, and replay
 methods mix a small memory of past samples into training
-\citep{rolnick2019experience}; Avalanche \citep{lomonaco2021avalanche} offers
+\citep{rolnick2019experience}. Avalanche \citep{lomonaco2021avalanche} offers
 common benchmarks and metrics. GDumb \citep{prabhu2020gdumb} showed that
 retraining from scratch on a memory often beats dedicated CL methods, so
 retraining is a strong baseline. \citet{pezze2022continual} carry CL strategies
@@ -174,7 +174,7 @@ experience (SEL), joint training on all of them (JEL), fine-tuning, EWC and
 replay, with JEL as the reference: in their tables it has the lowest loss gap
 on both cities. We use their setup
 as our benchmark. \citet{schreyer2022federated} extend this line to federated CL
-across audit clients. These studies measure success with reconstruction losses;
+across audit clients. These studies measure success with reconstruction losses.
 \citet{schreyer2022federated} detect drift per client, but neither study
 separates a new normal from a burst of anomalies, explains alerts per field,
 uses analyst feedback, or guards against a harmful update.
@@ -192,13 +192,13 @@ single-mask relative of these that can be updated continually and whose
 per-field errors double as reason codes. Scoring a record by how improbable its
 fields are goes back to frequency scores such as AVF
 \citep{koufakou2007scalable} and pairwise conditional scores
-\citep{das2007detecting}; Isolation Forest \citep{liu2008isolation} isolates
+\citep{das2007detecting}. Isolation Forest \citep{liu2008isolation} isolates
 points with random axis-parallel splits. With labels, fraud detection becomes
 supervised, often with gradient-boosted trees such as XGBoost
 \citep{chen2016xgboost}. \citet{dalpozzolo2018credit} model it as a stream with
 concept drift and delayed, biased feedback, the view our predict-then-learn
 protocol follows. \citet{gama2014survey} survey concept-drift adaptation, and
-ADWIN \citep{bifet2007adwin} detects changes in a stream's mean; such detectors
+ADWIN \citep{bifet2007adwin} detects changes in a stream's mean. Such detectors
 signal a change, but not whether it is a new normal or a burst of anomalies.
 In the Elliptic Bitcoin data \citep{weber2019elliptic}, models stopped detecting
 illicit activity after a dark market shut down, and \citet{altman2023realistic}
@@ -263,8 +263,8 @@ training keeps its randomly initialised embedding, and the model has no
 consistent way to read it. In the \texttt{[UNK]} variant each categorical
 field gets one extra embedding row. During training every categorical input is
 replaced by \texttt{[UNK]} with probability $p_u$, and at any time a value seen
-fewer than $k_u$ times in the training data so far enters as \texttt{[UNK]};
-the counts are part of the model state and roll back with it
+fewer than $k_u$ times in the training data so far enters as \texttt{[UNK]}.
+The counts are part of the model state and roll back with it
 (values in Section~\ref{sec:setup}).
 
 \subsection{Learning process}\label{sec:learning}
@@ -337,7 +337,7 @@ s_{\text{rec}}(r) = \sum_{j} \ell_j(r; \mathbf{0}),\qquad
 s_{\text{surp}}(r) = \sum_{j} \ell_j(r; \mathbf{1}_j).
 \label{eq:score-model}
 \end{equation}
-The field surprisal asks whether the other fields predict each field; it is the
+The field surprisal asks whether the other fields predict each field. It is the
 score the system uses for alerts, the gate, the memory and the canary, and its
 per-field terms $\ell_j(r; \mathbf{1}_j)$ give the reason codes. Two reference scores use
 no masks: the mean latent distance to the $k = 10$ nearest training
@@ -389,7 +389,7 @@ d_e = \begin{cases}
 \label{eq:gate}
 \end{equation}
 with $\alpha_g = 0.01$ and $\beta = 0.05$. A broad shift (\textsf{regime}) is a
-candidate regime change and goes to the analyst for confirmation; our
+candidate regime change and goes to the analyst for confirmation. Our
 simulated analyst confirms it when fewer than half of the records above
 $\tau_e$ are known fraud. A confirmed change is consolidated by training on all
 of $E_e$; otherwise, and for a narrow shift (\textsf{anomaly}), the records
@@ -427,7 +427,7 @@ t(\theta) = Q_{0.99}\bigl\{ s_{\text{surp}}(r;\theta) : r\in C^{-} \bigr\},
 \label{eq:canary-recall}
 \end{equation}
 so the threshold is calibrated to a 1\% false-positive rate on known-good
-records under each model version; in the uncalibrated variant, $t$ is fixed
+records under each model version. In the uncalibrated variant, $t$ is fixed
 at its value under the first model. Equation~\eqref{eq:canary} turns $R_c$
 into an accept or rollback decision. Every accepted version is saved, and each
 decision goes to an audit log ordered loosely along the E-23 lifecycle
@@ -452,7 +452,7 @@ T(r) = -2\sum_{k=1}^{D} \log p_k(r).
 The rank transform puts all detectors on one scale, and Fisher's rule rewards
 records that several detectors rank high. $T$ is used only to rank the records for
 the final alerts and the evaluation (with dependent detectors it has no
-calibrated null distribution); it is computed at the end from the detectors' saved scores, so
+calibrated null distribution). It is computed at the end from the detectors' saved scores, so
 each continual detector's gate, feedback and canary still use its own score.
 The reason codes of an alert are those of the continual model (arm F in
 Section~\ref{sec:results}), so they explain F's view of the record, not the
@@ -505,14 +505,14 @@ common values, but each field other than the department is copied from a
 record of a different department, which gives combinations that do not occur
 in the data. We generate pools of 100 anomalies of each kind. In the paper's
 scenarios, 10\% of each pool (10 global and 10 local anomalies) enter the last
-experience $E_{10}$ only; our reproduction of the paper uses this setting. Our main
+experience $E_{10}$ only. Our reproduction of the paper uses this setting. Our main
 experiments use a \emph{linear-spread} variant: the normal records are those
 of the linear scenario, but 10\% of each pool enters every experience from
 $E_5$ to $E_{10}$, so 20 anomalies arrive per experience and the drift gate,
 the analyst and the canary have anomalies to act on. The 80 pool records that
 enter no experience become the known-bad records of the canary set (M5), so
 the canary tests the model on fraud of exactly the injected types. In the
-development runs every seed used the same pool, drawn with seed 0; in the
+development runs every seed used the same pool, drawn with seed 0. In the
 pre-registered tests each seed draws its own pool.
 Figure~\ref{fig:stream} shows the resulting stream.
 
@@ -560,11 +560,11 @@ retraining} on all experiences so far after $E_1$, $E_4$, $E_7$ and $E_{10}$,
 the reference of our hypothesis; a \emph{sliding window} of the last three experiences, retrained
 after each; and the SEL and JEL regimes of \citet{hemati2022continual}.
 \emph{Isolation Forest} (Section~\ref{sec:scoring}) is refit before each
-experience on all earlier records (at most 50{,}000); it sees each field's
+experience on all earlier records (at most 50{,}000). It sees each field's
 marginal frequency only, so it is blind by construction to local anomalies.
 \emph{XGBoost} \citep{chen2016xgboost} (200 trees, depth 6) is trained on the
 labels of all earlier experiences, a reference with far
-more labels than an analyst could give; until it has seen fraud its scores are
+more labels than an analyst could give. Until it has seen fraud its scores are
 constant, so its $E_5$ alert volume is an artefact of the tie order.
 
 \subsection{Setup and metrics}\label{sec:setup}
@@ -596,9 +596,9 @@ been analysed. Test~4 applies the same sign-flip test to the per-unit log ratio
 of the AV@80\% (defined below) of the final detector F4 to that of a reference
 arm (P for H10, C4 for H11; Section~\ref{sec:results}), against $\log 0.8$ or
 0, and reports the geometric mean ratio. A pilot on the already-used seeds
-20--27 asked for 24 seeds per city; we ran 4 (a disclosed deviation), so the
+20--27 asked for 24 seeds per city. We ran 4 (a disclosed deviation), so the
 cities are pooled and the unit is a (city, seed) pair ($n = 8$). The pre-registrations, run logs and code manifests are in the
-repository (\texttt{docs/design}, \texttt{results/clean\_test*}); the first
+repository (\texttt{docs/design}, \texttt{results/clean\_test*}). The first
 three were committed to git only after their runs, test~4's before its first
 run (tag \texttt{test4-prereg}).
 
@@ -606,7 +606,7 @@ run (tag \texttt{test4-prereg}).
 scores with the known fraud as the positive class (on Elliptic over the
 labelled transactions, chance level 0.128). The \emph{alert volume at 80\%
 recall} (AV@80\%) is the share of an experience's records that must be alerted,
-highest score first, to catch 80\% of its known fraud; it is the measure of our
+highest score first, to catch 80\% of its known fraud. It is the measure of our
 hypothesis, lower is better, and a random ranking gives 80\%.
 \emph{Recall@1\%} is the share of the known fraud that falls in the 1\% highest-scored
 records. We also report average precision on the global and on the local
@@ -629,7 +629,7 @@ training times include contention. Every run logs its configuration, seed,
 code version and metrics, from which scripts write all tables.
 \subsection{Results}\label{sec:results}
 Every claim that one method beats another rests on the four pre-registered
-tests (Table~\ref{tab:tests}); all other numbers are descriptive.
+tests (Table~\ref{tab:tests}). All other numbers are descriptive.
 Figure~\ref{fig:test3} shows the arms of test~3.
 
 \input{tables/tests}
@@ -651,7 +651,7 @@ categorical embeddings, one optimiser kept across experiences), and
 against periodic retraining. All eight hypotheses fail. O1 lowers AUPRC in
 every seed of both cities, by 0.10 to 0.23, almost entirely on the local
 anomalies (Philadelphia, replay: local AP 0.69 without O1, 0.23 with it). The
-training loss is equal or lower with O1; an analysis of the saved models after
+training loss is equal or lower with O1. An analysis of the saved models after
 the test points to embedding rows of values absent from training, which keep
 their random norm without weight decay. System v2's AUPRC is 0.28 and 0.23
 below that of periodic retraining. Outside the
@@ -664,7 +664,7 @@ clean test, F and periodic retraining (P) erred on different anomalies: F had
 the higher AP on global anomalies, P on local ones. Test~2 (seeds \mbox{20--27})
 therefore tested their Fisher combination (Eq.~\eqref{eq:fisher}). It beats P
 by $+0.068$ (Philadelphia) and $+0.094$ (Chicago) AUPRC and F by $+0.093$ and
-$+0.108$, in all 8 seeds of both cities (H4, H5). The gain is not just that of
+$+0.108$, in all 8 seeds of both cities (H4, H5). The gain is larger than that of
 combining two models: Fisher(P, F) also beats Fisher(P,~P$'$), where P$'$ is
 periodic retraining with another model seed, by $+0.056$ and $+0.089$ (H6,
 8 of 8 seeds). The \texttt{[UNK]} prior (U, Section~\ref{sec:unk})
@@ -697,7 +697,7 @@ against 0.50\% and 3.05\% (periodic retraining is unstable on Chicago, $\pm 1.73
 F4 also alerts on fewer records than the matched control C4 =
 Fisher(P,~P$'$,~P$_U$,~IF), which replaces F and U by retrained models (P$_U$:
 periodic retraining with the rare-value prior), in all 8 units (ratio 0.768,
-95\% CI $[0.660, 0.880]$; H11, $p_{\text{Holm}} = 0.008$); the gain is small on
+95\% CI $[0.660, 0.880]$; H11, $p_{\text{Holm}} = 0.008$). The gain is small on
 Philadelphia (0.90) and larger on Chicago (0.66). Against Fisher(P,~P$'$,~IF),
 which needs fewer alerts than C4 on Chicago, F4's ratios are 0.87 and 0.91
 (descriptive). F and U also learn from the simulated analyst's verdicts and are
@@ -739,9 +739,9 @@ fraud, 1.1\% against 0.4\% of the records on Philadelphia and 0.9\% against
 on, fine-tuning with random replay (AUPRC 0.56 to 0.62 and 0.74 to 0.79), but
 the models retrained from scratch, periodic retraining and JEL, were the best
 unsupervised detectors. Adding EWC, decided after ablation 4 on the same
-streams, raised our system to 0.72 and 0.89; this is the arm F of the tests.
+streams, raised our system to 0.72 and 0.89. This system is the arm F of the tests.
 The canary rolled back 4.2 and 3.4 of the 9 updates per run without EWC and at
-most 0.6 with it; with 80 known-bad canary records and $\delta = 0.05$, losing four or five
+most 0.6 with it. With 80 known-bad canary records and $\delta = 0.05$, losing four or five
 detected records triggers a rollback, so part of this rate is canary
 noise.
 
@@ -766,9 +766,9 @@ $-1.44 \pm 0.06$ for JEL against $-1.36 \pm 0.05$.
 
 \subsection{Ablations}\label{sec:ablations}
 Table~\ref{tab:ablations} changes one part of our development system (without
-EWC; not arm F or F4) at a time, with seeds 0--2; its first row, the unchanged
+EWC; not arm F or F4) at a time, with seeds 0--2. The first row, the unchanged
 system, is the reference of every block. With three seeds we read differences
-smaller than the spread as noise; all settings were fixed before the runs.
+smaller than the spread as noise. All settings were fixed before the runs.
 
 
 \paragraph{The three modules.} The \emph{canary rollback} (ablation 8) matters
@@ -789,10 +789,10 @@ modules. EWC (ablation 4) raises AUPRC to 0.73 and 0.88 at $\lambda = 10^4$;
 $\lambda = 10^5$ is worse on Chicago (0.78). A mask ratio $\rho = 0.5$
 (ablation 6) raises Philadelphia's AUPRC to 0.71, and $\rho = 0.15$ lowers
 Chicago's to 0.74. The diversity and high-error replay rules and a larger memory
-help on Philadelphia (0.67--0.68) but not on Chicago (high-error 0.72); the
+help on Philadelphia (0.67--0.68) but not on Chicago (high-error 0.72). The
 filtered rule keeps the memory almost free of injected anomalies without
 measurable detection gain. Among the scores of ablation 2, field surprisal is best on both
-cities (0.60 and 0.94 before feedback); reconstruction error, Isolation Forest,
+cities (0.60 and 0.94 before feedback). Reconstruction error, Isolation Forest,
 the latent distance and their mean rank are all lower.
 
 \subsection{Threats to validity}\label{sec:threats}
@@ -824,7 +824,7 @@ unsupervised method stays below chance, so it supports only a negative result.
 \section{Conclusion}\label{sec:conclusion}
 We compared Control Tower, a continual anomaly detector with a drift gate,
 analyst feedback and canary governance, with retraining from scratch, testing
-every claim that one method beats another on fresh seeds under a pre-registered analysis. Three findings stand out. First, the continual system
+every claim that one method beats another on fresh seeds under a pre-registered analysis. First, the continual system
 alone is no better than periodic retraining, and the improvements planned from
 the development runs failed on fresh seeds. Second, continual and retrained models miss different anomalies, so a
 Fisher combination of their rank $p$-values, a rule that uses no labels, beats both, and beats a
