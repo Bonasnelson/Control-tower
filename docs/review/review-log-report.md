@@ -120,3 +120,13 @@ resolution, metadata, attribution of every method, dataset and tool). Findings a
 
 After the fixes: 14 pages, 35 references (1.2 pages), abstract 293 words, number check 62/62, 0 overfull boxes,
 every citation resolves and every entry is cited.
+
+## Partner suggestions (2026-12-08, changelog #93)
+
+| # | Suggestion | Verdict | Action |
+|---|---|---|---|
+| 51 | Abstract: "gain matches its injection" -> "gain reflects the design of the synthetic global anomalies" | OK: same claim, clearer (IF's gain is on the global anomalies) | Applied; abstract 293 -> 298 words |
+| 52 | Setup: pilot "asked for" -> "required" 24 seeds per city | OK: the pilot's rule set that number | Applied |
+| 53 | Figure 5 caption: how A and B were chosen, reworded | OK: same selection rule, clearer | Applied; to keep 14 pages the caption end became "Right: A's alert card, with F's three reason codes (largest $\ell_j$)" |
+| 54 | Ablations: "lowers injected anomalies" -> "lowers the scores of injected anomalies" | OK: missing object | Applied |
+| 55 | Add the repository link (setup, end of "Development runs and pre-registered tests") | Left to the user: the URL contains the name removed from the report (#91), and the repository's visibility is not known here | Not applied |

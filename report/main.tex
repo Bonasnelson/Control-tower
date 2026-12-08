@@ -75,7 +75,7 @@ ratio 0.27; 0.27\% and 0.37\% of the records against 0.50\% and 3.05\%) and
 than the same combination with retrained models in place of the continual ones
 (0.77; about 0.9 against the best retrained-only combination), at 2.4 to 3.4
 times the training cost of periodic retraining. The Isolation Forest's gain
-matches its injection. On Elliptic no unsupervised method ranks above chance. City anomalies are synthetic, so these
+reflects the design of the synthetic global anomalies. On Elliptic no unsupervised method ranks above chance. City anomalies are synthetic, so these
 results do not show that the system detects real fraud.
 \end{abstract}
 
@@ -604,7 +604,7 @@ been analysed. Test~4 applies the same sign-flip test to the per-unit log ratio
 of the AV@80\% (defined below) of the final detector F4 to that of a reference
 arm (P for H10, C4 for H11; Section~\ref{sec:results}), against $\log 0.8$ or
 0, and reports the geometric mean ratio. A pilot on the already-used seeds
-20--27 asked for 24 seeds per city. We ran 4 (a disclosed deviation), so the
+20--27 required 24 seeds per city. We ran 4 (a disclosed deviation), so the
 cities are pooled and the unit is a (city, seed) pair ($n = 8$). Pre-registrations and run logs are in \texttt{docs/design} and
 \texttt{results/clean\_test*}; the first three were committed only after their
 runs, test~4's before (tag \texttt{test4-prereg}).
@@ -779,7 +779,7 @@ tests fraud of the injected types, this is an upper bound. The \emph{drift
 gate} (ablation 1) helps on Chicago (0.82 against 0.79) and is within noise on
 Elliptic; on Philadelphia both arms scored every experience with the same
 model. On Chicago the \emph{analyst feedback} (ablation 5) hurts (0.87 without
-it): the re-rank also lowers injected anomalies that lie close to normal
+it): the re-rank also lowers the scores of injected anomalies that lie close to normal
 records. In the development runs it takes Chicago's AUPRC from 0.89 before it to 0.79
 after it (0.93 to 0.89 with EWC) and Philadelphia's from 0.60 to 0.62. Budgets
 of 0.5\% or 2\% and a fixed canary threshold (ablation 7) change little, except
