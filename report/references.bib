@@ -1,4 +1,5 @@
-% Reference list -- Control Tower (target 15-30 in the final report).
+% Reference list (target 15-30 in the final report). Author lists of more than ten names are shortened
+% to the first author and "others" (printed et al.): Kirkpatrick 2017, Paszke 2019, Pedregosa 2011.
 % Week 1 goal: 10 papers by Nov 15. Status: 19 entries = 17 papers + 2 reports
 % (11 carried over from the proposal, 8 added in Week 1 from the novelty check and baseline work).
 % Final check 2026-12-07 (W5-1): 28 entries, all cited; the 8 Week 5 entries were checked against the publisher
@@ -11,7 +12,8 @@
   howpublished = {AAAI 2022 Workshop on AI in Financial Services: Adaptiveness, Resilience \& Governance},
   year         = {2022},
   eprint       = {2112.13215},
-  archivePrefix= {arXiv}
+  archivePrefix= {arXiv},
+  note         = {arXiv:2112.13215}
 }
 
 @misc{schreyer2022federated,
@@ -20,7 +22,8 @@
   howpublished = {NeurIPS 2022 Workshop on Federated Learning},
   year         = {2022},
   eprint       = {2210.15051},
-  archivePrefix= {arXiv}
+  archivePrefix= {arXiv},
+  note         = {arXiv:2210.15051}
 }
 
 @misc{schreyer2017detection,
@@ -34,7 +37,7 @@
 
 % ---------------- continual learning ----------------
 @article{kirkpatrick2017overcoming,
-  author  = {Kirkpatrick, James and Pascanu, Razvan and Rabinowitz, Neil and Veness, Joel and Desjardins, Guillaume and Rusu, Andrei A. and Milan, Kieran and Quan, John and Ramalho, Tiago and Grabska-Barwinska, Agnieszka and Hassabis, Demis and Clopath, Claudia and Kumaran, Dharshan and Hadsell, Raia},
+  author  = {Kirkpatrick, James and others},
   title   = {Overcoming Catastrophic Forgetting in Neural Networks},
   journal = {Proceedings of the National Academy of Sciences},
   volume  = {114},
@@ -50,22 +53,6 @@
   year      = {2019}
 }
 
-@inproceedings{lomonaco2021avalanche,
-  author    = {Lomonaco, Vincenzo and others},
-  title     = {Avalanche: an End-to-End Library for Continual Learning},
-  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)},
-  year      = {2021}
-}
-
-@misc{pezze2022continual,
-  author       = {Dalle Pezze, Davide and Anello, Eugenia and Masiero, Chiara and Susto, Gian Antonio},
-  title        = {Continual Learning Approaches for Anomaly Detection},
-  year         = {2022},
-  howpublished = {arXiv:2212.11192},
-  eprint       = {2212.11192},
-  archivePrefix= {arXiv}
-}
-
 % ---------------- tabular models / anomaly detection ----------------
 @inproceedings{gorishniy2021revisiting,
   author    = {Gorishniy, Yury and Rubachev, Ivan and Khrulkov, Valentin and Babenko, Artem},
@@ -77,9 +64,11 @@
 @inproceedings{thimonier2024beyond,
   author    = {Thimonier, Hugo and Popineau, Fabrice and Rimmel, Arpad and Doan, Bich-Li{\^e}n},
   title     = {Beyond Individual Input for Deep Anomaly Detection on Tabular Data},
-  booktitle = {Proceedings of the International Conference on Machine Learning (ICML)},
-  year      = {2024},
-  note      = {arXiv:2305.15121}
+  booktitle = {Proceedings of the 41st International Conference on Machine Learning (ICML)},
+  series    = {PMLR},
+  volume    = {235},
+  pages     = {48097--48123},
+  year      = {2024}
 }
 
 @inproceedings{liu2008isolation,
@@ -134,25 +123,11 @@
   howpublished = {KDD Workshop on Anomaly Detection in Finance},
   year         = {2019},
   eprint       = {1908.02591},
-  archivePrefix= {arXiv}
-}
-
-@inproceedings{altman2023realistic,
-  author    = {Altman, Erik and Blanu{\v{s}}a, Jovan and von Niederh{\"a}usern, Luc and Egressy, B{\'e}ni and Anghel, Andreea and Atasu, Kubilay},
-  title     = {Realistic Synthetic Financial Transactions for Anti-Money Laundering Models},
-  booktitle = {Advances in Neural Information Processing Systems (NeurIPS), Datasets and Benchmarks Track},
-  year      = {2023}
+  archivePrefix= {arXiv},
+  note         = {arXiv:1908.02591}
 }
 
 % ---------------- governance / context ----------------
-@inproceedings{mitchell2019model,
-  author    = {Mitchell, Margaret and Wu, Simone and Zaldivar, Andrew and Barnes, Parker and Vasserman, Lucy and Hutchinson, Ben and Spitzer, Elena and Raji, Inioluwa Deborah and Gebru, Timnit},
-  title     = {Model Cards for Model Reporting},
-  booktitle = {Proceedings of the Conference on Fairness, Accountability, and Transparency (FAT*)},
-  pages     = {220--229},
-  year      = {2019}
-}
-
 @techreport{acfe2020,
   author      = {{Association of Certified Fraud Examiners}},
   title       = {Report to the Nations: 2020 Global Study on Occupational Fraud and Abuse},
@@ -164,8 +139,7 @@
   author      = {{Office of the Superintendent of Financial Institutions}},
   title       = {Guideline {E-23}: Model Risk Management (effective {May} 1, 2027)},
   institution = {OSFI},
-  year        = {2025},
-  note        = {Published September 11, 2025}
+  year        = {2025}
 }
 
 @article{gretton2012kernel,
@@ -205,8 +179,7 @@
   volume  = {51},
   number  = {1},
   pages   = {149--178},
-  year    = {2023},
-  doi     = {10.1214/22-AOS2244}
+  year    = {2023}
 }
 
 @inproceedings{siffer2017anomaly,
@@ -214,8 +187,7 @@
   title     = {Anomaly Detection in Streams with Extreme Value Theory},
   booktitle = {Proceedings of the 23rd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining},
   pages     = {1067--1075},
-  year      = {2017},
-  doi       = {10.1145/3097983.3098144}
+  year      = {2017}
 }
 
 @inproceedings{yin2024mcm,
@@ -233,8 +205,7 @@
   volume    = {12347},
   pages     = {524--540},
   publisher = {Springer},
-  year      = {2020},
-  doi       = {10.1007/978-3-030-58536-5_31}
+  year      = {2020}
 }
 
 @inproceedings{koufakou2007scalable,
@@ -243,17 +214,7 @@
   booktitle = {19th IEEE International Conference on Tools with Artificial Intelligence (ICTAI)},
   volume    = {2},
   pages     = {210--217},
-  year      = {2007},
-  doi       = {10.1109/ICTAI.2007.125}
-}
-
-@inproceedings{das2007detecting,
-  author    = {Das, Kaustav and Schneider, Jeff},
-  title     = {Detecting Anomalous Records in Categorical Datasets},
-  booktitle = {Proceedings of the 13th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining},
-  pages     = {220--229},
-  year      = {2007},
-  doi       = {10.1145/1281192.1281219}
+  year      = {2007}
 }
 
 @inproceedings{kriegel2011interpreting,
@@ -261,14 +222,99 @@
   title     = {Interpreting and Unifying Outlier Scores},
   booktitle = {Proceedings of the 2011 {SIAM} International Conference on Data Mining},
   pages     = {13--24},
-  year      = {2011},
-  doi       = {10.1137/1.9781611972818.2}
+  year      = {2011}
 }
 
-@book{aggarwal2017outlier,
-  author    = {Aggarwal, Charu C. and Sathe, Saket},
-  title     = {Outlier Ensembles: An Introduction},
+% Validation fixes (changelog #92): software, optimisers, sampling, statistics, streaming AD, benchmark.
+% Checked 2026-12-08 against JMLR, NeurIPS, IJCAI, Springer and DBLP records (see changelog #92).
+@inproceedings{kingma2015adam,
+  author    = {Kingma, Diederik P. and Ba, Jimmy},
+  title     = {Adam: A Method for Stochastic Optimization},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2015}
+}
+
+@inproceedings{loshchilov2019decoupled,
+  author    = {Loshchilov, Ilya and Hutter, Frank},
+  title     = {Decoupled Weight Decay Regularization},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2019}
+}
+
+@article{vitter1985random,
+  author  = {Vitter, Jeffrey S.},
+  title   = {Random Sampling with a Reservoir},
+  journal = {ACM Transactions on Mathematical Software},
+  volume  = {11},
+  number  = {1},
+  pages   = {37--57},
+  year    = {1985}
+}
+
+@article{gonzalez1985clustering,
+  author  = {Gonzalez, Teofilo F.},
+  title   = {Clustering to Minimize the Maximum Intercluster Distance},
+  journal = {Theoretical Computer Science},
+  volume  = {38},
+  pages   = {293--306},
+  year    = {1985}
+}
+
+@article{efron1979bootstrap,
+  author  = {Efron, Bradley},
+  title   = {Bootstrap Methods: Another Look at the Jackknife},
+  journal = {The Annals of Statistics},
+  volume  = {7},
+  number  = {1},
+  pages   = {1--26},
+  year    = {1979}
+}
+
+@book{good2005permutation,
+  author    = {Good, Phillip I.},
+  title     = {Permutation, Parametric, and Bootstrap Tests of Hypotheses},
+  edition   = {3rd},
   publisher = {Springer},
-  year      = {2017},
-  doi       = {10.1007/978-3-319-54765-7}
+  address   = {New York},
+  year      = {2005}
+}
+
+@inproceedings{paszke2019pytorch,
+  author    = {Paszke, Adam and others},
+  title     = {{PyTorch}: An Imperative Style, High-Performance Deep Learning Library},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume    = {32},
+  pages     = {8024--8035},
+  year      = {2019}
+}
+
+@article{pedregosa2011scikit,
+  author  = {Pedregosa, Fabian and others},
+  title   = {Scikit-learn: Machine Learning in {P}ython},
+  journal = {Journal of Machine Learning Research},
+  volume  = {12},
+  pages   = {2825--2830},
+  year    = {2011}
+}
+
+@misc{fey2019fast,
+  author       = {Fey, Matthias and Lenssen, Jan Eric},
+  title        = {Fast Graph Representation Learning with {PyTorch Geometric}},
+  howpublished = {ICLR 2019 Workshop on Representation Learning on Graphs and Manifolds},
+  year         = {2019}
+}
+
+@inproceedings{tan2011fast,
+  author    = {Tan, Swee Chuan and Ting, Kai Ming and Liu, Fei Tony},
+  title     = {Fast Anomaly Detection for Streaming Data},
+  booktitle = {Proceedings of the 22nd International Joint Conference on Artificial Intelligence (IJCAI)},
+  pages     = {1511--1516},
+  year      = {2011}
+}
+
+@inproceedings{han2022adbench,
+  author    = {Han, Songqiao and Hu, Xiyang and Huang, Hailiang and Jiang, Minqi and Zhao, Yue},
+  title     = {{ADBench}: Anomaly Detection Benchmark},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS), Datasets and Benchmarks Track},
+  year      = {2022}
 }

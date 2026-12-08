@@ -195,6 +195,11 @@ def claims() -> list[tuple[str, str]]:
     tests_p = [m(t, "P", ch) for t in (T1, T2, T3, pd.DataFrame(T4["runs"]))]
     c.append(("results", f"periodic retraining reaches {dev('quarterly', ch):.2f} there, against "
                          f"{min(tests_p):.2f}--{max(tests_p):.2f} in the tests"))
+    c.append(("results", f"and {dev('quarterly', ph):.2f} on Philadelphia. The other baselines reach an AUPRC of "
+                         + ", ".join(f"{dev(n, ph):.2f} and {dev(n, ch):.2f} ({lab})" for n, lab in
+                                     (("sft", "fine-tuning"), ("ewc", "EWC"), ("ewc_replay", "EWC with replay"),
+                                      ("window", "sliding window"), ("sel", "SEL")))
+                         + f" and {dev('jel', ph):.2f} and {dev('jel', ch):.2f} (JEL)"))
     av = {(n, k): 100 * dev(n, k, "alert_volume_mean") for n in ("full", "quarterly") for k in CITIES}
     c.append(("results", f"{av['full', ph]:.1f}\\% against {av['quarterly', ph]:.1f}\\% of the records on Philadelphia and "
                          f"{av['full', ch]:.1f}\\% against\n{av['quarterly', ch]:.1f}\\% on Chicago"))

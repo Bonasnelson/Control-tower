@@ -98,3 +98,25 @@ number check 61/61, no overfull boxes.
 
 Stop rule: no high-severity issue left that the authors can fix; the title (item 7) and exception requests 28-29
 are user decisions. No round 3.
+
+## Structure validation (2026-12-08, changelog #92)
+
+Three read-only agents checked the report against the course's required structure: A (each component and
+sub-item), B (template, font, pages, references, abstract, blank space, figures, order), C (reference count,
+resolution, metadata, attribution of every method, dataset and tool). Findings and what was done:
+
+| # | Agent | Finding | Action |
+|---|---|---|---|
+| 41 | A | Final system defined only in Intro and Results | §3.9 "Final system and design choices" defines F4 = Fisher(P, F, U, IF) and each input |
+| 42 | A | Few alternatives or reasons for the choices | §3.9 gives the reasons (one-hot AE, FT-Transformer/MCM, retraining, VAE, MMD + ADWIN, Fisher, constants) |
+| 43 | A | Literature baselines only in the repository | Development AUPRC of SFT, EWC, EWC + replay, sliding window, SEL, JEL in the text (checked claim) |
+| 44 | A, C | Uncited material | Adam, AdamW, reservoir sampling, k-center, sign-flip test, bootstrap, PyTorch, scikit-learn, PyG cited; FT-Transformer at point of use; Philadelphia source |
+| 45 | A, C | Related work: no streaming AD, no benchmark | Half-Space Trees and ADBench added |
+| 46 | A | Intro special cases | Decay types and global/local anomalies named |
+| 47 | C | Bibliography formatting | DOIs removed everywhere, arXiv numbers for workshop papers, PMLR for Thimonier, long author lists as "et al." |
+| 48 | B | Underfull box p. 10 | Gone after Figure 5 moved; two mild ones remain on pp. 3-4 (figures) |
+| 49 | B | 9 pt references | Kept: the template allows it, and 10 pt would exceed 14 pages |
+| 50 | A | Approach shorter than Experiments | Partly: §3.9 added and repeats in §4 cut; Experiments stays longer |
+
+After the fixes: 14 pages, 35 references (1.2 pages), abstract 293 words, number check 62/62, 0 overfull boxes,
+every citation resolves and every entry is cited.
