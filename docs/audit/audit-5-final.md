@@ -158,3 +158,29 @@ The remaining blocker is the partner review (human). The Chicago snapshot decisi
 - **Older tag:** `v1.0` was pushed earlier on `98c3800`, before W5-1 and W5-11, and is kept unchanged.
 
 **Final verdict:** PASS, released.
+
+## 11. Addendum (2026-12-07, after test 4, review and humanizing)
+Re-checked on `feature/clean-test` at `f0ee6a9` (5 commits after the last push), plus the README update for test 4.
+
+- **Freeze:** two exceptions since §10, both logged before their runs: the test-4 pilot (#77, tag
+  `test4-pilot-prereg`, design data only) and the small test 4 (#79, tag `test4-prereg` on `f27fb56` at 12:38:49;
+  first run 12:39:18). The deviation from the pilot's 24 seeds per city to 4 (cities pooled) is disclosed in the
+  pre-registration, the setup section and Threats.
+- **Test-4 code:** the manifest `results/final/code_manifest_20261207_123918.json` records commit `f27fb56` (= the
+  tag) with a clean tree. Of its 56 hashed files, only `check_report_numbers.py`, `make_tables.py` and
+  `make_test_tables.py` differ now; they print tables and check text, and no run uses them.
+- **Results:** `results/clean_test4/stats.json`: H10 ratio 0.269 [0.161, 0.444], H11 0.768 [0.660, 0.880], 8/8
+  units each, p_Holm 0.0078; both supported. The report, Table 1 and the README give these numbers.
+- **Review and humanizing:** two review rounds (items 1-40, `docs/review/review-log-report.md`); humanizing in
+  cleanup mode (`docs/review/humanizing-log.md`) changed no number, citation key, label or equation (compare script).
+- **Numbers:** 61/61.
+- **Report:** 14 pages, references from p. 13 to p. 14; 0 overfull boxes.
+- **Abstract:** 292 words (PDF, Word-style count).
+- **Tests:** `pytest` 158 passed, 2 warnings in 80.95s (0:01:20).
+- **README:** now lists the PU and T4 queue groups, `test4_stats.py`, the test-4 compute time and the H10/H11
+  results.
+
+Open, not blocking: the title (user decision; the peer notes "Explainable" claims more than the tests show) and
+exception requests 28-29 (not run).
+
+**Verdict:** PASS, ready for release v1.1 once the user commits this addendum and the README.

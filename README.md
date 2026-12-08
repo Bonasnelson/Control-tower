@@ -134,10 +134,13 @@ python scripts/run_queue.py --groups T3 --workers 4 --threads 3
 | T | Clean test (pre-registered: `docs/design/clean_test_prereg.md`) | 10–17 | `results/clean_test/` | `python scripts/clean_test_stats.py` |
 | TU, T2 | `[UNK]` constants (seed 0), then test 2 (`docs/design/test2_prereg.md`) | 0; 20–27 | `results/test2_tuning/`, `results/clean_test2/` | `python scripts/test2_stats.py` |
 | T3 | Test 3 (`docs/design/test3_prereg.md`) | 28–35 | `results/clean_test3/` | `python scripts/test3_stats.py` |
+| PU | Test-4 pilot, design data only (`docs/design/test4_pilot_prereg.md`) | 20–27 | `results/test4_pilot/` | `python scripts/test4_pilot_stats.py` |
+| T4 | Test 4, cities pooled (`docs/design/test4_prereg.md`) | 36–39 | `results/clean_test4/` | `python scripts/test4_stats.py` |
 
 Rough compute on a 12-core CPU with 4 runs in parallel:
 
 - one test-3 run: 15–25 minutes;
+- test 4: about 4 hours (40 runs, 6 workers × 2 threads); its pilot: about 1.5 hours (16 runs);
 - test 3: about 4 hours (48 runs);
 - test 2: about 6 hours (64 runs);
 - clean test: about 11 hours (144 runs).
@@ -146,13 +149,14 @@ The per-record scores of the tests are in git, so the statistics scripts run wit
 
 ```bash
 python scripts/test3_stats.py          # -> results/clean_test3/stats.md and stats.json
+python scripts/test4_stats.py          # -> results/clean_test4/stats.md and stats.json
 ```
 
 ## 5. Tables, report and checks
 
 ```bash
 python scripts/make_tables.py          # development runs and ablations -> report/tables/*.tex, results/tables/*.md
-python scripts/make_test_tables.py     # the three tests -> report/tables/tests.tex, report/tables/final_arms.tex
+python scripts/make_test_tables.py     # the four tests -> report/tables/tests.tex, report/tables/final_arms.tex
 python scripts/check_report_numbers.py # every result number in report/main.tex against the result files
 cd report && tectonic main.tex         # or compile on Overleaf with stylefile.sty and references.bib
 ```
@@ -175,6 +179,15 @@ p-value, Holm-corrected.
 | | H7 U > F | +0.011, 5/8, not supported | +0.051, 7/8, supported |
 | Test 3 (28–35) | H8 Fisher(P, F, IF) > Fisher(P, F) | +0.050, 8/8, supported | +0.089, 8/8, supported |
 | | H9 Fisher(P, F, U, IF) > Fisher(P, F, IF) | +0.035, 8/8, supported | +0.001, 6/8, not supported |
+
+Test 4 (seeds 36–39) tests the alert volume at 80% recall (AV), with the cities pooled: the unit is a (city, seed)
+pair (8 units), the statistic the geometric mean ratio. C4 = Fisher(P, P′, P_U, IF), the same combination with
+retrained models in place of the continual ones.
+
+| Hypothesis | Ratio (95% CI) | Units | p (Holm) | Result |
+|---|---|---|---|---|
+| H10 AV(F4) / AV(P) < 0.8 | 0.269 [0.161, 0.444] | 8/8 | 0.008 | supported |
+| H11 AV(F4) / AV(C4) < 1 | 0.768 [0.660, 0.880] | 8/8 | 0.008 | supported |
 
 Final detector F4 = Fisher(P, F, U, IF) in test 3:
 
