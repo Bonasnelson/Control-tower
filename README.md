@@ -1,6 +1,6 @@
 # Control Tower (DriftLedger)
 
-A drift-aware, explainable continual-learning system for anomaly detection in payment audits
+Combining continual and retrained detectors for anomaly monitoring in payment audits
 (COMP 5116 Machine Learning, Carleton University, Fall 2026, Bonaventure and Chang Lee). The report is
 `report/main.tex`; the proposal is `Control tower project.pdf`.
 

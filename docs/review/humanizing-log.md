@@ -3,7 +3,9 @@
 Started after the review commit (c94052b). Tool: `academic-humanizer` (junbolian, MIT, commit 62b0a02) in
 **cleanup mode**: only its Rules 1-4 and the first item of Rule 5 apply, so a sentence that matches no rule stays
 verbatim. Rule 7 (strengthening hedged results) and Rule 11 (deleting seeds and script names) were not applied, as
-agreed. `blader/humanizer` (MIT, commit a32f244) was used as a checklist. Course policy: AI-assisted writing allowed,
+agreed. `blader/humanizer` (MIT, commit a32f244) was not run during the edits (correction: an earlier version of
+this line said it was "used as a checklist"; only the patterns it shares with `academic-humanizer` were checked). It
+was run afterwards as a review-only pass; see the last section. Course policy: AI-assisted writing allowed,
 no disclosure required (user, changelog #82); this log does not claim the text was written without AI help.
 
 Protected and unchanged: numbers, results, tables, figure content, equations, symbols, citations, `references.bib`,
@@ -71,3 +73,27 @@ is small ..."); no number changed.
 
 Both confirmed "The gain is larger than that of combining two models" against H6, found no number, citation or label
 change, and found no remaining AI-tell pattern (stock words, meta-narrative, restatements, cue colons, dashes).
+
+## `blader/humanizer` review-only pass (after the title change)
+
+Run on the whole of `report/main.tex` (abstract to conclusion, all sections), listing tells only; no text changed.
+Searchable patterns were found with `grep`, the others by script (paragraph closers, repeated openings) and by reading.
+
+| § | Pattern | Found | Verdict |
+|---|---|---|---|
+| 1 | Not X but Y | 10 "not ..." / "instead of" contrasts (lines 458, 459, 528, 705, 707, 724, 725, 812, 815, 839) | Keep: each corrects a belief a reader could hold (reason codes explain the fused rank; the system alone met the target; per-city results are tested) |
+| 2 | One-line closers | 12 short paragraph endings | Keep: each adds a fact (a setting, a number, a figure pointer); none repeats its paragraph |
+| 3-5 | Sayings, staged openers, arguing with no one | none | – |
+| 6 | Forced triads | abstract "tell new normals from anomalies, explain its alerts or guard against harmful updates"; E-23 "validated, monitored and documented"; the three modules in the conclusion | Keep: each item is a distinct module or the guideline's own requirement |
+| 7 | Repeated openings | "The ..." x4 in the ablations "three modules" paragraph (l. 774); "The ..." x3 in the Overview (l. 229) | Weak: one module or pipeline step per sentence; optional, not changed |
+| 8 | Dashes | none (ranges use `--`) | – |
+| 12-18 | AI words, inflation, vague links, -ing tails, sales language, copula avoidance | one "offers" (l. 164, Avalanche offers benchmarks) | Weak alone; literal |
+| 19-20 | Bold labels, decorative headings | 5 bold run-in labels in the contribution list; "Related Work" in title case | Keep: labels name the modules; title case is the template's |
+| 21-25 | Curly quotes, chatbot residue, disclaimers, self-description | "Figure X shows ..." twice | Keep: figure pointers |
+| 26 | Wrong reader | not applicable (a report, not a reply) | – |
+
+Repetition noted, not a pattern tell: the label-access caveat ("credits the continual system with its feedback, not
+continual learning alone") appears in Results (l. 705) and again in the Conclusion (l. 839); kept as the conclusion's
+summary.
+
+Result: no tell strong enough to act on (no §1-§5 hit, no AI words). No change made.
