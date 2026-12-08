@@ -177,7 +177,7 @@ def claims() -> list[tuple[str, str]]:
                          f"from {m(T3, 'FPF', ch, 'ap_global'):.2f} to {m(T3, 'F3', ch, 'ap_global'):.2f} on Chicago)"))
     c.append(("results", f"({m(T3, 'FPF', ph, 'ap_local'):.2f} to {m(T3, 'F3', ph, 'ap_local'):.2f} and "
                          f"{m(T3, 'FPF', ch, 'ap_local'):.2f} to {m(T3, 'F3', ch, 'ap_local'):.2f})"))
-    c.append(("results", f"wins most of this back ({m(T3, 'F4', ph, 'ap_local'):.2f} and {m(T3, 'F4', ch, 'ap_local'):.2f})"))
+    c.append(("results", f"wins back ({m(T3, 'F4', ph, 'ap_local'):.2f} and {m(T3, 'F4', ch, 'ap_local'):.2f})"))
     # ---- alert threshold
     c.append(("results", f"raises {spot('F4', ph, 'top_alerts'):.0f} alerts per experience with fraud on Philadelphia and "
                          f"{spot('F4', ch, 'top_alerts'):.0f} on Chicago"))
@@ -256,7 +256,7 @@ def claims() -> list[tuple[str, str]]:
     c.append(("ablations", f"({sco('field_surprisal', ph):.2f} and {sco('field_surprisal', ch):.2f} before feedback)"))
     others = [sco(s, k) for s in ("recon_error", "isolation_forest", "latent_distance", "fused") for k in CITIES]
     if all(o < sco("field_surprisal", k) for o, k in zip(others, CITIES * 4)):
-        c.append(("ablations", "the latent distance and their mean rank are all lower"))
+        c.append(("ablations", "Forest, the latent distance and their mean rank."))
     else:
         c.append(("ablations", "<field surprisal is not the best score on both cities>"))
     return c

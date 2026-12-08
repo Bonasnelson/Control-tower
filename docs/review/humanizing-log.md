@@ -97,3 +97,28 @@ continual learning alone") appears in Results (l. 705) and again in the Conclusi
 summary.
 
 Result: no tell strong enough to act on (no §1-§5 hit, no AI words). No change made.
+
+## Changes after the review-only pass (user: "change all what was found even if it was small")
+
+Every item of the table above was changed, with the meaning kept, except one (below). 35 edits in `report/main.tex`;
+compare against the version before them: citations (51), labels (63), math (237) and preamble unchanged, qualifiers
+8 -> 8; one number removed on purpose (the "3" of the deleted pointer "Figure 4 shows the arms of test 3", whose
+reference moved into the test-3 paragraph).
+
+| § | Change |
+|---|---|
+| 1 | All 10 contrasts restated directly: reason codes "explain F's view of the record, and the fused rank has none of its own"; POT "can replace the 1% budget with a threshold from ..."; Chicago cap "kept their own codes, so ..."; H11 "credits continual learning and that feedback together"; H10 target "met ... by a combination that contains our continual models; our system alone does not meet it"; learned weights drop "(instead of equal weights)" and "not tested" (descriptive means untested here); Threats "controls only its own family of hypotheses" and "supports only the pooled claim; the per-city ratios are descriptive" |
+| 2, 25 | All 12 short closers merged or moved: E-23 sentence, bullet 1, intro end ("On Elliptic, the one dataset with real labels, ..."), the two figure pointers moved into the text (Fig 3 at "linear-spread variant", Fig 4 at "test 3 (seeds 28-35)"), Fig 3 caption, metrics ("and we score our system after the feedback re-rank"), POT q moved to the constants sentence, global/local ("most of which adding U wins back"), ablations intro (sentences reordered), scoring ("above reconstruction error, Isolation Forest, ..."); "Our contributions are:" -> "We make five contributions:" |
+| 6 | Abstract: "cannot tell new normals from anomalies, and it neither explains its alerts nor guards against harmful updates"; Conclusion: "three control modules (drift gate, analyst feedback, canary rollback)" |
+| 7 | Overview: "Next, the drift gate ..." and "Fine-tuning on these records ... gives a new version, which the canary test accepts or rolls back"; ablations: "Because the canary tests ...", "On Chicago the analyst feedback hurts ..." |
+| 18 | "Avalanche ... is a library with common benchmarks and metrics" |
+| 19 | Bold removed from the five contribution labels (label and sentence joined by a colon) |
+| 20 | "Related Work" -> "Related work" |
+| repeat | Conclusion caveat rewritten as "This gain includes that of the analyst's verdicts and the canary, which only the continual inputs use" |
+
+Not changed: "validated, monitored and documented" (§6) lists the three requirements of OSFI Guideline E-23;
+rewording them would misstate the guideline.
+
+`scripts/check_report_numbers.py`: two checked phrases follow the new wording ("wins back (0.83 and 0.86)",
+"Forest, the latent distance and their mean rank."); no number changed. After the edits: 61/61, 14 pages,
+references from p. 13 (8.5 in) to p. 14 (ends 9.76 in), abstract 294 words, 0 overfull boxes.
