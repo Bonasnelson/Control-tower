@@ -171,21 +171,7 @@ def claims() -> list[tuple[str, str]]:
     c.append(("results", f"({f4[ph]:.3f} and {f4[ch]:.3f})"))
     c.append(("results", f"it alerts {pct(av_f4[ph])}\\% and\n{pct(av_f4[ch])}\\% of the records, against {pct(av_p[ph])}\\% and {pct(av_p[ch])}\\%"))
     # ---- global / local
-    c.append(("results", f"(AUPRC {m(T3, 'IF', ph):.2f} and {m(T3, 'IF', ch):.2f}) with a local AP of "
-                         f"{max(m(T3, 'IF', k, 'ap_local') for k in CITIES):.2f}"))
-    c.append(("results", f"(AP from {m(T3, 'FPF', ph, 'ap_global'):.2f} to {m(T3, 'F3', ph, 'ap_global'):.2f} on Philadelphia and "
-                         f"from {m(T3, 'FPF', ch, 'ap_global'):.2f} to {m(T3, 'F3', ch, 'ap_global'):.2f} on Chicago)"))
-    c.append(("results", f"({m(T3, 'FPF', ph, 'ap_local'):.2f} to {m(T3, 'F3', ph, 'ap_local'):.2f} and "
-                         f"{m(T3, 'FPF', ch, 'ap_local'):.2f} to {m(T3, 'F3', ch, 'ap_local'):.2f})"))
-    c.append(("results", f"wins back ({m(T3, 'F4', ph, 'ap_local'):.2f} and {m(T3, 'F4', ch, 'ap_local'):.2f})"))
     # ---- alert threshold
-    c.append(("results", f"raises {spot('F4', ph, 'top_alerts'):.0f} alerts per experience with fraud on Philadelphia and "
-                         f"{spot('F4', ch, 'top_alerts'):.0f} on Chicago"))
-    c.append(("results", f"catches {spot('F4', ph, 'top_recall'):.2f} and {spot('F4', ch, 'top_recall'):.2f} of the fraud, and "
-                         f"{100 * spot('F4', ph, 'top_precision'):.0f}\\% and {100 * spot('F4', ch, 'top_precision'):.0f}\\%"))
-    c.append(("results", f"raises {spot('F4', ph, 'spot_alerts'):.0f} and {spot('F4', ch, 'spot_alerts'):.0f}\nalerts and catches "
-                         f"{spot('F4', ph, 'spot_recall'):.2f} and {spot('F4', ch, 'spot_recall'):.2f} of the fraud, at a precision of "
-                         f"{spot('F4', ph, 'spot_precision'):.2f} and\n{spot('F4', ch, 'spot_precision'):.2f}"))
     c.append(("results", f"gives {m(T3, 'LW4', ph):.3f} and {m(T3, 'LW4', ch):.3f}"))
     # ---- cost
     c.append(("results", f"F4 trains three models: {mins[ph]['F4']:.0f} and {mins[ch]['F4']:.0f} minutes per run, against "
@@ -195,11 +181,7 @@ def claims() -> list[tuple[str, str]]:
     tests_p = [m(t, "P", ch) for t in (T1, T2, T3, pd.DataFrame(T4["runs"]))]
     c.append(("results", f"periodic retraining reaches {dev('quarterly', ch):.2f} there, against "
                          f"{min(tests_p):.2f}--{max(tests_p):.2f} in the tests"))
-    c.append(("results", f"and {dev('quarterly', ph):.2f} on Philadelphia. The other baselines reach an AUPRC of "
-                         + ", ".join(f"{dev(n, ph):.2f} and {dev(n, ch):.2f} ({lab})" for n, lab in
-                                     (("sft", "fine-tuning"), ("ewc", "EWC"), ("ewc_replay", "EWC with replay"),
-                                      ("window", "sliding window"), ("sel", "SEL")))
-                         + f" and {dev('jel', ph):.2f} and {dev('jel', ch):.2f} (JEL)"))
+    c.append(("results", f"and {dev('quarterly', ph):.2f} on Philadelphia."))
     av = {(n, k): 100 * dev(n, k, "alert_volume_mean") for n in ("full", "quarterly") for k in CITIES}
     c.append(("results", f"{av['full', ph]:.1f}\\% against {av['quarterly', ph]:.1f}\\% of the records on Philadelphia and "
                          f"{av['full', ch]:.1f}\\% against\n{av['quarterly', ch]:.1f}\\% on Chicago"))

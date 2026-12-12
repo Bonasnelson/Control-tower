@@ -68,9 +68,9 @@
 least one per row), by a learned per-field \texttt{[MASK]} vector $u_j$,
 and the model reconstructs the masked fields (Eq.~\eqref{eq:mfr}). At
 inference each field is masked in turn; its error $\ell_j$ is the per-field
-surprisal, the sum over fields is the record's anomaly score and the three
+surprisal, the sum over fields is the anomaly score and the three
 largest $\ell_j$ give the reason codes. The latent $z$ also feeds a
-latent-distance score (dashed), the drift gate's two-sample test, the feedback
-re-ranking and the diversity memory.}
+latent-distance score (dashed), the drift gate, the feedback re-ranking and the
+diversity memory.}
 \label{fig:architecture}
 \end{figure}
