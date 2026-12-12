@@ -47,3 +47,6 @@ ProjReportTemplate/
 # per-experience scores of the pipeline runs (large; regenerate with scripts/run_pipeline.py)
 results/pipeline/scores/
 results/final/scores/
+
+# presentation: local only, never committed or pushed (user)
+presentation/
